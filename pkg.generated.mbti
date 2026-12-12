@@ -7,6 +7,8 @@ import {
 }
 
 // Values
+pub fn check_evidence(String, Array[Span], Array[Citation], threshold_bps? : Int32) -> EvidenceReport raise SpanError
+
 pub fn evaluate(Array[Document], threshold_bps? : Int32) -> Report raise SpanError
 
 pub fn evaluate_json(String) -> String
@@ -30,6 +32,14 @@ pub(all) suberror SpanError {
 }
 
 // Types and methods
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
+pub(all) struct Citation {
+  quote : String
+  label : String
+  prefix : String
+  suffix : String
+}
+
 #derive(Eq, @debug.Debug)
 pub(all) struct Counts {
   tp : Int64
@@ -56,6 +66,37 @@ pub(all) struct Document {
   size : Int32
   gold : Array[Span]
   predicted : Array[Span]
+}
+
+#derive(Eq, @debug.Debug, @json.ToJson)
+pub(all) struct EvidenceReport {
+  rows : Array[EvidenceRow]
+  missed : Array[Int32]
+  counts : Counts
+  threshold_bps : Int32
+}
+
+#derive(Eq, @debug.Debug, @json.ToJson)
+pub(all) struct EvidenceRow {
+  claim : Int32
+  status : EvidenceStatus
+  source : Occurrences
+  reference : Int32?
+  overlap : Int32
+  union_size : Int32
+}
+
+#derive(Eq, @debug.Debug, @json.ToJson)
+pub(all) enum EvidenceStatus {
+  Exact
+  Partial
+  MissingQuote
+  AmbiguousQuote
+  Duplicate
+  WrongLabel
+  BelowThreshold
+  Competing
+  Unrelated
 }
 
 #derive(Eq, @debug.Debug, @json.ToJson)
