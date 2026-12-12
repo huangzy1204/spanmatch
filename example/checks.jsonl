@@ -1,0 +1,3 @@
+{"mode":"evidence","text":"在图书馆看书，在图书馆等车。","gold":[{"start":8,"stop":11,"label":"地点"}],"claims":[{"quote":"图书馆","prefix":"","suffix":"等车","label":"地点"},{"quote":"图书馆","prefix":"","suffix":"","label":"地点"},{"quote":"图书馆","prefix":"","suffix":"等车","label":"地点"},{"quote":"火车站","prefix":"","suffix":"","label":"地点"}],"threshold_bps":10000}
+{"mode":"redaction","size":15,"expected":[{"start":2,"stop":5},{"start":8,"stop":13}],"actual":[{"start":1,"stop":5},{"start":8,"stop":11}]}
+{"mode":"compare","threshold_bps":10000,"bootstrap":true,"samples":[{"id":"d1","size":8,"gold":[{"start":0,"stop":4,"label":"X"}],"a":[],"b":[{"start":0,"stop":4,"label":"X"}]},{"id":"d2","size":3,"gold":[{"start":0,"stop":1,"label":"Y"}],"a":[{"start":0,"stop":1,"label":"Y"}],"b":[]}]}
