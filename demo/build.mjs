@@ -1,7 +1,7 @@
 // Run from the root after: moon build --target js --release
 import {readFileSync, writeFileSync} from 'node:fs';
 const read=file=>readFileSync(file,'utf8');
-const modes=[['evidence','引文核对'],['redaction','脱敏检查']];
+const modes=[['evidence','引文核对'],['redaction','脱敏检查'],['compare','模型对比']];
 let js=read('_build/js/release/build/cmd/webapi/webapi.js');
 const end=/export\s*\{\s*([\w$]+)\s+as\s+scoreSpans\s*\}\s*;?\s*$/;
 if(!end.test(js)||/<\/script/i.test(js))throw Error('Check ESM wrapper before embedding');

@@ -62,7 +62,35 @@ with sync_playwright() as pw:
   l('redactionRun').click()
   assert export()['report']['counts']['fn']==0
   l('reset').click()
-  # further modes
+  mode('compare');check('pair')
+  d=export()
+  assert d['report']['improved']==3 and d['report']['regressed']==1 and d['report']['unchanged']==2 and d['interval']['draws']==1000
+  p.locator('.pairfilter select').select_option('4')
+  s=p.locator('#compareOutput .pairsection')
+  assert s.count()==1 and '样本03' in s.first.inner_text()
+  p.locator('details.drill summary').first.click()
+  p.locator('.ranges').filter(has_text='机构').wait_for()
+  l('reverse').click()
+  swapped=export()
+  assert d['report']['micro']['delta_f1']==-swapped['report']['micro']['delta_f1']
+  l('cut').fill('75');l('compareRun').click()
+  assert export()['report']['improved']==0
+  obj={'id':'<img src=x>','size':3,'gold':[],'a':[],'b':[]}
+  l('pairs').fill(json.dumps(obj))
+  l('compareRun').click()
+  assert '一个样本' in l('compareOutput').inner_text()
+  assert p.locator('#compareOutput img').count()==0 and 'interval' not in export()
+  l('pairs').fill(json.dumps([obj,obj]))
+  l('compareRun').click()
+  assert 'DuplicateId' in l('compareError').inner_text() and l('save').is_disabled()
+  l('pairFile').set_input_files({'name':'example.json','mimeType':'application/json','buffer':json.dumps([dict(obj,id=str(i)) for i in range(21)]).encode()})
+  l('compareError').filter(has_text='重新计算').wait_for()
+  l('compareRun').click()
+  assert s.count()==20
+  p.get_by_text('下一页',exact=True).click()
+  assert s.count()==1 and '20' in s.first.inner_text()
+  l('reset').click()
+
   mode('spans')
   assert l('tp').inner_text()=='2' and not errs
   p.close()

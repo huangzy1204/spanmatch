@@ -1,0 +1,14 @@
+<section class="lab" id="compare" hidden>
+<h1>模型B在哪些样本退步？</h1>
+<p>在相同参考标注下比较A与B。把新增命中、丢失的命中和两边都没找到的片段分开查看。</p>
+<div class="board" style="margin-top:20px">
+<div class="row"><label for="pairs">配对样本 <small>每行一条JSON，或粘贴样本数组</small></label>
+<div class="formrow"><button class="microbutton" id="pairUpload">打开本机文件</button><input type="file" id="pairFile" accept=".json,.jsonl,.txt" hidden>
+<button class="microbutton" id="reverse">互换 A / B</button></div></div>
+<textarea rows="5" id="pairs" autocomplete="off" spellcheck="false"></textarea>
+<small>用代号作id，size填长度。gold是参考，a和b是两侧预测。报告会包含文档代号和标签。</small>
+<div class="controls"><label>最低交并比 <input id="cut" type="number" min="0" max="100" step="1" value="100"> %</label>
+<label class="formrow"><input id="resample" type="checkbox" checked> 文档配对重采样</label>
+<button class="solid" id="compareRun">比较两个模型</button></div><div role="alert" class="notice" id="compareError"></div></div>
+<div id="compareOutput" aria-live="polite"></div>
+</section>
