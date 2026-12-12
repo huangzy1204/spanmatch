@@ -7,6 +7,8 @@ import {
 }
 
 // Values
+pub fn audit_redaction(Int32, Array[Interval], Array[Interval]) -> Coverage raise SpanError
+
 pub fn check_evidence(String, Array[Span], Array[Citation], threshold_bps? : Int32) -> EvidenceReport raise SpanError
 
 pub fn evaluate(Array[Document], threshold_bps? : Int32) -> Report raise SpanError
@@ -14,6 +16,8 @@ pub fn evaluate(Array[Document], threshold_bps? : Int32) -> Report raise SpanErr
 pub fn evaluate_json(String) -> String
 
 pub fn locate(String, String, prefix? : String, suffix? : String, limit? : Int32) -> Occurrences
+
+pub fn masked_text(String, Array[Interval]) -> String raise SpanError
 
 pub fn text_document(String, String, gold~ : Array[Span], predicted~ : Array[Span], gold_unit? : UnitOfText, predicted_unit? : UnitOfText) -> Document raise SpanError
 
@@ -50,6 +54,14 @@ pub fn Counts::f1(Self) -> Double
 pub fn Counts::precision(Self) -> Double
 pub fn Counts::recall(Self) -> Double
 pub impl @json.ToJson for Counts
+
+#derive(Eq, @debug.Debug, @json.ToJson)
+pub(all) struct Coverage {
+  missed : Array[Interval]
+  overmasked : Array[Interval]
+  covered : Array[Interval]
+  counts : Counts
+}
 
 #derive(Eq, @debug.Debug, @json.ToJson)
 pub(all) struct DocScore {
