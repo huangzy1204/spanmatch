@@ -21,9 +21,17 @@ pub fn locate(String, String, prefix? : String, suffix? : String, limit? : Int32
 
 pub fn masked_text(String, Array[Interval]) -> String raise SpanError
 
+pub fn paired_bootstrap(Comparison, draws? : Int32, seed? : Int32) -> PairedInterval raise ResampleError
+
 pub fn text_document(String, String, gold~ : Array[Span], predicted~ : Array[Span], gold_unit? : UnitOfText, predicted_unit? : UnitOfText) -> Document raise SpanError
 
 // Errors
+#derive(Eq, @debug.Debug, @json.ToJson)
+pub(all) suberror ResampleError {
+  TooFewDocuments(Int32)
+  InvalidDraws(Int32)
+}
+
 #derive(Eq, @debug.Debug, @json.ToJson)
 pub(all) suberror SpanError {
   BadThreshold(Int32)
@@ -182,6 +190,16 @@ pub(all) struct PairedDocument {
   both_missed : Array[Int32]
   extra_a : Array[Int32]
   extra_b : Array[Int32]
+}
+
+#derive(Eq, @debug.Debug, @json.ToJson)
+pub(all) struct PairedInterval {
+  delta : Double
+  low : Double
+  high : Double
+  seed : Int32
+  draws : Int32
+  samples : Int32
 }
 
 #derive(Eq, @debug.Debug, @json.ToJson)
