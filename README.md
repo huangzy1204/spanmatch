@@ -114,3 +114,16 @@ UTF-8中的字节范围[3,7)和浏览器UTF-16范围[1,3)都指向同一个表�
 | compare | samples、threshold_bps，可选bootstrap布尔值 | 两系统的文档和标签差异，可选差值区间 |
 
 位置均为从0开始的半开区间。请求中若含真实语料，推荐本机离线处理。仅比较脱敏范围时只需提供坐标。错误报告会省略原始输入，但文档ID及标签可能进入分析结果，请使用不含个人信息的代号。
+
+### 批量运行
+
+使用UTF-8编码数据。每行一个独立请求，不会将上一行的区间与下一行混合。希望跨文档聚合时，把一批文档放入同一个请求。
+
+```sh
+moon build --target js --release
+node tools/batch.mjs example/checks.jsonl > reports.jsonl
+node tools/batch.mjs --fail-fast - < example/checks.jsonl
+node tools/test-batch.mjs
+```
+
+读取文件或标准输入，跳过空行并保留实际行号。每个非空行对应一个JSON输出，非法记录报告失败并继续，指定 `--fail-fast` 时止于第一条错误。成功退出码为0，部分数据无效为1，缺少构建产物、空输入或读取失败为2。每次仅处理一个请求，单条过大的输入和高密度配对仍需相应的内存。请使用不同文件作为输入和输出。
