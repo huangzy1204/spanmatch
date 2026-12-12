@@ -1,0 +1,17 @@
+{
+  "threshold_bps": 4000,
+  "documents": [
+    {
+      "id": "library",
+      "size": 9,
+      "gold": [
+        {"start": 0, "stop": 5, "label": "地点"},
+        {"start": 5, "stop": 9, "label": "地点"}
+      ],
+      "predicted": [
+        {"start": 0, "stop": 9, "label": "地点"},
+        {"start": 0, "stop": 2, "label": "地点"}
+      ]
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+import {
+  "huangzy1204/spanmatch",
+  "moonbitlang/core/env",
+  "moonbitlang/core/json",
+}
+
+pkgtype(kind: "executable")

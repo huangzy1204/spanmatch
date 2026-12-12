@@ -1,0 +1,107 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "huangzy1204/spanmatch"
+
+import {
+  "moonbitlang/core/debug",
+  "moonbitlang/core/json",
+}
+
+// Values
+pub fn evaluate(Array[Document], threshold_bps? : Int32) -> Report raise SpanError
+
+pub fn evaluate_json(String) -> String
+
+pub fn text_document(String, String, gold~ : Array[Span], predicted~ : Array[Span], gold_unit? : UnitOfText, predicted_unit? : UnitOfText) -> Document raise SpanError
+
+// Errors
+#derive(Eq, @debug.Debug, @json.ToJson)
+pub(all) suberror SpanError {
+  BadThreshold(Int32)
+  EmptyId(Int32)
+  DuplicateId(String)
+  BadSize(String, Int32)
+  BadRange(String, String, Int32, Int32, Int32)
+  EmptyLabel(String, String, Int32)
+  InvalidOffset(UnitOfText, Int32)
+  MalformedText(Int32)
+  TextTooLong
+}
+
+// Types and methods
+#derive(Eq, @debug.Debug)
+pub(all) struct Counts {
+  tp : Int64
+  fp : Int64
+  fn_count : Int64
+}
+pub fn Counts::f1(Self) -> Double
+pub fn Counts::precision(Self) -> Double
+pub fn Counts::recall(Self) -> Double
+pub impl @json.ToJson for Counts
+
+#derive(Eq, @debug.Debug, @json.ToJson)
+pub(all) struct DocScore {
+  id : String
+  hits : Array[Hit]
+  missed : Array[Int32]
+  extra : Array[Int32]
+  counts : Counts
+}
+
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
+pub(all) struct Document {
+  id : String
+  size : Int32
+  gold : Array[Span]
+  predicted : Array[Span]
+}
+
+#derive(Eq, @debug.Debug, @json.ToJson)
+pub(all) struct Hit {
+  gold : Int32
+  predicted : Int32
+  overlap : Int32
+  union_size : Int32
+  iou_ppm : Int32
+}
+
+#derive(Eq, @debug.Debug, @json.ToJson)
+pub(all) struct LabelScore {
+  label : String
+  counts : Counts
+}
+
+#derive(Eq, @debug.Debug, @json.ToJson)
+pub(all) struct Report {
+  threshold_bps : Int32
+  documents : Array[DocScore]
+  labels : Array[LabelScore]
+  micro : Counts
+  macro_f1 : Double
+}
+
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
+pub(all) struct Span {
+  start : Int32
+  stop : Int32
+  label : String
+}
+
+pub struct TextIndex {
+  // private fields
+}
+pub fn TextIndex::convert(Self, Int32, source~ : UnitOfText, target~ : UnitOfText) -> Int32 raise SpanError
+pub fn TextIndex::new(String) -> Self raise SpanError
+pub fn TextIndex::size(Self, UnitOfText) -> Int32
+pub fn TextIndex::translate(Self, Span, source~ : UnitOfText, target~ : UnitOfText) -> Span raise SpanError
+
+#derive(Eq, @debug.Debug, @json.ToJson)
+pub(all) enum UnitOfText {
+  Scalar
+  Utf8
+  Utf16
+}
+
+// Type aliases
+
+// Traits

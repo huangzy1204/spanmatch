@@ -1,0 +1,11 @@
+#!/usr/bin/env bash
+set -eu
+cd "$(dirname "$0")/.."
+moon version --all
+moon check --target all --deny-warn
+moon build --target all --release --deny-warn
+moon test --target all --deny-warn
+moon test --target all --release --deny-warn
+moon run cmd/main
+node tools/compare.mjs
+node demo/build.mjs

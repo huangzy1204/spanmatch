@@ -1,0 +1,247 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; base-uri 'none'">
+<title>Spanmatch · 区间标注评测</title>
+<style>
+:root{--bg:#f6f5ee;--paper:#fffef9;--fg:#202922;--mut:#59645b;--dim:#71786e;--line:#d9ddd2;--gold:#006b56;--g-bg:#caefde;--pred:#2948a2;--p-bg:#dde7ff;--red:#9e421c;--coral:#e75d3f;--mono:'SFMono-Regular',Consolas,'Liberation Mono',monospace;--serif:'Songti SC','STSong',Georgia,'Noto Serif CJK SC',serif}
+*{box-sizing:border-box}body{background:var(--bg);color:var(--fg);font:15px/1.62 'PingFang SC','Noto Sans CJK SC','Microsoft YaHei',sans-serif;margin:0}
+.wrap{max-width:1240px;margin:auto;padding:0 4.5% 32px}
+header,.row,.eyebrow,.actions,nav,.brand,.score,.control,.rec,.foot,.caps{display:flex;align-items:center}
+header,.row,.score,.control,.foot,.caps{justify-content:space-between}
+header{height:79px;border-bottom:1px solid #b2b8ae}
+.brand{gap:10px;font:bold 28px/1 Georgia,serif;letter-spacing:-1.4px}.brand svg{width:36px}
+.brand small{font:13px/1.1 var(--mono);color:var(--mut);letter-spacing:.2px;border-left:1px solid #b4b8ad;margin-left:4px;padding-left:15px}
+button,input,textarea{font:inherit;color:inherit}button{display:inline-flex;align-items:center;justify-content:center;gap:8px;cursor:pointer;min-height:40px;padding:8px 17px;font-size:14px;border-radius:7px;border:1px solid var(--line);background:var(--paper);transition:background .18s,transform .18s}
+button:hover{background:#edf0e7}button:active{transform:translateY(1px)}button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,[tabindex]:focus-visible,summary:focus-visible{outline:3px solid #af6700;outline-offset:3px}
+button.solid,nav button[aria-pressed=true]{background:var(--fg);color:var(--paper);border-color:var(--fg)}button.solid:hover{background:#354636}.actions{gap:9px}
+h1{font:700 clamp(29px,3.7vw,49px)/1.3 var(--serif);margin:34px 0 9px;letter-spacing:-.02em}
+p{margin:0;color:var(--mut)}
+nav{gap:8px;flex-wrap:wrap;margin:25px 0 15px}nav button{border-radius:30px;font-weight:500;min-height:36px;padding:6px 16px}
+nav button:last-child{margin-left:auto;background:transparent;border:1px dashed #99a795}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:20px}
+.board,.summary{background:var(--paper);border:1px solid var(--line);border-radius:13px;overflow:hidden;min-width:0}
+.board{padding:22px clamp(16px,2.1vw,30px);display:flex;flex-direction:column}
+.eyebrow{gap:10px;color:var(--mut);font-size:13px}
+h2,h3{font-size:17px;line-height:1.4;margin:0;font-weight:650}
+.scroller{overflow-x:auto;flex:1;display:flex;align-items:center;min-height:210px;margin:14px -3px 13px;padding:4px 3px}
+#ruler{width:100%;min-width:var(--ruler);flex-shrink:0}
+.lane{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:0;position:relative;isolation:isolate;border-left:1px dotted #cecfc8;border-right:1px dotted #cecfc8}
+.lane:before{content:"";position:absolute;inset:0;z-index:-1;background:repeating-linear-gradient(to right,transparent 0,transparent calc(100% / var(--n) - 1px),#e4e6dd calc(100% / var(--n) - 1px),#e4e6dd calc(100% / var(--n)))}
+.pill{height:29px;min-height:29px;margin:3px;border-radius:4px;padding:0 4px;display:flex;justify-content:center;gap:5px;font:600 12px/1 var(--mono);white-space:nowrap;overflow:hidden;transition:opacity .15s}
+.pill i{font:500 12px 'PingFang SC',sans-serif;overflow:hidden;text-overflow:ellipsis}
+.pill.a,.tag.a{background:var(--g-bg);color:var(--gold);border:1px solid #76baa7}
+.pill.b,.tag.b{background:var(--p-bg);color:var(--pred);border:1px solid #91abe5}
+.pill.unused{border-style:dashed;background:#fff3ea;color:var(--red);border-color:#c76e40}
+.pill.active{outline:2px solid var(--fg);outline-offset:0}.muted{opacity:.32}
+.letter{height:65px;display:grid;place-items:center;font:600 clamp(21px,2.55vw,34px)/1.1 var(--serif);border-block:1px solid var(--line);margin-block:8px;position:relative;white-space:pre}
+.ticks{position:relative;height:18px;font:11px/1.25 var(--mono);color:var(--dim);margin:3px 4px}
+.ticks b{position:absolute;transform:translateX(-50%);font-weight:400}
+.legend{display:flex;gap:17px;font-size:12px;flex-wrap:wrap;align-items:center;color:var(--mut)}
+.legend span{display:flex;align-items:center;gap:6px}.swatch{width:10px;height:10px;display:inline-block;background:var(--gold);border-radius:2px}.swatch.blue{background:var(--pred)}.swatch.dash{background:transparent;border:1px dashed var(--red)}
+.tip{border-top:1px solid var(--line);font-size:14px;padding-top:14px;margin-top:16px;min-height:61px;color:var(--fg)}
+.summary{padding:20px 23px;display:flex;flex-direction:column}
+.big{display:block;font:600 51px/1.1 var(--mono);letter-spacing:-3px;margin:3px 0 9px}
+.caps{font:500 13px var(--mono);color:var(--mut)}.caps span{font:12px 'PingFang SC',sans-serif}
+.statgrid{display:grid;grid-template-columns:repeat(3,1fr);margin:10px 0 19px}
+.statgrid>div+div{border-left:1px solid var(--line);padding-left:14px}.statgrid small{color:var(--mut);font-size:12px}.statgrid b{display:block;font:500 24px/1.35 var(--mono)}
+.score{font-size:13px;color:var(--mut)}.score b{font-family:var(--mono);font-size:14px;color:var(--fg)}
+.control{padding-top:15px;border-top:1px solid var(--line);margin-top:auto;font-size:14px;font-weight:bold}.control output{font:600 20px var(--mono);color:var(--gold)}
+input[type=range]{width:100%;accent-color:var(--gold);cursor:pointer;margin:11px 0;height:19px}
+.jump{display:flex;justify-content:space-between;gap:8px}.jump button{font-size:12px;flex:1;padding:4px 5px;min-height:32px}.jump button[aria-pressed=true]{background:#e0f2e9;border-color:var(--gold);color:var(--gold)}
+.records{margin-top:27px}.records .row{margin-bottom:12px}.rec{gap:13px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) 78px 62px;border-top:1px solid var(--line);padding:11px 5px;}
+.rec:last-child{border-bottom:1px solid var(--line)}.rec[data-pick]{cursor:pointer}.rec[data-pick]:hover,.rec.mark{background:#eaf1e5}
+.rec>span{min-width:0;overflow-wrap:anywhere;display:flex;align-items:center;gap:8px}
+.rec .value{font:500 14px/1.4 var(--mono)}.rec .tag{padding:0 6px;border-radius:4px;white-space:nowrap;font:12px/1.8 var(--mono)}
+.rec .out{font-size:13px;color:var(--gold)}.rec .bad{color:var(--red)}.rec .coords{font:12px var(--mono);color:var(--mut)}
+.rec.heading{color:var(--mut);font-size:13px;padding:7px 5px}.rec em{font-style:normal;font-size:12px}
+.foot{margin-top:26px;gap:16px;font:12px/1.5 var(--mono);color:var(--mut)}
+details{margin-top:18px;color:var(--mut);font-size:14px}
+summary{cursor:pointer;width:fit-content;color:var(--fg)}details p{margin:10px 0;max-width:800px}
+dialog{padding:22px;width:min(560px,94%);border:1px solid var(--line);border-radius:12px;background:var(--paper);color:var(--fg);max-height:92dvh}
+dialog::backdrop{background:#152c266b}dialog label{font-size:14px;font-weight:600;display:block;margin-top:14px}
+dialog textarea,dialog input{width:100%;border:1px solid #a8ada3;padding:9px 10px;border-radius:5px;font-weight:400;background:white;display:block;margin-top:5px;min-width:0}dialog textarea{font:14px/1.55 var(--mono);height:135px;resize:vertical}dialog p{margin-top:8px;font-size:13px}
+.edgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.edgrid>*{min-width:0}
+.err{color:#9d3110;min-height:32px;margin-top:6px;font-size:14px}#status{font-size:13px;color:var(--gold)}
+@media(max-width:840px){.grid{grid-template-columns:1fr}.summary{display:grid;grid-template-columns:1fr 1fr;gap:6px 22px}.big{font-size:36px}.statgrid{margin:0;grid-column:2;grid-row:1/3}.control{margin-top:6px;grid-column:1/-1}input[type=range]{margin:6px 0;grid-column:1/-1}.jump{grid-column:1/-1}.score{display:none}.board{padding:15px 18px}.scroller{min-height:152px}.grid{gap:12px}}
+@media(max-width:570px){.wrap{padding:0 15px 24px}header{height:63px}.brand{font-size:22px;gap:5px}.brand svg{width:28px}.brand small,.rec .coords,.eyebrow{display:none}.actions button{padding:6px 9px;font-size:13px;min-height:35px}h1{margin-top:20px}p{font-size:14px}nav{gap:5px;margin:16px 0 12px}nav button{font-size:13px;padding:5px 9px;min-height:34px}nav button:last-child{margin-left:0}.board{padding:16px 14px}.legend{gap:10px}.scroller{margin:7px -3px;min-height:140px}.letter{height:44px;font-size:23px}.pill{height:24px;min-height:24px;margin:2px;font-size:11px;gap:2px}.pill i{font-size:11px}.tip{margin-top:10px;padding-top:10px;min-height:0;font-size:13px}.summary{padding:15px;gap:3px 8px;grid-template-columns:38% 1fr}.statgrid>div+div{padding-left:8px}.statgrid b{font-size:21px}.big{font-size:32px}.caps span{display:none}.rec{font-size:13px;gap:6px;grid-template-columns:minmax(0,1fr) minmax(0,1fr) 50px 39px}.rec>span{gap:4px;flex-wrap:wrap}.rec>span:nth-child(-n+2){align-content:center;align-items:flex-start;flex-direction:column}.rec .value{font-size:12px}.rec .tag{padding:0 4px}.rec em{display:inline-block}.foot{font-size:11px}.records{margin-top:20px}}
+@media(max-width:375px){nav button{padding:4px 7px}.edgrid{grid-template-columns:1fr}.edgrid textarea{height:85px}.legend{gap:8px}.brand{font-size:19px}}
+@media print{body{background:white}nav,.actions,.jump,input[type=range]{display:none}.grid{grid-template-columns:1fr}.summary{break-inside:avoid}.wrap{padding:0}*{print-color-adjust:exact}}
+</style>
+<div class="wrap">
+<header><div class="brand"><svg aria-hidden="true" viewBox="0 0 36 36" fill="none" stroke-width="4"><path d="M2 10V6H23V10M12 26V30H34V26" stroke="#006b56"/><path d="M2 26V18H34V10" stroke="#2948a2"/></svg>Spanmatch<small>区间标注评测</small></div>
+<div class="actions"><button id="reset">重置</button><button class="solid" id="save">导出报告 <span aria-hidden="true">↓</span></button></div></header>
+<main><h1>每处标注，只算一次。</h1>
+<p>对比参考标注与模型预测。调整重叠门槛，看看哪两段文字可以配成一对。</p>
+<nav aria-label="选择案例"><button data-case="0">错位配对</button><button data-case="1">重复预测</button><button data-case="2">同词异类</button><button id="edit">编辑样例</button></nav>
+<div class="grid"><section class="board"><div class="row"><h2>区间对照</h2><div class="eyebrow" id="length"></div></div>
+<div class="scroller" tabindex="0" aria-label="文本与标注，长文本可横向滚动"><div id="ruler"></div></div>
+<div class="legend"><span><i class="swatch"></i>参考 G</span><span><i class="swatch blue"></i>预测 P</span><span><i class="swatch dash"></i>未配对</span></div>
+<p class="tip" id="tip"></p></section>
+<aside class="summary" aria-live="polite"><div class="caps">F1<span>整体得分</span></div><strong class="big" id="f1"></strong>
+<div class="score"><span>精确率 <b id="precision"></b></span><span>召回率 <b id="recall"></b></span></div>
+<div class="statgrid"><div><small>命中</small><b id="tp"></b></div><div><small>多报</small><b id="fp"></b></div><div><small>漏报</small><b id="fn"></b></div></div>
+<div class="control"><label for="threshold">交并比门槛</label><output for="threshold" id="pct"></output></div>
+<input type="range" min="0" max="100" step="1" value="40" id="threshold">
+<div class="jump"><button data-jump="0">有重叠</button><button data-jump="50">50%</button><button data-jump="100">完全一致</button></div></aside></div>
+<section class="records"><div class="row"><h2>配对明细</h2><span class="eyebrow">点按一行，在上方定位</span></div>
+<div class="rec heading"><span>参考标注</span><span>模型预测</span><span>交并比</span><span>结果</span></div>
+<div id="result"></div></section>
+<details><summary>怎样判断命中？</summary><p>同一文档里的两个区间须标签相同，且有正长度的重叠。交并比（IoU）等于共用字符数除以两段合并后的字符数。这里的字符按Unicode码点计算，区间包含左端，不包含右端。门槛为0时也不会将两个仅首尾相接的区间配对。</p><p>先尽量多配对，再在同样的配对数下，让每对交并比向下取整到百万分之一后的总和最大。每条记录只能配一次。精确率是命中数除以预测数，召回率是命中数除以参考数。F1是命中数的两倍除以参考数和预测数之和。分母为零时记零。明细中的百分数为四舍五入的显示值。</p><p id="extraInfo"></p></details>
+</main>
+<div class="foot"><span>MoonBit / 本机计算 · 无需联网</span><span id="status" role="status"></span><span>v0.1.0</span></div>
+</div>
+<dialog id="editor" aria-labelledby="edtitle"><form id="form">
+<div class="row"><h2 id="edtitle">试一段自己的文字</h2><button type="button" id="cancel">取消</button></div>
+<label>原文<input id="source" required autocomplete="off"></label><p id="len"></p>
+<p>每行填起点、终点和标签，以空格分隔。例如“0 2 地点”取开头两个字。可留空，最多各40行。</p>
+<div class="edgrid"><label>参考标注<textarea id="gold" spellcheck="false"></textarea></label><label>模型预测<textarea id="pred" spellcheck="false"></textarea></label></div>
+<div class="err" id="err" role="alert"></div>
+<div class="row"><p>仅在当前页面内使用</p><button class="solid" type="submit">应用样例</button></div></form></dialog>
+<script>
+'use strict';
+const scoreSpans=(()=>{ /* compiled module */ })();
+const $=id=>document.getElementById(id);
+const span=(start,stop,label='地点')=>({start,stop,label});
+const samples=[
+  {text:'广州图书馆东门入口',gold:[span(0,5),span(5,9)],predicted:[span(0,9),span(0,2)],t:40},
+  {text:'周六到珠海看日出',gold:[span(0,2,'日期'),span(3,5)],predicted:[span(3,5),span(3,5),span(0,2,'日期')],t:100},
+  {text:'小宁去苏州听评弹',gold:[span(0,2,'人名'),span(3,5),span(6,8,'曲艺')],predicted:[span(0,2),span(3,5),span(6,8,'曲艺')],t:50}
+];
+let sample,index,snapshot,focused='';
+const frac=r=>(r*100).toFixed(1).replace(/\.0$/,'')+'%';
+const add=(p,c,text,tag='span')=>{const a=document.createElement(tag);a.className=c;a.textContent=text;p.append(a);return a};
+function select(i){
+ index=i;
+ if(i>=0) sample=samples[i];
+ $('threshold').value=sample.t;
+ $('edit').textContent=i===-1?'编辑自定义':'编辑样例';
+ $('status').textContent='';
+ $('ruler').parentNode.scrollLeft=0;
+ update();
+}
+function highlight(key) {
+ focused=focused===key?'':key;
+ document.querySelectorAll('[data-pick]').forEach(el=>{
+   const yes=el.dataset.pick===focused;
+   el.classList.toggle(el.classList.contains('rec')?'mark':'active',yes);
+   el.classList.toggle('muted',!!focused&&!yes&&el.classList.contains('pill'));
+   el.setAttribute('aria-pressed',yes);
+ });
+}
+function pickable(el,pair) {
+ el.dataset.pick=pair;el.setAttribute('aria-pressed','false');
+ el.onclick=()=>highlight(pair);
+ if(el.tagName!=='BUTTON'){
+  el.tabIndex=0;el.setAttribute('role','button');
+  el.onkeydown=e=>{if(e.key===' '||e.key==='Enter'){e.preventDefault();highlight(pair)}};
+ }
+}
+function update(){
+ const text=Array.from(sample.text),size=text.length;
+ const t=Number($('threshold').value);
+ const payload={threshold_bps:t*100,documents:[{id:'preview',size,gold:sample.gold,predicted:sample.predicted}]};
+ const answer=JSON.parse(scoreSpans(JSON.stringify(payload)));
+ if(!answer.ok)throw Error(JSON.stringify(answer.detail||answer.error));
+ const r=answer.report.documents[0];
+ snapshot={text:sample.text,unit:'Unicode scalar',...payload,report:answer.report};
+ focused='';
+ $('status').textContent='';
+ $('pct').textContent=t+'%';$('threshold').setAttribute('aria-valuetext',t+'%');
+ $('length').textContent=size+' 个码点 · 从 0 开始';
+ document.querySelectorAll('[data-case]').forEach(el=>el.setAttribute('aria-pressed',el.dataset.case==index));
+ document.querySelectorAll('[data-jump]').forEach(el=>el.setAttribute('aria-pressed',el.dataset.jump==t));
+ for(const a of ['tp','fp','fn'])$(a).textContent=r.counts[a];
+ for(const a of ['precision','recall','f1'])$(a).textContent=frac(r.counts[a]);
+ $('extraInfo').textContent='当前精确率为'+frac(r.counts.precision)+'，召回率为'+frac(r.counts.recall)+'。';
+ const box=$('ruler');box.replaceChildren();box.style.setProperty('--n',size);box.style.setProperty('--ruler',size*(size<=9?27:35)+'px');
+ function tracks(arr,side){
+  const end=[];
+  const lanes=[];
+  const order=arr.map((s,i)=>({s,i})).sort((a,b)=>a.s.start-b.s.start||b.s.stop-a.s.stop||a.i-b.i);
+  for(const {s,i} of order){
+    let l=end.findIndex(k=>k<=s.start);
+    if(l<0){l=end.length;lanes.push(add(box,'lane','','div'))}
+    end[l]=s.stop;
+    const hit=r.hits.find(h=>(side==='a'?h.gold:h.predicted)===i);
+    const id=(side==='a'?'G':'P')+(i+1);
+    const bar=add(lanes[l],'pill '+side+(hit?'':' unused'),id,'button');
+    bar.style.gridColumn=(s.start+1)+' / '+(s.stop+1);
+    const title=id+' '+s.label+' ['+s.start+', '+s.stop+') '+text.slice(s.start,s.stop).join('');
+    bar.title=title;bar.setAttribute('aria-label',title);
+    if(s.stop-s.start>=2 && (s.stop-s.start)*Math.max(32,box.offsetWidth/size)>80) add(bar,'',s.label,'i');
+    pickable(bar,hit?'g'+hit.gold:(side==='a'?'g':'p')+i);
+  }
+ }
+ const ticks=add(box,'ticks','','div');
+ for(let i=0;i<=size;i++){const b=add(ticks,'',i,'b');b.style.left=i*100/size+'%'}
+ tracks(sample.gold,'a');
+ const letters=add(box,'lane','','div');
+ for(const c of text)add(letters,'letter',c);
+ tracks(sample.predicted,'b');
+ const result=$('result');result.replaceChildren();
+ function record(g,p,h){
+    const row=add(result,'rec','','div');
+    function cell(n,side){
+      const target=add(row,'','');
+      if(n===null){target.textContent='—';return}
+      const s=(side==='a'?sample.gold:sample.predicted)[n];
+      add(target,'tag '+side,(side==='a'?'G':'P')+(n+1));
+      const word=add(target,'',text.slice(s.start,s.stop).join(''));
+      add(word,'',' · '+s.label,'em');
+      add(target,'coords','['+s.start+','+s.stop+')');
+    }
+    cell(g,'a');cell(p,'b');
+    add(row,'value',h?frac(h.overlap/h.union_size):'—');
+    add(row,h?'out':'out bad',h?'命中':g===null?'多报':'漏报');
+    pickable(row,g===null?'p'+p:'g'+g);
+ }
+ sample.gold.forEach((s,i)=>{const h=r.hits.find(o=>o.gold===i);record(i,h?h.predicted:null,h)});
+ r.extra.forEach(i=>record(null,i,null));
+ if(!result.children.length)add(result,'tip','两侧都没有标注。','p');
+ const tips=[
+   t<=40?'如果先把最长的预测配给“广州图书馆”，就会漏掉“东门入口”。把短预测留给前者，反而两处都能命中。':t<=55?'现在只有长预测和“广州图书馆”达到门槛。将门槛调回40%，试试能否多配一对。':'没有区间达到门槛。长预测与两段参考文字的交并比分别约为55.6%和44.4%。',
+   '两次预测“珠海”，只能与同一条参考标注配对一次。剩下的那次计为多报。',
+   '“小宁”被模型标成地点，参考却是人名。哪怕字一模一样，也会同时产生一次多报和一次漏报。'
+ ];
+ $('tip').textContent=index>=0?tips[index]:'每一对都要求标签相同，并且有实际重叠。改变门槛或编辑区间，观察下方明细。';
+}
+document.querySelectorAll('[data-case]').forEach(el=>el.onclick=()=>select(+el.dataset.case));
+document.querySelectorAll('[data-jump]').forEach(el=>el.onclick=()=>{$('threshold').value=el.dataset.jump;update()});
+$('threshold').oninput=update;
+$('reset').onclick=()=>select(0);
+$('source').oninput=()=>{$('len').textContent=Array.from($('source').value).length+' / 80 个码点。首字从0开始。'};
+$('edit').onclick=()=>{
+ $('source').value=sample.text;$('source').oninput();
+ const lines=a=>a.map(s=>[s.start,s.stop,s.label].join(' ')).join('\n');
+ $('gold').value=lines(sample.gold);$('pred').value=lines(sample.predicted);$('err').textContent='';$('editor').showModal();
+};
+$('cancel').onclick=()=>$('editor').close();
+$('form').onsubmit=e=>{
+ e.preventDefault();
+ try{
+   const text=$('source').value,n=Array.from(text).length;
+   if(!text.trim()||n>80)throw Error('请输入1至80个码点，不能全为空白。');
+   const parse=(id,name)=>{
+     const a=[];
+     $(id).value.split('\n').forEach((line,i)=>{
+       if(!line.trim())return;
+       const m=line.trim().match(/^(\d+)\s+(\d+)\s+(.+)$/u);
+       if(!m||+m[1]>=+m[2]||+m[2]>n||Array.from(m[3]).length>24)throw Error(name+'第'+(i+1)+'行无效。应满足 0 ≤ 起点 < 终点 ≤ '+n+'，标签不超过24字。');
+       a.push(span(+m[1],+m[2],m[3]));
+     });
+     if(a.length>40)throw Error(name+'最多40行。');
+     return a;
+   };
+   sample={text,gold:parse('gold','参考标注'),predicted:parse('pred','模型预测'),t:Number($('threshold').value)};
+   select(-1);$('editor').close();
+ }catch(e){$('err').textContent=e.message}
+};
+$('save').onclick=()=>{
+ const url=URL.createObjectURL(new Blob([JSON.stringify(snapshot,null,2)],{type:'application/json'}));
+ const a=document.createElement('a');a.href=url;a.download='spanmatch-report.json';a.click();
+ setTimeout(()=>URL.revokeObjectURL(url),1500);$('status').textContent='已生成JSON报告';
+};
+select(0);
+</script></html>

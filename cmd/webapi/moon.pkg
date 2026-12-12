@@ -1,0 +1,5 @@
+import {
+  "huangzy1204/spanmatch",
+}
+
+pkgtype(kind: "foreign_library")
