@@ -11,6 +11,8 @@ pub fn evaluate(Array[Document], threshold_bps? : Int32) -> Report raise SpanErr
 
 pub fn evaluate_json(String) -> String
 
+pub fn locate(String, String, prefix? : String, suffix? : String, limit? : Int32) -> Occurrences
+
 pub fn text_document(String, String, gold~ : Array[Span], predicted~ : Array[Span], gold_unit? : UnitOfText, predicted_unit? : UnitOfText) -> Document raise SpanError
 
 // Errors
@@ -65,10 +67,22 @@ pub(all) struct Hit {
   iou_ppm : Int32
 }
 
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
+pub(all) struct Interval {
+  start : Int32
+  stop : Int32
+}
+
 #derive(Eq, @debug.Debug, @json.ToJson)
 pub(all) struct LabelScore {
   label : String
   counts : Counts
+}
+
+#derive(Eq, @debug.Debug, @json.ToJson)
+pub(all) struct Occurrences {
+  count : Int32
+  ranges : Array[Interval]
 }
 
 #derive(Eq, @debug.Debug, @json.ToJson)
