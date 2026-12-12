@@ -68,11 +68,13 @@ dialog textarea,dialog input{width:100%;border:1px solid #a8ada3;padding:9px 10p
 @media(max-width:570px){.wrap{padding:0 15px 24px}header{height:63px}.brand{font-size:22px;gap:5px}.brand svg{width:28px}.brand small,.rec .coords,.eyebrow{display:none}.actions button{padding:6px 9px;font-size:13px;min-height:35px}h1{margin-top:20px}p{font-size:14px}nav{gap:5px;margin:16px 0 12px}nav button{font-size:13px;padding:5px 9px;min-height:34px}nav button:last-child{margin-left:0}.board{padding:16px 14px}.legend{gap:10px}.scroller{margin:7px -3px;min-height:140px}.letter{height:44px;font-size:23px}.pill{height:24px;min-height:24px;margin:2px;font-size:11px;gap:2px}.pill i{font-size:11px}.tip{margin-top:10px;padding-top:10px;min-height:0;font-size:13px}.summary{padding:15px;gap:3px 8px;grid-template-columns:38% 1fr}.statgrid>div+div{padding-left:8px}.statgrid b{font-size:21px}.big{font-size:32px}.caps span{display:none}.rec{font-size:13px;gap:6px;grid-template-columns:minmax(0,1fr) minmax(0,1fr) 50px 39px}.rec>span{gap:4px;flex-wrap:wrap}.rec>span:nth-child(-n+2){align-content:center;align-items:flex-start;flex-direction:column}.rec .value{font-size:12px}.rec .tag{padding:0 4px}.rec em{display:inline-block}.foot{font-size:11px}.records{margin-top:20px}}
 @media(max-width:375px){nav button{padding:4px 7px}.edgrid{grid-template-columns:1fr}.edgrid textarea{height:85px}.legend{gap:8px}.brand{font-size:19px}}
 @media print{body{background:white}nav,.actions,.jump,input[type=range]{display:none}.grid{grid-template-columns:1fr}.summary{break-inside:avoid}.wrap{padding:0}*{print-color-adjust:exact}}
+/* workbench styles */
 </style>
 <div class="wrap">
 <header><div class="brand"><svg aria-hidden="true" viewBox="0 0 36 36" fill="none" stroke-width="4"><path d="M2 10V6H23V10M12 26V30H34V26" stroke="#006b56"/><path d="M2 26V18H34V10" stroke="#2948a2"/></svg>Spanmatch<small>区间标注评测</small></div>
 <div class="actions"><button id="reset">重置</button><button class="solid" id="save">导出报告 <span aria-hidden="true">↓</span></button></div></header>
-<main><h1>每处标注，只算一次。</h1>
+<main><div role="group" id="modes" aria-label="评测任务"><button data-mode="spans">区间配对</button><!-- modes --></div>
+<section id="spans"><h1>每处标注，只算一次。</h1>
 <p>对比参考标注与模型预测。调整重叠门槛，看看哪两段文字可以配成一对。</p>
 <nav aria-label="选择案例"><button data-case="0">错位配对</button><button data-case="1">重复预测</button><button data-case="2">同词异类</button><button id="edit">编辑样例</button></nav>
 <div class="grid"><section class="board"><div class="row"><h2>区间对照</h2><div class="eyebrow" id="length"></div></div>
@@ -89,6 +91,8 @@ dialog textarea,dialog input{width:100%;border:1px solid #a8ada3;padding:9px 10p
 <div class="rec heading"><span>参考标注</span><span>模型预测</span><span>交并比</span><span>结果</span></div>
 <div id="result"></div></section>
 <details><summary>怎样判断命中？</summary><p>同一文档里的两个区间须标签相同，且有正长度的重叠。交并比（IoU）等于共用字符数除以两段合并后的字符数。这里的字符按Unicode码点计算，区间包含左端，不包含右端。门槛为0时也不会将两个仅首尾相接的区间配对。</p><p>先尽量多配对，再在同样的配对数下，让每对交并比向下取整到百万分之一后的总和最大。每条记录只能配一次。精确率是命中数除以预测数，召回率是命中数除以参考数。F1是命中数的两倍除以参考数和预测数之和。分母为零时记零。明细中的百分数为四舍五入的显示值。</p><p id="extraInfo"></p></details>
+</section>
+<!-- workspaces -->
 </main>
 <div class="foot"><span>MoonBit / 本机计算 · 无需联网</span><span id="status" role="status"></span><span>v0.1.0</span></div>
 </div>
@@ -210,7 +214,7 @@ function update(){
 document.querySelectorAll('[data-case]').forEach(el=>el.onclick=()=>select(+el.dataset.case));
 document.querySelectorAll('[data-jump]').forEach(el=>el.onclick=()=>{$('threshold').value=el.dataset.jump;update()});
 $('threshold').oninput=update;
-$('reset').onclick=()=>select(0);
+
 $('source').oninput=()=>{$('len').textContent=Array.from($('source').value).length+' / 80 个码点。首字从0开始。'};
 $('edit').onclick=()=>{
  $('source').value=sample.text;$('source').oninput();
@@ -238,10 +242,11 @@ $('form').onsubmit=e=>{
    select(-1);$('editor').close();
  }catch(e){$('err').textContent=e.message}
 };
-$('save').onclick=()=>{
- const url=URL.createObjectURL(new Blob([JSON.stringify(snapshot,null,2)],{type:'application/json'}));
- const a=document.createElement('a');a.href=url;a.download='spanmatch-report.json';a.click();
+function download(report,basename){
+ const url=URL.createObjectURL(new Blob([JSON.stringify(report,null,2)],{type:'application/json'}));
+ const a=document.createElement('a');a.href=url;a.download=basename+'-report.json';a.click();
  setTimeout(()=>URL.revokeObjectURL(url),1500);$('status').textContent='已生成JSON报告';
 };
 select(0);
+/* workspace code */
 </script></html>

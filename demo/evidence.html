@@ -1,0 +1,16 @@
+<section class="lab" id="evidence" hidden>
+<h1>这句话出自哪一段？</h1>
+<p>把逐字引文放回原文。遇到多处相同的句子，可以补充紧邻的上下文。每条未定位的引用也会计入多报。</p>
+<div class="board" style="margin-top:20px">
+<div class="row"><label for="article">原文 <small id="articleLen"></small></label>
+<div class="formrow"><button class="microbutton" id="loadArticle">打开本机TXT</button><input type="file" id="articleFile" accept=".txt,text/plain" hidden>
+<button class="microbutton" id="makeGold">选中文字加入参考</button></div></div>
+<textarea id="article" rows="3" maxlength="650000" spellcheck="false"></textarea>
+<div class="twocol">
+<label>参考区间 <small>每行填起点、终点和可选标签</small><textarea id="targets" rows="5" spellcheck="false"></textarea></label>
+<label>模型引文 <small>每行一条，也可填 引文|前文|后文|标签</small><textarea id="quotes" rows="5" spellcheck="false"></textarea></label>
+</div>
+<div class="controls"><label>最低交并比 <input id="ePercent" type="number" min="0" max="100" step="1" value="100"> %</label><small>按码点计数，默认标签为“证据”</small><button class="solid" id="evidenceRun">核对引文</button></div>
+<div class="notice" role="alert" id="evidenceError"></div></div>
+<div id="evidenceOutput" aria-live="polite"></div>
+</section>
