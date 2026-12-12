@@ -33,3 +33,13 @@ button:disabled{opacity:.52;cursor:not-allowed}
 .lab .twocol{grid-template-columns:1fr;gap:10px}.lab .board{padding:14px}
 .lab textarea{font-size:14px}.lab .measure{gap:6px 11px;font-size:13px}.lab .measure b{font-size:19px}.lab .item{gap:7px}.lab .item .why{width:100%;order:5}.lab .controls .solid{width:100%}.lab .formrow input[type=text]{width:100%}.lab .controls label{font-size:13px}}
 @media(max-width:352px){#modes button{font-size:12px}.lab .item .itemText{flex-basis:105px}}
+.maskkey{display:flex;flex-wrap:wrap;gap:12px;color:var(--mut);font-size:13px}.maskkey i{display:inline-block;width:13px;height:13px;vertical-align:-2px;border-radius:2px;margin-right:6px}
+.blanket{margin:21px 0 9px}.linebar{display:grid;align-items:center;grid-template-columns:52px minmax(0,1fr);gap:8px;font-size:14px;color:var(--mut);padding:6px 0}
+.rail{height:28px;position:relative;background:#efefe8;border:1px solid #dfe3d9;border-radius:4px;overflow:hidden}
+.rail i{position:absolute;top:0;bottom:0;min-width:1px}
+.good{background:#307b64}.short{background:repeating-linear-gradient(-45deg,#a13f1c 0 4px,#ed8d66 4px 8px)}
+.over{background:repeating-linear-gradient(45deg,#344f96 0 3px,#8ba6da 3px 6px)}.rawrail{background:#86928b}
+.railscale{display:flex;justify-content:space-between;margin-left:60px;font:12px var(--mono)}
+.gapgroup{max-height:245px;overflow:auto;display:flex;flex-wrap:wrap;gap:8px;padding:6px 2px}
+.gapgroup button{font:13px/1.4 var(--mono);min-height:34px;padding:5px 11px}
+.lab .focusgroup{padding-top:18px}.lab .focusgroup h3{font-size:16px}

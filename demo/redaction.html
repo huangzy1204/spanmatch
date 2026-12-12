@@ -1,0 +1,14 @@
+<section id="redaction" class="lab" hidden>
+<h1>有多少位置没有遮住？</h1>
+<p>只需长度和区间。相邻或重合的标记先合并，再算出漏遮和误遮的具体位置。请勿把敏感原文填入坐标框。</p>
+<div class="board" style="margin-top:20px">
+<div class="row"><label>文档长度 <input id="domain" value="64" style="width:145px" type="number" min="0" max="2147483647" step="1"></label>
+<small>起点从0开始，终点不计入</small></div>
+<div class="twocol">
+<label>应遮范围 <small>每行填起点和终点</small><textarea id="should" rows="4" spellcheck="false" autocomplete="off"></textarea></label>
+<label>实遮范围 <small>单位与左侧一致</small><textarea id="did" rows="4" spellcheck="false" autocomplete="off"></textarea></label>
+</div>
+<div class="controls"><small>也可直接输入字节、词元或帧号区间。</small><button class="solid" id="redactionRun">检查覆盖</button></div><div role="alert" class="notice" id="redactionError"></div>
+</div>
+<div id="redactionOutput" aria-live="polite"></div>
+</section>

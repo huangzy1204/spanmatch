@@ -114,7 +114,7 @@ const samples=[
   {text:'小宁去苏州听评弹',gold:[span(0,2,'人名'),span(3,5),span(6,8,'曲艺')],predicted:[span(0,2),span(3,5),span(6,8,'曲艺')],t:50}
 ];
 let sample,index,snapshot,focused='';
-const frac=r=>(r*100).toFixed(1).replace(/\.0$/,'')+'%';
+const frac=r=>r>0.999&&r<1?">99.9%":r>0&&r<0.001?"<0.1%":(r*100).toFixed(1).replace(/\.0$/,'')+'%';
 const add=(p,c,text,tag='span')=>{const a=document.createElement(tag);a.className=c;a.textContent=text;p.append(a);return a};
 function select(i){
  index=i;

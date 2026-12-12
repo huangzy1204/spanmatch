@@ -43,6 +43,25 @@ with sync_playwright() as pw:
   l('evidenceRun').click()
   assert p.locator('#evidenceOutput img').count()==0
   l('reset').click()
+  mode('redaction');check('mask')
+  r=export()['report']
+  assert r['missed']==[{'start':12,'stop':15},{'start':46,'stop':49}]
+  assert r['counts']['fn']==6 and r['counts']['fp']==4
+  p.locator('.gapgroup button').first.click()
+  assert '[9, 18)' in l('redactionOutput').inner_text()
+  p.get_by_text('显示全长',exact=True).click()
+  l('domain').fill('2147483647')
+  l('should').fill('1 2147483647');l('did').fill('1 2147483646')
+  l('redactionRun').click()
+  assert export()['report']['counts']['fn']==1
+  assert '>99.9%' in l('redactionOutput').inner_text()
+  l('domain').fill('3')
+  l('redactionRun').click()
+  assert '无效' in l('redactionError').inner_text() and l('save').is_disabled()
+  l('domain').fill('0');l('should').fill('');l('did').fill('')
+  l('redactionRun').click()
+  assert export()['report']['counts']['fn']==0
+  l('reset').click()
   # further modes
   mode('spans')
   assert l('tp').inner_text()=='2' and not errs
