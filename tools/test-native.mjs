@@ -31,6 +31,21 @@ assert.equal(rows(call(['--jsonl','--fail-fast'],mix,1)).length,2);
 const conll=JSON.parse(call(['--conll','BIO','example/locations.conll']));
 assert.deepEqual(conll.report.micro,JSON.parse(fixture('entities-report.json')).report.micro);
 assert.equal(JSON.parse(call(['--conll','BIO','--threshold-bps','5000'],fixture('locations.conll'))).report.micro.f1,1);
+// Cross-check file, typed JSON and web paths without exposing token text.
+for(const scheme of ['BIO','BIOES','BILOU']){
+  const input=scheme==='BIO'?fixture('locations.conll'):
+    '例 '+(scheme==='BIOES'?'S':'U')+'-CITY O\n\n词 O O';
+  for(const threshold_bps of [0,5000,10000]) {
+    const req=JSON.stringify({mode:'conll',input,scheme,threshold_bps});
+    const typed=JSON.parse(call([],req));
+    const viaFile=JSON.parse(call(['--conll',scheme,'--threshold-bps',String(threshold_bps)],input));
+    const js=spawnSync(process.execPath,['tools/batch.mjs'],{input:req,encoding:'utf8',timeout:15000});
+    assert.equal(js.status,0,js.stderr);
+    assert.deepEqual(JSON.parse(js.stdout),{line:1,...typed});
+    assert.deepEqual(typed.report,viaFile.report);
+    assert.ok(!JSON.stringify(typed).includes('例'));
+  }
+}
 const bad=call(['--conll','BIO'],'代号 I-NAME O',1);
 assert.match(bad,/BadGoldTag/);
 assert.ok(!bad.includes('代号'));

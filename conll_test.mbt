@@ -46,3 +46,37 @@ test "CoNLL errors use physical line numbers and disclose no raw token" {
     is Err(BadPredictedTag(3)),
   )
 }
+
+///|
+test "column request carries the original span indices without source tokens" {
+  let input =
+    #|{"mode":"conll","scheme":"BIO","input":"private1 B-PER B-PER\nprivate2 I-PER O\n\nword O O","threshold_bps":5000}
+  let response = @spanmatch.review_json(input)
+  assert_true(
+    response
+    is {
+      "ok": true,
+      "report": { "micro": { "tp": 1, "fn": 0, .. }, .. },
+      "spans": [
+        {
+          "id": "line-1",
+          "gold": [{ "start": 0, "stop": 2, "label": "PER", .. }],
+          "predicted": [{ "start": 0, "stop": 1, .. }],
+          ..
+        },
+        { "id": "line-4", "gold": [], "predicted": [], .. },
+      ],
+      ..
+    },
+  )
+  assert_false(response.stringify().contains("private"))
+}
+
+///|
+test "invalid column input has side and physical line without raw text" {
+  let input =
+    #|{"mode":"conll","scheme":"BILOU","input":"O O\n\nprivate O I-ORG","threshold_bps":10000}
+  let response = @spanmatch.review_json(input)
+  assert_true(response is { "ok": false, "detail": ["BadPredictedTag", 3], .. })
+  assert_false(response.stringify().contains("private"))
+}

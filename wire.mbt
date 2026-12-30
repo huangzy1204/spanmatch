@@ -39,6 +39,14 @@ priv struct TagRequest {
 }
 
 ///|
+#derive(FromJson)
+priv struct ColumnRequest {
+  scheme : TagScheme
+  threshold_bps : Int32
+  input : String
+}
+
+///|
 fn result_of(value : Json) -> Json {
   { "ok": true, "report": value }
 }
@@ -46,6 +54,18 @@ fn result_of(value : Json) -> Json {
 ///|
 fn dispatch(json : Json) -> Json raise {
   match json {
+    { "mode": "conll", .. } => {
+      let r : ColumnRequest = @json.from_json(json)
+      let docs = parse_conll(r.input, scheme=r.scheme)
+      let report = evaluate(docs, threshold_bps=r.threshold_bps)
+      // Keep the token intervals for inspecting individual mistakes. The
+      // source words and any auxiliary columns never enter the response.
+      {
+        "ok": true,
+        "report": @json.to_json(report),
+        "spans": @json.to_json(docs),
+      }
+    }
     { "mode": "tags", .. } => {
       let r : TagRequest = @json.from_json(json)
       let docs = r.documents.map(d => d.to_document(scheme=r.scheme))
@@ -119,6 +139,12 @@ pub fn review_json(input : String) -> Json {
           {
             "ok": false,
             "error": "Invalid annotation request",
+            "detail": @json.to_json(e),
+          }
+        ColumnError::_ as e =>
+          {
+            "ok": false,
+            "error": "Invalid CoNLL input",
             "detail": @json.to_json(e),
           }
         TagError::_ as e =>
