@@ -6,3 +6,5 @@ target
 .moonagent/
 bisect.coverage
 demo/index.html
+__pycache__/
+*.pyc

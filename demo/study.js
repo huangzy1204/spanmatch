@@ -26,7 +26,9 @@
      const segment=add(chart,cls,'');segment.style.width=(count/bench.sentences*100)+'%';
      const txt=add(desc,cls,'');txt.append(label+' ');add(txt,'',count,'b');
    }
-   add(area,'metricNote','持平的 '+bench.movement.unchanged+' 句中，有 '+bench.equal_f1_changed_hits.length+' 句命中的词发生了变化。','p');
+   const link=add(area,'metricNote','持平的 '+bench.movement.unchanged+' 句中，','p');
+   const tie=add(link,'link','有 '+bench.equal_f1_changed_hits.length+' 句命中项发生变化 ↗','button');
+   tie.id='showTied';tie.onclick=()=>{population.show('changed');$('population').scrollIntoView({block:'nearest'})};
    const interval=bench.interval;
    const note=add(out,'studyNote','按句重采样 '+interval.draws+' 次。F1 差值的 95% 百分位区间为 ['+
      (interval.low*100).toFixed(5)+', '+(interval.high*100).toFixed(5)+'] 个百分点，包含零。仅凭这次结果无法断言哪一种模型普遍更好。','p');
@@ -73,13 +75,14 @@
    if(!list.includes(selection))selection=list[0];
    details();
  }
- function reset(){filter.value='all';selection=4;buildList()}
+ const population=studyPopulation(samplesData.scores);
+ function reset(){filter.value='all';selection=4;buildList();population.close()}
  filter.onchange=buildList;
  selector.onchange=()=>{selection=+selector.value;details()};
  $('prevExample').onclick=()=>{selection=list[list.indexOf(selection)-1];details()};
  $('nextExample').onclick=()=>{selection=list[list.indexOf(selection)+1];details()};
  $('reviewReal').onclick=()=>{activate('compare');$('useReal').click()};
  labs.study={reset,report:()=>({mode:'study',models:summary.models,corpus:summary.corpus,benchmark:bench,
-   sample:real.samples[selection],review:computed.documents[selection]})};
+   ...($('population').hidden?{sample:real.samples[selection],review:computed.documents[selection]}:{sentences:samplesData.scores})})};
  benchmark();reset();
 }

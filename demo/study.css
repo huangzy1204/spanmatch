@@ -51,3 +51,26 @@
  .modelLine .tag{display:inline-block;font-size:11px;line-height:18px;margin-right:4px;padding:0 3px}
  .modelLine{grid-template-columns:1.5fr repeat(3,1fr);column-gap:4px}
 }
+.studyTabs{margin:0 0 14px;gap:10px}
+#showTied{min-height:auto;font-size:13px;text-align:left}
+#population{margin-top:17px}
+.popTools{margin-bottom:12px}
+.popTools select,.popTools input{font-size:13px}
+.popGrid{display:grid;grid-template-columns:minmax(265px, .85fr) minmax(365px,1.15fr);gap:26px;border-block:1px solid var(--line);padding-block:19px}
+.popChart{max-width:385px;margin:auto}
+.popChart svg{display:block;width:100%}
+.popGrid .caption{margin-top:11px}
+.popRight{min-width:0}
+.scoreRow{display:grid;grid-template-columns:1.2fr repeat(2,1fr) .8fr .8fr;gap:6px;text-align:right;padding:9px;width:100%;font:13px var(--mono);border:none;border-bottom:1px solid var(--line);border-radius:0}
+.scoreRow>span:first-child{text-align:left}
+.scoreRow.heading{background:var(--frost);font:13px var(--text);color:var(--mut)}
+.scoreRow[aria-pressed=true]{background:#ecf3ff;box-shadow:inset 3px 0 var(--blue)}
+#popDetail{display:flex;align-items:center;flex-wrap:wrap;gap:5px 20px;margin:14px 0}
+#popDetail:empty{display:none}
+#scoreTable .callout{padding:14px;color:var(--mut)}
+@media(max-width:1010px){.popGrid{grid-template-columns:minmax(0,1fr)}.popChart{width:min(350px,100%)}}
+@media(max-width:570px){
+ .scoreRow{font-size:11px;gap:3px;padding-inline:4px}
+ .scoreRow.heading{font-size:12px}.popTools>*{width:100%}.popTools select:first-child{flex:1}
+ .popTools .formrow{gap:6px}.scoreRow span{white-space:nowrap}
+}

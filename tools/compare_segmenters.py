@@ -13,12 +13,10 @@ import json
 import logging
 from pathlib import Path
 import subprocess
-import sys
 import tempfile
 import urllib.request
 import zipfile
 
-sys.dont_write_bytecode = True
 from ud_review import ROOT, NATIVE, SNAPSHOTS, corpus, counts
 
 MODEL_URL = 'https://github.com/lancopku/pkuseg-python/releases/download/v0.0.16/mixed.zip'
@@ -156,6 +154,17 @@ def evaluate(rows, predict, include_text=False):
     return request, response, summary
 
 
+def score_table(response):
+    # Publish only computed counts and scores. No gold spans, tokens or text.
+    result = ['id\tgold\ta_tp\ta_fp\ta_f1\tb_tp\tb_fp\tb_f1\tgained\tlost']
+    for d in response['report']['documents']:
+        a, b = d['change']['a'], d['change']['b']
+        values = [d['id'], a['tp']+a['fn'], a['tp'], a['fp'], a['f1'],
+                  b['tp'], b['fp'], b['f1'], len(d['gained']), len(d['lost'])]
+        result.append('\t'.join(map(str, values)))
+    return '\n'.join(result)+'\n'
+
+
 def main():
     if not __debug__:
         raise SystemExit('Run without -O to enable the independent checks.')
@@ -184,7 +193,11 @@ def main():
     write(cache/'report-500.json', scored)
     write(cache/'segmentation.json', demo)
     write(cache/'segmenters.json', result)
+    scores = score_table(scored)
+    (cache/'segmenter-scores.tsv').write_text(scores, encoding='utf-8')
     if args.check:
+        if (ROOT/'example/segmenter-scores.tsv').read_text(encoding='utf-8') != scores:
+            raise SystemExit('Per-sentence scores differ from the published table.')
         for name in ('segmentation.json', 'segmenters.json'):
             actual = json.loads((cache/name).read_bytes())
             expected = json.loads((ROOT/'example'/name).read_bytes())

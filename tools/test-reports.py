@@ -18,7 +18,8 @@ def run(browser, width, folder):
     p.on('pageerror', lambda e: errors.append(str(e)))
     p.on('console', lambda m: errors.append(m.text) if m.type == 'error' else None)
     p.goto(url+'#study', wait_until='networkidle')
-    el = lambda name: p.locator('#'+name)
+    def el(name):
+        return p.locator('#'+name)
 
     def switch(name):
         button = p.locator('[data-mode="'+name+'"]')
@@ -66,6 +67,24 @@ def run(browser, width, folder):
     el('studyFilter').select_option('hidden')
     assert el('sampleIndex').input_value() == '4' and el('nextExample').is_disabled()
     report('study', ['500 句','PKUSEG','C05','南入口'], [])
+    el('showTied').click()
+    assert len(download()['sentences'])==500 and el('sampleIndex').is_hidden()
+    assert 'test-s5' in el('popDetail').inner_text()
+    assert p.locator('#scatter circle:not(.focusDot)').count()==24
+    assert p.locator('#scoreTable button').count()==8
+    el('popPages').get_by_text('下一页').click()
+    assert '9–16' in el('popPages').inner_text()
+    el('popFilter').select_option('loss')
+    assert p.locator('#scatter circle:not(.focusDot)').count()==176
+    el('popOrder').select_option('lost')
+    el('popFind').fill('absent')
+    assert p.locator('#scoreTable button').count()==0 and not el('popDetail').inner_text()
+    el('studyAll').click()
+    assert p.locator('#scatter circle:not(.focusDot)').count()==500
+    el('popFind').fill('test-s321')
+    assert 'test-s321' in el('popDetail').inner_text()
+    report('study',['test-s1','test-s500','PKUSEG'], ['南入口'])
+    el('studySamples').click()
     el('reviewReal').click()
     assert el('compare').is_visible() and len(download()['report']['documents']) == 24
     assert download()['names'] == ['Jieba','PKUSEG']

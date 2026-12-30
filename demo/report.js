@@ -116,6 +116,17 @@ function renderReport(id,data){
      note(data.corpus+' · '+b.sentences+' 句 · '+b.reference_tokens+' 个参考词元 · 严格匹配。');
      comparison({...b.movement,micro:b.micro},b.interval,[data.models.a,data.models.b]);
      note('其中 '+b.equal_f1_changed_hits.length+' 句得分持平但命中项有变化。');
+     if(data.sentences){
+       title('公开测试集逐句分数');
+       const fig=el('figure',main);
+       fig.append(doc.importNode(scatterPlot(data.sentences),true));
+       el('figcaption',fig,'横轴为 A 的 F1，纵轴为 B 的 F1。对角线表示同分。');
+       table(['句子','参考数','A · F1','B · F1','新命中','丢失'],data.sentences.map(x=>[
+         x.id,x.gold,pct(x.a_f1),pct(x.b_f1),x.gained,x.lost
+       ]));
+       note('数据来源 · UD Chinese GSDSimp r2.19 测试集，Peng Qi、Koichi Yasuoka 等，CC BY-SA 4.0。仅附模型输出的统计。');
+       break;
+     }
      title('独立示例 '+s.id+' · 不计入公开测试集');
      for(const [key,name] of [['gold','参考'],['a','Jieba'],['b','PKUSEG']]){
        const lane=el('div',main,undefined,'lane');
@@ -125,6 +136,6 @@ function renderReport(id,data){
      break;
    }
  }
- el('footer',main,'Spanmatch · 本机生成　/　'+(id==='study'?'仅附原创演示短句。':'未附输入正文。分享前请核对编号和标签。')+'　/　浏览器打印可保存为 PDF');
+ el('footer',main,'Spanmatch · 本机生成　/　'+(id==='study'&&!data.sentences?'仅附原创演示短句。':'未附输入正文。分享前请核对编号和标签。')+'　/　浏览器打印可保存为 PDF');
  return '<!doctype html>\n'+doc.documentElement.outerHTML;
 }

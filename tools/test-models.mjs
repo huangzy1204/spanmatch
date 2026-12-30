@@ -48,3 +48,25 @@ assert.deepEqual(ties[0].gained,[5,6]);
 assert.deepEqual(ties[0].lost,[7,8]);
 assert.ok(!cli.stdout.includes('长江'));
 console.log('Model fixtures passed: boundaries, token text, counts, tied regression, JS and native.');
+
+const [schema,...entries]=fixture('segmenter-scores.tsv').trim().split(/\r?\n/).map(s=>s.split('\t'));
+const perSentence=entries.map(row=>Object.fromEntries(schema.map((name,i)=>[name,i?Number(row[i]):row[i]])));
+const population=summary.benchmark;
+assert.equal(perSentence.length,population.sentences);
+assert.equal(new Set(perSentence.map(r=>r.id)).size,population.sentences);
+const sum=fn=>perSentence.reduce((n,r)=>n+fn(r),0);
+for (const model of ['a','b']){
+  const side=population.micro[model];
+  for(const row of perSentence){
+    const tp=row[model+'_tp'],fp=row[model+'_fp'];
+    assert.equal(row[model+'_f1'],2*tp/(row.gold+tp+fp));
+    assert.equal(row.b_tp-row.a_tp,row.gained-row.lost);
+  }
+  assert.equal(sum(r=>r[model+'_tp']),side.tp);
+  assert.equal(sum(r=>r[model+'_fp']),side.fp);
+  assert.equal(sum(r=>r.gold)-side.tp,side.fn);
+}
+assert.equal(sum(r=>r.gained),population.gained);
+assert.equal(sum(r=>r.lost),population.lost);
+assert.deepEqual(perSentence.filter(r=>r.a_f1===r.b_f1&&(r.gained||r.lost)).map(r=>r.id),population.equal_f1_changed_hits);
+console.log('Validated all 500 sentence summaries and changed hits.');

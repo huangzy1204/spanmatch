@@ -31,7 +31,10 @@ const icons={
 };
 const version=/^version = "([^"]+)"/m.exec(read('moon.mod'))[1];
 const literal=x=>JSON.stringify(x).replaceAll('<','\\u003c');
-const fixtures={
+const [columns,...rows]=read('example/segmenter-scores.tsv').trim().split(/\r?\n/).map(row=>row.split('\t'));
+const scores=rows.map(row=>Object.fromEntries(columns.map((key,i)=>[key,i?Number(row[i]):row[i]])));
+if(scores.length!==500||scores.some(row=>!(row.a_f1>=0&&row.a_f1<=1&&row.b_f1>=0&&row.b_f1<=1)))throw Error('Missing benchmark results');
+const fixtures={scores,
   real:JSON.parse(read('example/segmentation.json')),summary:JSON.parse(read('example/segmenters.json')),
   gold:read('example/doccano-gold.jsonl').trim(),predicted:read('example/doccano-predicted.jsonl').trim(),
   tasks:read('example/label-studio.json').trim()
@@ -45,7 +48,7 @@ const end=/export\s*\{\s*([\w$]+)\s+as\s+scoreSpans\s*\}\s*;?\s*$/;
 if(!end.test(js)||/<\/script/i.test(js))throw Error('Check ESM wrapper before embedding');
 js=js.replace(end,'return $1;');
 const notices=['LICENSE','NOTICE'].map(p=>read(p).replaceAll('&','&amp;').replaceAll('<','&lt;')).join('\n');
-const code=['workbench','charts',...modes.map(([id])=>id),'report'].map(id=>read('demo/'+id+'.js')).join('\n');
+const code=['workbench','charts','population',...modes.map(([id])=>id),'report'].map(id=>read('demo/'+id+'.js')).join('\n');
 if(/<\/script/i.test(code))throw Error('Unescaped script terminator');
 const markup=modes.map(([id,label,kind])=>
   (id==='spans'?'<div class="navLabel">评测工具</div>':id==='study'?'<div class="navLabel">模型案例</div>':'')+
