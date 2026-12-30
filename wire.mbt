@@ -31,6 +31,14 @@ priv struct PairRequest {
 }
 
 ///|
+#derive(FromJson)
+priv struct TagRequest {
+  scheme : TagScheme
+  threshold_bps : Int32
+  documents : Array[TaggedDocument]
+}
+
+///|
 fn result_of(value : Json) -> Json {
   { "ok": true, "report": value }
 }
@@ -38,6 +46,11 @@ fn result_of(value : Json) -> Json {
 ///|
 fn dispatch(json : Json) -> Json raise {
   match json {
+    { "mode": "tags", .. } => {
+      let r : TagRequest = @json.from_json(json)
+      let docs = r.documents.map(d => d.to_document(scheme=r.scheme))
+      result_of(@json.to_json(evaluate(docs, threshold_bps=r.threshold_bps)))
+    }
     { "mode": "evidence", .. } => {
       let r : QuoteRequest = @json.from_json(json)
       result_of(
@@ -99,6 +112,12 @@ pub fn evaluate_json(input : String) -> String {
           {
             "ok": false,
             "error": "Invalid annotation request",
+            "detail": @json.to_json(e),
+          }
+        TagError::_ as e =>
+          {
+            "ok": false,
+            "error": "Invalid tag sequence",
             "detail": @json.to_json(e),
           }
         ResampleError::_ as e =>

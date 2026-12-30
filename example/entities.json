@@ -1,0 +1,12 @@
+{
+  "mode": "tags",
+  "scheme": "BIO",
+  "threshold_bps": 10000,
+  "documents": [
+    {
+      "id": "city-1",
+      "gold":      ["B-PER", "I-PER", "O", "B-LOC", "I-LOC"],
+      "predicted": ["B-PER", "I-PER", "O", "B-LOC", "O"]
+    }
+  ]
+}

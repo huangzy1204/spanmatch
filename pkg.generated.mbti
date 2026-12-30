@@ -13,6 +13,10 @@ pub fn check_evidence(String, Array[Span], Array[Citation], threshold_bps? : Int
 
 pub fn compare_models(Array[PairInput], threshold_bps? : Int32) -> Comparison raise SpanError
 
+pub fn decode_tags(Array[String], scheme? : TagScheme, id? : String, side? : String) -> Array[Span] raise TagError
+
+pub fn encode_tags(Int32, Array[Span], scheme? : TagScheme) -> Array[String] raise TagError
+
 pub fn evaluate(Array[Document], threshold_bps? : Int32) -> Report raise SpanError
 
 pub fn evaluate_json(String) -> String
@@ -22,6 +26,8 @@ pub fn locate(String, String, prefix? : String, suffix? : String, limit? : Int32
 pub fn masked_text(String, Array[Interval]) -> String raise SpanError
 
 pub fn paired_bootstrap(Comparison, draws? : Int32, seed? : Int32) -> PairedInterval raise ResampleError
+
+pub fn project_tokens(Array[Interval], Array[Span]) -> Array[Span] raise TagError
 
 pub fn text_document(String, String, gold~ : Array[Span], predicted~ : Array[Span], gold_unit? : UnitOfText, predicted_unit? : UnitOfText) -> Document raise SpanError
 
@@ -43,6 +49,17 @@ pub(all) suberror SpanError {
   InvalidOffset(UnitOfText, Int32)
   MalformedText(Int32)
   TextTooLong
+}
+
+#derive(Eq, @debug.Debug, @json.ToJson)
+pub(all) suberror TagError {
+  InvalidTag(String, String, Int32)
+  UnexpectedInside(String, String, Int32)
+  IncompleteEntity(String, String, Int32)
+  TokenCountMismatch(String, Int32, Int32)
+  InvalidTokenOffset(Int32)
+  InvalidTokenSpan(Int32)
+  NestedOrOverlapping(Int32)
 }
 
 // Types and methods
@@ -221,6 +238,21 @@ pub(all) struct Span {
   stop : Int32
   label : String
 }
+
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
+pub(all) enum TagScheme {
+  BIO
+  BIOES
+  BILOU
+}
+
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
+pub(all) struct TaggedDocument {
+  id : String
+  gold : Array[String]
+  predicted : Array[String]
+}
+pub fn TaggedDocument::to_document(Self, scheme? : TagScheme) -> Document raise TagError
 
 type TextIndex
 pub fn TextIndex::convert(Self, Int32, source~ : UnitOfText, target~ : UnitOfText) -> Int32 raise SpanError
