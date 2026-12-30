@@ -1,0 +1,173 @@
+# Spanmatch 使用指南
+
+[项目首页](../README.md) · [坐标导入](imports.md) · [模型实测](segmenters.md) · [在线工作台](https://huangzy1204.github.io/spanmatch/)
+
+以下命令均在源码根目录执行。
+
+## 原生命令行
+
+只需要MoonBit和本机C工具链。先执行 `moon run cmd/spanmatch --target native -- --help`。不带路径或路径为 `-` 时从标准输入读取。文件使用UTF-8。
+
+```sh
+moon run cmd/spanmatch --target native -- example/input.json
+moon run cmd/spanmatch --target native -- --conll BIO example/locations.conll
+moon run cmd/spanmatch --target native -- --conll BIO --threshold-bps 5000 example/locations.conll
+moon run cmd/spanmatch --target native -- --jsonl example/checks.jsonl
+```
+
+按上面四条命令依次运行，预计命中2处、1处、2处，最后输出三条带行号的独立结果。用 `--example` 打印示例请求。`--pretty` 用于单个 JSON、CoNLL 或标注文件导入。`--jsonl --fail-fast` 遇到首条错误停止，默认逐行继续。直接运行原生二进制时成功退出码为0、数据错误为1、用法错误、空输入或文件读取失败为2。
+
+CoNLL行以空格或制表符分列，**最后两列**依次为参考和预测标签。空行或 `-DOCSTART-` 分句。示例中“小林”已准确匹配，“广”只覆盖“广州”的一半。只有按50%门槛放宽时，第二个实体也能命中。报告中的文档ID是句首的物理行号，未知标签和未闭合的实体会给出出错侧和行号。该模式在内存中汇总一份多句语料，超大独立请求请选用流式JSONL。
+
+## 为什么不能先挑最像的一对
+
+原文“广州图书馆东门入口”，四段的标签都是“地点”。若门槛为40%，只按重合度从大到小选择，会先配G1与P1，剩下的G2与P2完全不重叠。
+
+| 参考区间 | P1 广州图书馆东门入口 | P2 广州 |
+|---|---:|---:|
+| G1 广州图书馆 | 5/9 | 2/5 |
+| G2 东门入口 | 4/9 | 0 |
+
+全局选择G1与P2、G2与P1能命中两处。门槛升至41%后，2/5不再达标。这组输入和预期结果见 `example/input.json` 与 `example/report.json`。
+
+## 混合坐标和计分规则
+
+使用 `text_document` 可让标注端和预测端保留不同的下标单位。下面是一个可放入调用方包中的函数。
+
+```moonbit
+fn example() -> Double raise @spanmatch.SpanError {
+  let s = @spanmatch.text_document(
+    "mixed", "粤🙂文",
+    gold=[{start:3, stop:7, label:"表情"}],
+    predicted=[{start:1, stop:3, label:"表情"}],
+    gold_unit=Utf8, predicted_unit=Utf16,
+  )
+  @spanmatch.evaluate([s]).micro.f1()
+}
+```
+
+UTF-8中的字节范围[3,7)和浏览器UTF-16范围[1,3)都指向同一个表情。`text_document`先把两个范围转换到Unicode码点坐标，再比较边界。若需要保留原始字节、毫秒、视频帧或词元为计量单位，可直接构建 `Document`，同一文档内两侧须使用同一单位。JSON的区间模式只接收统一坐标。
+
+- `evaluate(documents, threshold_bps=10000)` 默认只认完全重合。门槛是0至10000的整数，4000表示40%。设为0时仍要求有正长度的交集。
+- `TextIndex::new(text)` 建立偏移表。`convert` 和 `translate` 拒绝落在UTF-8字符内部或UTF-16代理对中间的下标。没有自动正规化，组合字符按码点计数。
+- `evaluate_json(input)` 接收 `threshold_bps` 和 `documents`，后者的元素包含 `id`、`size`、`gold`、`predicted`。每个区间都需提供整数 `start`、`stop` 和非空白 `label`。标签大小写敏感，文档ID唯一，区间满足0 ≤ start < stop ≤ size。坐标为有符号32位整数。命令行单参数适合小样例，长语料请直接调用库函数。
+- 成功返回 `ok=true` 和 `report`。明细中的索引从0开始，对应输入顺序。失败返回 `ok=false` 和错误信息。区间校验错误会有 `detail` 数组。轻量入口 `cmd/main` 处理无效请求时退出码为2。程序不修改调用方传入的区间列表。
+- 每条参考和预测最多使用一次。TP为配对数，FP为多报数，FN为漏报数。精确率、召回率、F1的分母为零时取零。微平均先合并计数，宏平均对两侧出现过的标签逐类计算F1后取算术平均。两侧全空时宏平均也取零。
+
+## 实现和边界
+
+严格匹配用（标签、起点、终点）索引预测下标，按输入顺序消费，期望线性时间。宽松匹配先在参考侧和预测侧分别合并相同的三元组，记录每组的原始下标和数量。按标签和区间起点扫描，只比较仍可能相交的异侧组。用64位整数计算交集长度 × 10000 和并集长度 × 门槛，比较时没有舍入。
+
+配对先最大化命中数，再最大化交并比之和。每条边的权重取交并比乘一百万后向下取整的值。候选图按连通分量求解，孤立边可以直接配对。其他分量用最短增广路寻找新配对，允许撤销旧配对。没有重复的分量只需记录已配对的反向边。有重复的分量按数量设置容量，一次可以沿同一条路送出多个单位。最后展开到原始下标，多出来的重复预测仍算多报。出现同分方案时按标签、起点、终点确定遍历顺序，重复项内部按输入次序展开。配对结果中的下标仍指向原始数组。
+
+设 n 为两侧区间总数，u 为两侧各自去重后的组数之和，k 为同标签相交的异侧组对数。分组与生成候选的期望开销为 O(n + u log u + k)，另需邻接表排序、增广和结果排序。所有区间各不相同且彼此相交时，候选图仍可能达到平方规模。大批相互独立的文档应分开传入。[性能测量和复现](performance.md)列出了重复区间、稠密区间和长文引文的对照实验。
+
+## 阈值曲线
+
+`threshold_curve(documents)` 返回微平均计数的全部变化点，第一点从 0 开始。每一点都适用到下一个起点减 1，最后一点一直延续到 10000。相同计数区间内，具体配对仍可能改变。
+
+```sh
+moon run cmd/spanmatch --target native -- example/curve.json
+```
+
+门槛整数分别为 0、4001、5556 时，命中数依次为 2、1、0。提高门槛只会删除候选边，最优命中数不会升高。算法按文档分别二分查找计数下降的位置，利用已有配对中最低的交并比跳过保证可行的区间，最后合并所有文档在相同门槛处的变化。
+
+`comparison_curve(samples)` 分别在同一组参考上求 A、B 的变化点，再按门槛合并。两边同时发生变化只输出一次。返回的每条记录包括 `threshold_bps` 和 `change`，其中 `delta_f1` 等于 B 减 A。两条曲线各自单调不增，但相对排名可以反转。「模型对比」中的曲线分界按钮会按所选门槛重新计算明细。为避免浏览器长时间无响应，页面对大规模密集候选跳过曲线计算，库和命令行仍可直接使用。
+
+## 源码导航
+
+| 目标 | 入口 |
+|---|---|
+| 了解数据类型和分数 | [spanmatch.mbt](../spanmatch.mbt)、[evaluate.mbt](../evaluate.mbt)、[生成的接口](../pkg.generated.mbti) |
+| 跟踪候选、配对与重复预测 | [candidate.mbt](../candidate.mbt)、[assignment.mbt](../assignment.mbt)、[unit_paths.mbt](../unit_paths.mbt) |
+| 核对引文和偏移 | [offsets.mbt](../offsets.mbt)、[anchors.mbt](../anchors.mbt)、[quote_set.mbt](../quote_set.mbt)、[evidence.mbt](../evidence.mbt) |
+| 复核脱敏和模型差异 | [coverage.mbt](../coverage.mbt)、[paired.mbt](../paired.mbt)、[resample.mbt](../resample.mbt) |
+| 核对阈值和标注工具导入 | [curve.mbt](../curve.mbt)、[annotations.mbt](../annotations.mbt)、[input.mbt](../input.mbt) |
+| 处理实体标注与外部输入 | [tags.mbt](../tags.mbt)、[conll.mbt](../conll.mbt)、[wire.mbt](../wire.mbt)、[命令行](../cmd/spanmatch/main.mbt) |
+
+## 逐字定位引文
+
+`locate("甲说可以。乙说可以。", "可以", prefix="乙说")` 只返回第二个“可以”的范围，前后文参与判别但不计入引文本身。`count` 是包括相互重叠候选在内的精确总数，`ranges` 最多保留 `limit` 条，默认16条。空引文没有候选。单条查询用KMP扫描，时间随文本和查询长度线性增长。不合并空格、不替换标点，也不把第一处出现自动认定为正确答案。
+
+## 长文问答的引文核对
+
+`check_evidence(text, gold, claims, threshold_bps=10000)` 对原文中的字符区间进行统计，不评判答案语义。每条模型引文由原句、标签、前文和后文四项组成，缺少上下文时填空串。单条查询使用KMP。多条查询时，自动把上下文和引文建成一棵前缀树，使用Aho-Corasick算法一次扫描定位所有引文。
+
+只有唯一定位且通过一对一配对的引用才得分。报告保留九种状态，区分完全或部分命中、原文未找到、重复原文无法定位、重复预测、标签错误、重合度不足、与另一预测竞争及无关片段。未能定位的预测仍计入多报，避免只给“能找到”的引文打分。每条最多返回八个候选位置和实际总数。拒绝项的参考位置仅供定位，不增加分数。
+
+若要把相同的一组引用用于不同文档，可用 `QuoteSet::new(claims)` 编译一次，再调用 `find(text, limit=8)`。每个查询独立返回准确的出现总数和最早的若干个位置，顺序与输入一致。设 `limit=0` 只计数。重叠出现的片段也会计入。同一个完整字符串可以有不同的前文和后文分界，返回的坐标只包含引文本身。
+
+在每个字符结束处只记录最长匹配状态，随后逆序沿失败链接合并计数及最早的几个位置。这样即使有很多嵌套的引文，也不必把全部匹配位置展开。用 `node tools/bench-quotes.mjs` 测试10万码点中的1、16、128和512条引文，另可传入旧版可信构建的webapi.js路径，在测量时逐字节对照输出。
+
+## 接入BIO、BIOES与BILOU标注
+
+[实体样例](../example/entities.json)把“小、林、去、广、州”看作五个词元。参考标签和预测标签都找到了“小林”，但预测只标了“广”。严格匹配给出1次命中、1次多报、1次漏报。把门槛设为5000时，“广”与“广州”的交并比恰好达到50%，两个实体都能配对。这里按实体而非每个词元计分。
+
+- `decode_tags` 将标签还原为半开区间。BIO采用IOB2约定，每个实体从B开始。BIOES以S表示单词元实体，以E结束多词元实体。BILOU对应U、L。
+- `encode_tags` 支持无序输入，拒绝扁平标签无法无损表示的重叠或重复实体。标签名可含连字符，解析只拆分第一个连字符。
+- `TaggedDocument::to_document` 要求两侧使用相同分词和相同长度。遇到孤立I、类别切换不合法、缺少终止标签等错误，返回出错侧和位置，不自行修复。
+- `project_tokens` 用分词器提供的位置表把词元范围转换到字符、字节等坐标。位置表必须有序、非空跨度且互不重叠。跨词元实体保留其间的空白。
+
+## 脱敏覆盖检查
+
+给 `audit_redaction(size, expected, actual)` 传入需遮盖区间和实际遮盖区间。先分别合并重叠及相邻部分，再计算应遮未遮、遮盖过度、正确覆盖的精确位置。指标按位置数计算，重复区间不会重复计分。时间复杂度主要来自排序，空间与区间数有关，无需创建与全文长度相同的掩码。范围报告不携带正文或标签。
+
+`masked_text(text, ranges)` 按码点生成本地预览。它只处理传入的范围，不会自动发现敏感信息。展示预览前，建议将参考范围与实际范围同时遮住，避免直接显示漏遮的字符。只提供坐标也可以完成检查。相邻上下文仍可能有辨识性，请勿直接对外分享预览。
+
+## 比较同一批样本上的两个模型
+
+`compare_models(samples, threshold_bps=10000)` 的每条样本都只存一份原文长度和参考标注，A、B各有独立预测数组。正差值表示B的表现更好。全局指标通过累计计数计算，逐文档的进退用整数交叉相乘比较。
+
+`gained` 是B新命中的参考下标，`lost` 是B不再命中的参考下标，`both_missed` 是两边都遗漏的参考下标。`extra_a` 与 `extra_b` 分别指向原预测。即使F1打平，也能看到是否换了一批命中项。当存在多个同等最优方案时，具体下标代表其中一种配法。即使两侧有重复，单纯改变相同预测的顺序也不会产生新命中或丢失。
+
+### 差值的抽样波动
+
+`paired_bootstrap(comparison, draws=1000, seed=20261212)` 以文档为单位有放回抽样，每次两边共用同一组下标，重新汇总TP、FP和FN，再计算B与A的微平均F1差值。返回原始差值及自助分布2.5%、97.5%最近秩分位点。可用[配对重采样的评测思路](https://aclanthology.org/W04-3250/)理解这种设计。种子决定可复现的伪随机序列，不用于加密。只接受2条及以上样本，重采样次数范围为100到100000。
+
+它用于观察一批样本的波动。样本较少、文档相关或抽样有偏时区间可能误导。建议以独立来源为分组单位，连同样本数、种子及原始差值报告。不能由此推断部署后的必然收益。
+
+## 统一的请求格式
+
+`evaluate_json`、命令行和网页共用同一套解码逻辑。[三行完整样例](../example/checks.jsonl)各含一个独立请求。
+
+| mode值 | 输入 | 结果 |
+|---|---|---|
+| spans或省略 | documents、threshold_bps | 逐对区间、分标签统计、宏微平均 |
+| comparison_curve | samples | A 与 B 的合并阈值变化点及微平均差值 |
+| curve | documents | 按阈值递增排列的微平均计数变化点 |
+| parse_samples | input（配对样本字符串） | 严格解码的配对数据，去除文本等额外字段 |
+| doccano | gold、predicted（导出内容字符串）、unit、threshold_bps | 按 ID 或唯一原文对齐的报告与码点区间 |
+| label_studio | input（任务导出字符串）、unit、threshold_bps | 单组标注和单组预测的报告与码点区间 |
+| tags | scheme、threshold_bps、documents，文档内含id、gold及predicted标签数组 | 实体级一对一配对和分标签指标 |
+| conll | scheme、threshold_bps、input（按行排列的文本） | 实体报告及句内区间 spans，原文列不进入结果 |
+| evidence | text、gold、claims、threshold_bps | 每条引用定位结果、未命中参考与计数 |
+| redaction | size、expected、actual | 漏遮、误遮、正确覆盖的区间及位置数 |
+| compare | samples、threshold_bps，可选bootstrap布尔值 | 两系统的文档和标签差异，可选差值区间 |
+
+位置均为从0开始的半开区间。请求中若含真实语料，推荐本机离线处理。仅比较脱敏范围时只需提供坐标。错误报告会省略原始输入，但文档ID及标签可能进入分析结果，请使用不含个人信息的代号。
+
+### 批量运行
+
+使用UTF-8编码数据。网页和命令行都会拒绝重复字段，包括嵌套对象中的同名字段和等价的转义写法。两种批处理入口遇到无法解码的字节时以退出码2停止。每行一个独立请求，不会将上一行的区间与下一行混合。希望跨文档聚合时，把一批文档放入同一个请求。
+
+```sh
+moon build --target js --release
+node tools/batch.mjs example/checks.jsonl > reports.jsonl
+node tools/batch.mjs --fail-fast - < example/checks.jsonl
+node tools/test-batch.mjs
+```
+
+读取文件或标准输入，跳过空行并保留实际行号。每个非空行对应一个JSON输出，非法记录报告失败并继续，指定 `--fail-fast` 时止于第一条错误。成功退出码为0，部分数据无效为1，缺少构建产物、空输入或读取失败为2。每次仅处理一个请求，单条过大的输入和高密度配对仍需相应的内存。请使用不同文件作为输入和输出。
+
+### 浏览器操作
+
+打开离线页面的「引文核对」，可导入UTF-8文本，选中文字添加参考，在右侧逐行输入引文。重复引文可用 `原句|前文|后文|标签` 精确限定，结果中的区间可回跳到正文。浏览器文本框把换行统一到LF，带回车的外部坐标须先对齐。若需处理含换行或竖线的引文，建议走JSON接口。编辑后旧结果自动失效，重新计算后方可导出。
+
+若需复现交互测试，可在安装了 Python Playwright 和 Chromium 的环境执行 `python3 tools/test-ui.py` 和 `python3 tools/test-reports.py`。使用本机Chrome时可设置 `SPANMATCH_BROWSER=chrome`。WebKit 测试可设置 `SPANMATCH_ENGINE=webkit` 并取消 Chrome 设置。测试拦截页面的外网请求。
+
+在「脱敏检查」输入文档长度及两侧的区间坐标，点差异清单里的任意一段即可放大查看。演示只要求坐标。总长极大时，哪怕只漏遮一个位置也会列出范围，界面不会把未覆盖完全的比例显示成100%。
+
+「模型对比」接受每行一条样本、样本数组或带有 `samples` 的单个JSON对象。页面控件决定阈值及是否重采样。切换A和B可反向分析变化，筛选“持平但命中项变化”可排查同分下的错误迁移。下载的JSON保留全部文档和标签指标。在“查看或编辑 JSON”中可展开原始输入。“互换 A 和 B”只改变对比方向，输入内容保持原样。报告中的 swapped 字段记录这次交换。页面不向服务器发送数据。
+
+
+「实体识别」可粘贴或导入CoNLL标注。先选BIO、BIOES或BILOU，再点“载入当前格式示例”，或直接输入自己的文件。点结果中的参考行号、预测行号可回到相应的词元。门槛变化后须重新计算。格式错误会标出物理行号和出错侧。网页限制一万行、五十万个UTF-16单位。报告保留实体类别与句内坐标，省略原文列。

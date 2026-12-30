@@ -1,6 +1,6 @@
 name = "huangzy1204/spanmatch"
 
-version = "0.1.0"
+version = "0.2.0"
 
 readme = "README.md"
 
@@ -10,6 +10,6 @@ keywords = [ "nlp", "evaluation", "spans", "matching", "unicode" ]
 
 preferred_target = "wasm-gc"
 
-description = "Evaluate Unicode spans, citations, redaction coverage and BIO entities. Compare two models with one-to-one matching and paired bootstrap intervals."
+description = "One-to-one span evaluation with Unicode offsets, entity imports, IoU curves, citation checks, redaction audits and paired model comparisons."
 
 repository = "https://github.com/huangzy1204/spanmatch"

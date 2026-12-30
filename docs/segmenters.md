@@ -18,11 +18,23 @@ B 比 A 高约 **1.08 个百分点**。按句子配对重采样 1,000 次，种�
 - 例如 `test-s5`，两边各命中 7 个，F1 同为 0.70。B 找回了 [7,8) 和 [8,9)，但丢失了 [9,11) 和 [11,12)。若这四个位置属于业务关心的词，仅看均分就不足以决定是否替换模型。
 - 脚本另用 Python 集合运算对照每句的得失、共同漏报、多报下标及汇总分数。两个实现的差异为 0。[完整统计与输入摘要](../example/segmenters.json)
 
+### 阈值怎么影响结论
+
+上述主结果要求起点和终点完全一致。若下游应用允许部分重叠，`comparison_curve` 给出 21 个计分区间。下表从同一批预测中取三个门槛。选择门槛应遵循任务定义，不能事后只报告差异最大的一档。
+
+| 最低交并比 | Jieba F1 | PKUSEG F1 | B − A（百分点） |
+|---:|---:|---:|---:|
+| 50% | 92.98% | 93.39% | +0.40 |
+| 75% | 80.30% | 82.95% | +2.65 |
+| 100% | 79.89% | 80.97% | +1.08 |
+
+差值按舍入前的分数计算。工作台的「分词实测」可以展开曲线，逐句明细始终按严格口径显示。要在不同门槛下重算每句的得失，请在「模型对比」载入复现脚本生成的完整配对输入。
+
 ## 可操作的 24 句独立示例
 
 [原始参考切分](../example/segmentation-input.tsv)是为本项目单独编写的教学样例。先确定参考，再实际运行同一组模型，得到[可直接评分的输入](../example/segmentation.json)。这 24 句没有加入上面 500 句统计。示例的参考切分是一种标注约定，遇到歧义可以另行标注对比。
 
-在[网页](https://huangzy1204.github.io/spanmatch/)的「模型对比」中载入分词实例，筛选“持平但命中项变化”。也可以直接用原生程序重算。
+打开[分词实测](https://huangzy1204.github.io/spanmatch/#study)可检查 C05。点击“500 句明细”查看[逐句统计](../example/segmenter-scores.tsv)及散点图。点击持平句中的变化数量可以筛选全部 24 条同分变化。也可以直接用原生程序重算。
 
 ```sh
 moon run cmd/spanmatch --target native -- example/segmentation.json
@@ -41,7 +53,7 @@ python3.12 -m venv ../segment-env
 ../segment-env/bin/python tools/compare_segmenters.py --cache ../segment-data --download --check
 ```
 
-再次运行可以去掉 `--download`。脚本校验语料、词典和模型摘要后才加载。它在缓存目录中生成 `comparison-500.json`、`report-500.json`、`segmentation.json` 和 `segmenters.json`。前两个文件分别是完整评测输入和输出，包含位置及句子 ID，不附原文。后两个文件用于对照仓库记录。`--check` 要求二者与仓库内的 JSON 内容一致。可把 `comparison-500.json` 导入网页的模型对比入口，使用 100% 门槛查看全部差异。
+再次运行可以去掉 `--download`。脚本校验语料、词典和模型摘要后才加载。它在缓存目录中生成 `comparison-500.json`、`report-500.json`、`segmentation.json`、`segmenters.json` 和 `segmenter-scores.tsv`。前两个文件分别是完整评测输入和输出，包含位置及句子 ID，不附原文。后三个文件用于对照仓库记录。`--check` 会验证示例输入、汇总和逐句统计。可把 `comparison-500.json` 导入网页的模型对比入口，使用 100% 门槛查看全部差异。
 
 持续集成使用冻结的 24 句输出检查原生与 JS 一致性，避免每次构建都下载模型。重新运行两个模型需要单独执行上面的推理命令。
 
