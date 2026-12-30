@@ -29,6 +29,8 @@ pub fn paired_bootstrap(Comparison, draws? : Int32, seed? : Int32) -> PairedInte
 
 pub fn parse_conll(String, scheme? : TagScheme) -> Array[Document] raise ColumnError
 
+pub fn parse_samples(String) -> Array[PairInput] raise InputError
+
 pub fn project_tokens(Array[Interval], Array[Span]) -> Array[Span] raise TagError
 
 pub fn review_json(String) -> @json.Json
@@ -42,6 +44,14 @@ pub(all) suberror ColumnError {
   BadGoldTag(Int32)
   BadPredictedTag(Int32)
   NoSentences
+}
+
+#derive(Eq, @debug.Debug, @json.ToJson)
+pub(all) suberror InputError {
+  DuplicateField(Int32, Int32)
+  InvalidJson(Int32, Int32)
+  InvalidRecord(Int32)
+  EmptyInput
 }
 
 #derive(Eq, @debug.Debug, @json.ToJson)

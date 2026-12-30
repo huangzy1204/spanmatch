@@ -11,19 +11,10 @@
  const encode=rows=>rows.map(s=>JSON.stringify(s)).join('\n');
  function reset(){field.value=encode(initial);cut.value='100';interval.checked=true}
  function read(){
-   const text=field.value.trim();
+   const text=field.value;
    if(!text)throw Error('请填入至少一个样本。');
    if(text.length>3000000)throw Error('输入超过页面上限，请用批量工具。');
-   let rows;
-   try{
-     const obj=JSON.parse(text);
-     rows=Array.isArray(obj)?obj:obj.samples!==undefined?obj.samples:[obj];
-   }catch{
-     rows=text.split('\n').flatMap((s,i)=>{
-       if(!s.trim())return [];
-       try{return [JSON.parse(s)]}catch{throw Error('第'+(i+1)+'行无法解析为JSON。')}
-     });
-   }
+   const rows=runReview({mode:'parse_samples',input:text}).report;
    if(!Array.isArray(rows)||!rows.length||rows.length>2000)throw Error('页面一次比较1至2000条样本。');
    let spans=0,work=0;
    for(let k=0;k<rows.length;k++){

@@ -18,7 +18,14 @@ $('save').onclick=()=>{
 };
 function runReview(req){
  const response=JSON.parse(scoreSpans(JSON.stringify(req)));
- if(!response.ok)throw Error((response.detail||[response.error]).join(' / '));
+ if(!response.ok){
+   const [code,line,column]=response.detail||[];
+   if(code==='DuplicateField')throw Error('第 '+line+' 行，第 '+column+' 列有重复字段。请删除重复定义后重试。');
+   if(code==='InvalidJson')throw Error('第 '+line+' 行附近的 JSON 格式有误。');
+   if(code==='InvalidRecord')throw Error('第 '+line+' 条记录格式有误，请核对字段与数据类型。');
+   if(code==='EmptyInput')throw Error('至少需要一条记录。');
+   throw Error((response.detail||[response.error]).join(' / '));
+ }
  return response;
 }
 function uiMetric(parent,name,value,bad=false) {

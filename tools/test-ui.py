@@ -112,6 +112,29 @@ with sync_playwright() as pw:
   assert s.count()==1 and '20' in s.first.inner_text()
   l('reset').click()
 
+  # Never let the first JSON parser silently discard a duplicate property.
+  bad='{"id":"d","size":1,"gold":[],"a":[],"b":[],"b":[]}'
+  clean='{"id":"m","size":1,"gold":[],"a":[],"b":[]}'
+  for payload,n in [
+      (bad,1),('{"samples":[\n'+bad+']}',2),('\n'+clean+'\n\n'+bad,4),
+      ('['+bad.replace('"b":[],"b"', r'"b":[],"\u0062"')+']',1),
+      (clean.replace('"a":[]','"a":[{"start":0,"start":0,"stop":1,"label":"X"}]'),1)]:
+    l('pairs').fill(payload)
+    l('compareRun').click()
+    assert '重复' in l('compareError').inner_text() and ('第 '+str(n)+' 行') in l('compareError').inner_text()
+    assert l('save').is_disabled() and not l('compareOutput').inner_text()
+    l('reverse').click()
+    assert l('pairs').input_value()==payload and l('save').is_disabled()
+  # Reordering identical predictions must leave the "hidden changes" filter empty.
+  def rng(a,b):return dict(start=a,stop=b,label='L')
+  row=dict(id='same',size=3,gold=[rng(1,2),rng(0,1),rng(2,3)],a=[rng(0,2),rng(1,3)])
+  row['b']=row['a'][::-1]
+  l('pairs').fill(json.dumps(dict(samples=[row])))
+  l('cut').fill('50')
+  l('compareRun').click()
+  proof=export()['report']['documents'][0]
+  assert proof['gained']==proof['lost']==[] and proof['change']['a']['f1']==0.8
+  l('reset').click()
   mode('tags');check('entities')
   for scheme in ['BIO','BIOES','BILOU']:
     l('scheme').select_option(scheme)

@@ -54,6 +54,8 @@ fn result_of(value : Json) -> Json {
 ///|
 fn dispatch(json : Json) -> Json raise {
   match json {
+    { "mode": "parse_samples", "input": String(input), .. } =>
+      result_of(@json.to_json(parse_samples(input)))
     { "mode": "conll", .. } => {
       let r : ColumnRequest = @json.from_json(json)
       let docs = parse_conll(r.input, scheme=r.scheme)
@@ -130,11 +132,17 @@ pub fn evaluate_json(input : String) -> String {
 /// Handles user-input errors with the same envelope as evaluate_json.
 pub fn review_json(input : String) -> Json {
   try {
-    let json = @json.parse(input[:], reject_duplicate_keys=true)
+    let json = strict_json(input[:], 0)
     dispatch(json)
   } catch {
     err => {
       let result : Json = match err {
+        InputError::_ as e =>
+          {
+            "ok": false,
+            "error": "Invalid JSON or field type",
+            "detail": @json.to_json(e),
+          }
         SpanError::_ as e =>
           {
             "ok": false,
