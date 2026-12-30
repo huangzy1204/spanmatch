@@ -74,14 +74,13 @@ fn doccano_record(
   side : String,
   unit : UnitOfText,
 ) -> AnnotationRecord raise {
-  guard row is { "text": String(text), .. } else {
+  guard row is Object(obj) && obj.get("text") is Some(String(text)) else {
     raise BadDocument(side, number)
   }
   let id = record_id(row, side, number)
   let idx = TextIndex::new(text)
   let spans = []
   let mut found = false
-  guard row is Object(obj) else { raise BadDocument(side, number) }
   for key in ["label", "labels", "entities"] {
     guard obj.get(key) is Some(value) else { continue }
     guard !found && value is Array(values) else {

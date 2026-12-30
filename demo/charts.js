@@ -1,15 +1,16 @@
 // The series comes directly from threshold_curve, including thresholds that
 // are less than one percentage point apart. Only the geometry is drawn here.
 function chartShape(steps,cut){
- const X=t=>12+t*0.0276, Y=v=>99-86*v;
- let path='M12 '+Y(steps[0].counts.f1);
+ const X=t=>36+t*0.026, Y=v=>99-86*v;
+ let path='M36 '+Y(steps[0].counts.f1);
  for (const point of steps.slice(1)) path+=' H'+X(point.threshold_bps)+' V'+Y(point.counts.f1);
- path+=' H288';
+ path+=' H296';
  const current=steps.filter(s=>s.threshold_bps<=cut).at(-1);
  const x=X(cut),y=Y(current.counts.f1);
- const lines=[13,56,99].map(yy=>'<path stroke="#dfe5ec" d="M12 '+yy+' H288"/>').join('');
- return '<svg viewBox="0 0 300 108" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">'+lines+
-   '<path d="'+path+' V99 H12 Z" fill="#e8f0fe"/>'+
+ const lines=[13,56,99].map(yy=>'<path stroke="#dfe5ec" d="M36 '+yy+' H296"/>').join('');
+ return '<svg viewBox="0 0 304 108" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">'+lines+
+   '<g text-anchor="end" font-size="11" fill="#56677a"><text x="29" y="16">1.0</text><text x="29" y="59">0.5</text><text x="29" y="102">0</text></g>'+
+   '<path d="'+path+' V99 H36 Z" fill="#e8f0fe"/>'+
    '<path d="'+path+'" fill="none" stroke="#2059c2" stroke-width="2.5" stroke-linejoin="round"/>'+
    '<path d="M'+x+' 7 V100" stroke="#283c62" stroke-dasharray="3 3"/>'+
    '<circle cx="'+x+'" cy="'+y+'" r="4.8" stroke="#fff" stroke-width="2" fill="#144ebd"/></svg>';
@@ -26,7 +27,7 @@ function drawCurve(container,steps,cut,onSet){
  for(const value of ['0','25','50','75','100%'])add(axis,'',value);
  function hit(e){
    const rect=chart.getBoundingClientRect();
-   return Math.round(Math.max(0,Math.min(1,((e.clientX-rect.left)/rect.width*300-12)/276))*10000);
+   return Math.round(Math.max(0,Math.min(1,((e.clientX-rect.left)/rect.width*304-36)/260))*10000);
  }
  chart.onpointermove=e=>{
    const t=hit(e),point=steps.filter(s=>s.threshold_bps<=t).at(-1);

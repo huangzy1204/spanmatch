@@ -53,7 +53,7 @@
 .word{overflow-wrap:anywhere;color:var(--ink);font-weight:500}
 .word em,.coords{font-size:12px;color:var(--mut);font-weight:400}
 .word em{display:block;font-style:normal;margin-top:2px}
-.coords{font-family:var(--mono);margin-left:5px}
+.coords{font-family:var(--mono);margin-left:0}.word em{display:inline-block;margin-right:6px}.word em:before{content:" · "}
 .value{font:13px var(--mono)}
 .rule{height:4px;width:64px;max-width:96%;background:#e7ecf3;display:block;margin-top:7px}
 .rule span{display:block;height:100%;background:#5a83c7}
@@ -85,7 +85,7 @@ background:linear-gradient(90deg,var(--blue) var(--at),#d9e1ee var(--at)) no-rep
 .axisReadout,.axis{font:12px var(--mono);color:var(--mut)}
 .plot{cursor:crosshair;margin:10px -6px 0}
 .plot svg{display:block;width:100%}
-.axis{display:flex;justify-content:space-between;line-height:1}
+.axis{display:flex;justify-content:space-between;line-height:1;padding-left:9%}
 .breakpoints{margin-top:16px;max-height:154px;overflow-y:auto}
 .breakpoints button{width:100%;justify-content:space-between;gap:12px;border:0;border-top:1px solid var(--line);border-radius:0;padding:9px 3px;font-size:13px;color:var(--mut)}
 .breakpoints button>span:first-child{color:var(--blue);font:500 13px var(--mono)}
@@ -123,7 +123,7 @@ background:linear-gradient(90deg,var(--blue) var(--at),#d9e1ee var(--at)) no-rep
  .scoreTop{justify-content:flex-start;gap:26px}
  .rec{font-size:13px;padding-inline:3px;column-gap:5px;grid-template-columns:1fr 1fr 51px 34px}
  .piece{display:block}.word,.coords{display:block;margin:2px 0}
- .word em,.coords{font-size:11px}.out:before{display:none}
+ .word em,.coords{font-size:11px} .word em{margin-right:1px}.out:before{display:none}
  .rec.heading{font-size:12px}.value{font-size:12px}.out{font-size:12px}
  .breakpoints button{padding:6px 2px}.breakpoints{margin-top:10px}
 }

@@ -104,6 +104,7 @@ function renderReport(id,data){
      break;
    }
    case 'compare':{
+     if(data.swapped)note('本次报告已互换 A 与 B。输入文件的 b 列为当前 A，a 列为当前 B。');
      comparison(r,data.interval,data.names||['原模型','对照模型']);
      title('逐文档变化');
      note('新增和丢失使用该文档内的参考序号，从 1 开始。');

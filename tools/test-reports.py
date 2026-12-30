@@ -1,22 +1,19 @@
 """Verify offline navigation, imports and printable reports for every mode."""
 import json
-import os
 from pathlib import Path
 import sys
 from tempfile import TemporaryDirectory
 
 from playwright.sync_api import sync_playwright
+from browser_env import launch, local_page
 
 root = Path(__file__).resolve().parents[1]
 url = (Path(sys.argv[1]) if len(sys.argv)>1 else root/'demo/index.html').resolve().as_uri()
 
 
 def run(browser, width, folder):
-    p = browser.new_page(viewport=dict(width=width, height=930), locale='zh-CN', offline=True)
-    p.set_default_timeout(7000)
     errors = []
-    p.on('pageerror', lambda e: errors.append(str(e)))
-    p.on('console', lambda m: errors.append(m.text) if m.type == 'error' else None)
+    p = local_page(browser, width, 930, errors)
     p.goto(url+'#study', wait_until='networkidle')
     def el(name):
         return p.locator('#'+name)
@@ -41,8 +38,7 @@ def run(browser, width, folder):
         assert dl.value.suggested_filename == 'spanmatch-'+tag+'-report.html'
         target = folder/dl.value.suggested_filename
         dl.value.save_as(target)
-        page = browser.new_page(viewport={'width':width, 'height':920}, offline=True)
-        page.on('pageerror', lambda e: errors.append(str(e)))
+        page = local_page(browser, width, 920, errors)
         page.goto(target.as_uri(), wait_until='load')
         visible = page.locator('body').inner_text()
         for word in includes:
@@ -152,7 +148,7 @@ def run(browser, width, folder):
 
 
 with TemporaryDirectory() as directory, sync_playwright() as browser_api:
-    chrome = browser_api.chromium.launch(channel=os.environ.get("SPANMATCH_BROWSER"),headless=True)
+    chrome = launch(browser_api)
     for w in [1320, 390, 320]:
         run(chrome, w, Path(directory))
     chrome.close()

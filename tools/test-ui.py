@@ -1,17 +1,16 @@
 """Optional offline UI smoke test. Build demo/index.html and install Playwright first."""
-import json, os, sys
+import json
+import sys
 from pathlib import Path
 from playwright.sync_api import sync_playwright
+from browser_env import launch, local_page
 root=Path(__file__).resolve().parents[1]
 url=(Path(sys.argv[1]) if len(sys.argv)>1 else root/'demo/index.html').absolute().as_uri()
 with sync_playwright() as pw:
- b=pw.chromium.launch(channel=os.environ.get("SPANMATCH_BROWSER"), headless=True)
+ b=launch(pw)
  for key,w,h in [('main',1260,900),('mid',800,900),('mini',320,840),('mobile',390,844)]:
-  p=b.new_page(viewport=dict(width=w,height=h),locale="zh-CN",offline=True)
-  p.set_default_timeout(6500)
   errs=[]
-  p.on('pageerror',lambda e:errs.append(str(e)))
-  p.on('console',lambda m:errs.append(m.text) if m.type=='error' else None)
+  p=local_page(b,w,h,errs)
   p.goto(url,wait_until="networkidle")
   def l(name):return p.locator('#'+name)
   def mode(n):
@@ -94,7 +93,7 @@ with sync_playwright() as pw:
   mode('compare');check('pair')
   d=export()
   assert d['report']['improved']==3 and d['report']['regressed']==1 and d['report']['unchanged']==2 and d['interval']['draws']==1000
-  p.get_by_label('排序').select_option('1')
+  p.get_by_label('排序',exact=True).select_option('1')
   assert '样本02' in p.locator('.pairsection').first.inner_text()
   p.get_by_label('查找文档 ID', exact=True).filter(visible=True).fill('样本05')
   assert '样本05' in p.locator('.pairsection').first.inner_text() and p.locator('.pairsection').count()==1

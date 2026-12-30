@@ -134,7 +134,7 @@
      for(const s of r.labels)paint(add(cats,'diffRow labels','','div'),s.label,s.change);
    };
    add(out,'callout','展开一行查看原始下标。pp 表示百分点。导出包含全部记录，不受当前筛选影响。','p');
-   return {mode:'compare',...answer,...(names?{names:[...names]}:{})};
+   return {mode:'compare',swapped:reversed,...answer,...(names?{names:[...names]}:{})};
  }
  const state=lab('compare',reset,render);
  field.addEventListener('input',()=>{names=null;reversed=false;mark(2)});
