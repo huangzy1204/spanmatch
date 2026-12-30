@@ -14,7 +14,10 @@ with sync_playwright() as pw:
   p.on('console',lambda m:errs.append(m.text) if m.type=='error' else None)
   p.goto(url,wait_until="networkidle")
   def l(name):return p.locator('#'+name)
-  def mode(n):p.locator('[data-mode='+n+']').click()
+  def mode(n):
+    btn=p.locator('[data-mode='+n+']')
+    if not btn.is_visible():l('menuToggle').click()
+    btn.click()
   def export():
     with p.expect_download() as file:l('save').click()
     return json.loads(file.value.path().read_text())
@@ -27,6 +30,11 @@ with sync_playwright() as pw:
   assert l('tp').inner_text()=='2' and export()['threshold_bps']==4000
   l('threshold').fill('41')
   assert l('tp').inner_text()=='1' and export()['report']['micro']['fn']==1
+  p.locator('#curve .breakpoints button').first.click()
+  assert export()['threshold_bps']==4001 and l('tp').inner_text()=='1'
+  l('pct').fill('40')
+  l('pct').press('Enter')
+  assert l('tp').inner_text()=='2' and l('threshold').input_value()=='40'
   p.locator('#result .rec').first.press('Enter')
   assert p.locator('#ruler .pill.active').count()==2
   p.locator('[data-case="1"]').click()
@@ -86,7 +94,12 @@ with sync_playwright() as pw:
   mode('compare');check('pair')
   d=export()
   assert d['report']['improved']==3 and d['report']['regressed']==1 and d['report']['unchanged']==2 and d['interval']['draws']==1000
-  p.locator('.pairfilter select').select_option('4')
+  p.get_by_label('排序').select_option('1')
+  assert '样本02' in p.locator('.pairsection').first.inner_text()
+  p.get_by_label('查找文档 ID', exact=True).filter(visible=True).fill('样本05')
+  assert '样本05' in p.locator('.pairsection').first.inner_text() and p.locator('.pairsection').count()==1
+  p.get_by_label('查找文档 ID', exact=True).filter(visible=True).fill('')
+  p.get_by_label('筛选对比结果').select_option('4')
   s=p.locator('#compareOutput .pairsection')
   assert s.count()==1 and '样本03' in s.first.inner_text()
   p.locator('details.drill summary').first.click()
@@ -97,6 +110,7 @@ with sync_playwright() as pw:
   l('cut').fill('75');l('compareRun').click()
   assert export()['report']['improved']==0
   obj={'id':'<img src=x>','size':3,'gold':[],'a':[],'b':[]}
+  if not l('pairs').is_visible():p.locator('#pairEditor summary').click()
   l('pairs').fill(json.dumps(obj))
   l('compareRun').click()
   assert '一个样本' in l('compareOutput').inner_text()
@@ -112,6 +126,8 @@ with sync_playwright() as pw:
   assert s.count()==1 and '20' in s.first.inner_text()
   l('reset').click()
 
+  l('useCustom').click()
+  assert l('save').is_disabled() and l('pairs').is_visible()
   # Never let the first JSON parser silently discard a duplicate property.
   bad='{"id":"d","size":1,"gold":[],"a":[],"b":[],"b":[]}'
   clean='{"id":"m","size":1,"gold":[],"a":[],"b":[]}'

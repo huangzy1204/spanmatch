@@ -1,21 +1,19 @@
 <section class="lab" id="tags" hidden>
-<h1>少标一个字，还算命中吗？</h1>
-<p>实体识别按整段计分。示例中“广州”只标出了“广”。把最低交并比从 100% 调到 50%，比较两次结果。</p>
-<div class="board" style="margin-top:20px">
+<div class="editorSheet">
   <div class="row">
-    <label for="columns">CoNLL 标注 <small>每行一个词元，空行分句</small></label>
+    <h2><label for="columns">CoNLL 标注</label></h2>
     <div class="formrow">
-      <button class="microbutton" id="loadTags">打开本机文件</button>
+      <button class="microbutton" id="loadTags">@@upload 打开文件</button>
       <input type="file" id="tagFile" accept=".conll,.tsv,.txt" hidden>
-      <button class="microbutton" id="tagExample">载入所选格式示例</button>
+      <button class="microbutton" id="tagExample">载入当前格式示例</button>
     </div>
   </div>
   <textarea rows="6" id="columns" spellcheck="false" autocomplete="off" aria-describedby="columnHint"></textarea>
-  <small id="columnHint">用空格或制表符分列，最后两列依次是参考标签、预测标签。词元列可以省略。BIO 要求实体从 B 开始。</small>
+  <small id="columnHint">每行一个词元，空行分句。用空格或制表符分列，最后两列依次是参考标签、预测标签。词元列可以省略。BIO 要求实体从 B 开始。</small>
   <div class="controls">
     <div class="formrow">
       <label>标签格式 <select id="scheme"><option>BIO</option><option>BIOES</option><option>BILOU</option></select></label>
-      <label>最低交并比 <input type="number" value="100" min="0" max="100" step="1" id="tagCut"> %</label>
+      <label>最低交并比 <input type="number" value="100" min="0" max="100" step="0.01" id="tagCut"> %</label>
     </div>
     <button class="solid" id="tagsRun">评测实体</button>
   </div>

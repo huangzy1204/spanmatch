@@ -1,0 +1,15 @@
+<section id="study" hidden aria-label="分词实测">
+  <div class="row studyTitle"><h2>公开测试集</h2><a href="https://github.com/huangzy1204/spanmatch/blob/main/docs/segmenters.md" target="_blank" rel="noopener noreferrer">查看复现方法 ↗</a></div>
+  <p class="caption">UD Chinese GSDSimp r2.19　·　500 句　·　12,010 个参考词元　·　完整边界匹配</p>
+  <div id="benchmark"></div>
+  <div class="studyExamples">
+    <div class="row"><h2>逐词对照</h2><button id="reviewReal" class="microbutton">用这 24 句做模型对比 @@external</button></div>
+    <p class="caption">以下 24 句为独立编写的短句，使用同一组模型实际分词，不计入上方的公开测试成绩。</p>
+    <div class="row studySelect">
+      <div class="formrow"><label>筛选 <select id="studyFilter"><option value="all">全部样例</option><option value="better">B 进步</option><option value="worse">B 退步</option><option value="hidden">同分但命中项变化</option><option value="tie">全部持平</option></select></label></div>
+      <div class="pickStudy"><button id="prevExample" aria-label="上一个例子">‹</button><select id="sampleIndex" aria-label="选择分词例句"></select><button id="nextExample" aria-label="下一个例子">›</button></div>
+    </div>
+    <div class="tokenWrap" tabindex="0" aria-label="三行分词结果，长句可横向滚动"><div id="tokens"></div></div>
+    <div id="wordChanges" aria-live="polite"></div>
+  </div>
+</section>

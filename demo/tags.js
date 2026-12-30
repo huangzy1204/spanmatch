@@ -18,12 +18,12 @@
     input.scrollIntoView({block:'center'});
   }
   function render(out) {
-    if(!cut.value||!cut.validity.valid)throw Error('门槛须为0到100之间的整数。');
+    if(!cut.value||!cut.validity.valid)throw Error('请输入 0 到 100 之间的阈值。');
     if(!input.value.trim())throw Error('请至少输入一行标注。');
     const lines=input.value.split('\n');
     if(input.value.length>500000||lines.length>10000)throw Error('页面支持至多一万行和五十万个 UTF-16 单位。大文件请使用原生命令行。');
     const result=JSON.parse(scoreSpans(JSON.stringify({mode:'conll',scheme:scheme.value,
-      input:input.value,threshold_bps:100*Number(cut.value)})));
+      input:input.value,threshold_bps:Math.round(100*Number(cut.value))})));
     if(!result.ok){
       const [kind,line]=result.detail||[];
       const issues={MissingColumn:'至少需要参考、预测两列。',BadGoldTag:'参考标签或边界不符合所选格式。',BadPredictedTag:'预测标签或边界不符合所选格式。'};
@@ -88,7 +88,7 @@
       if(f.size>2000000)throw Error('请选择 2 MB 以内的 UTF-8 文件。');
       input.value=new TextDecoder('utf-8',{fatal:true}).decode(await f.arrayBuffer());
       current.dirty();err.textContent='已载入标注，请选择对应的标签格式后重新计算。';
-    }catch(cause){err.textContent=cause instanceof TypeError?'无法读取 UTF-8 文本。':cause.message}
+    }catch(cause){current.invalidate(cause instanceof TypeError?'无法读取 UTF-8 文本。':cause.message)}
     e.target.value='';
   };
 }

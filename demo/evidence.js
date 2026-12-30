@@ -31,7 +31,7 @@
  function render(out) {
    let text=input.value;
    if(!text.trim()||text.length>650000)throw Error('请先输入原文，页面上限为650000个UTF-16单位。');
-   if(!pct.value||!pct.validity.valid)throw Error('门槛须为0到100之间的整数。');
+   if(!pct.value||!pct.validity.valid)throw Error('请输入 0 到 100 之间的阈值。');
    let gold=parseRanges(targets,cp(text));
    const claims=[];
    for(const [i,line] of quotes.value.split('\n').entries()){
@@ -42,7 +42,7 @@
      claims.push({quote,prefix,suffix,label});
    }
    if(gold.length>1500||claims.length>150||text.length*claims.length>24000000)throw Error('超出交互页容量，请改用批量处理工具。');
-   const response=runReview({mode:'evidence',text,threshold_bps:Number(pct.value)*100,gold,claims});
+   const response=runReview({mode:'evidence',text,threshold_bps:Math.round(Number(pct.value)*100),gold,claims});
    const {counts,rows,missed}=response.report;
    const m=add(out,'measure','','div');
    uiMetric(m,'F1',frac(counts.f1));uiMetric(m,'命中',counts.tp);
@@ -92,7 +92,7 @@
      if(str.length>650000)throw Error('文件过长，请改用JSONL命令行。');
      input.value=str;targets.value='';quotes.value='';count();current.dirty();
      err.textContent='原文已载入，旧坐标已清空。请标出参考范围并填入引文。';
-   }catch(cause){err.textContent=cause.message}
+   }catch(cause){current.invalidate(cause instanceof TypeError?'文件需要使用 UTF-8 编码。':cause.message)}
    e.target.value='';
  };
 }

@@ -40,6 +40,7 @@ jobs:
         run: |
           python -m pip install playwright==1.60.0
           SPANMATCH_BROWSER=chrome python tools/test-ui.py site/index.html
+          SPANMATCH_BROWSER=chrome python tools/test-reports.py site/index.html
       - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
         if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
         with:
