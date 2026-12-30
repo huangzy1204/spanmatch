@@ -10,7 +10,7 @@
 
 ## 本地构建与测试
 
-使用[官方工具链](https://www.moonbitlang.com/download/)与Node.js 22或24。本地验证版本为moon 0.1.20261207、moonc 1.0.0-rc2+ca74ebe6d和Node 24.17.0。Native编译需要C工具链。项目根目录没有外部包依赖。
+使用[官方工具链](https://www.moonbitlang.com/download/)与Node.js 22或24。要求moonc 1.0.0-rc3或更高版本。本地验证使用moon 0.1.20261218、moonc 1.0.0-rc3+59b6157b9和Node 24.17.0。Native编译需要C工具链。项目根目录没有外部包依赖。
 
 ```sh
 moon check --deny-warn

@@ -1,4 +1,4 @@
-// Generated using `moon info`, DON'T EDIT IT
+// Generated file, DON'T EDIT IT
 package "huangzy1204/spanmatch"
 
 import {
@@ -218,9 +218,7 @@ pub(all) struct Span {
   label : String
 }
 
-pub struct TextIndex {
-  // private fields
-}
+type TextIndex
 pub fn TextIndex::convert(Self, Int32, source~ : UnitOfText, target~ : UnitOfText) -> Int32 raise SpanError
 pub fn TextIndex::new(String) -> Self raise SpanError
 pub fn TextIndex::size(Self, UnitOfText) -> Int32

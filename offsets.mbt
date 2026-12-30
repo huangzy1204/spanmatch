@@ -9,9 +9,9 @@ pub(all) enum UnitOfText {
 
 ///|
 /// Two monotone offset tables. Each contains the final end-of-text boundary.
-pub struct TextIndex {
-  priv bytes : Array[Int32]
-  priv words : Array[Int32]
+struct TextIndex {
+  bytes : Array[Int32]
+  words : Array[Int32]
 }
 
 ///|

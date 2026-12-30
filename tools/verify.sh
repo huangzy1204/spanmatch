@@ -2,6 +2,7 @@
 set -eu
 cd "$(dirname "$0")/.."
 moon version --all
+node tools/check-toolchain.mjs
 moon check --target all --deny-warn
 moon build --target all --release --deny-warn
 moon test --target all --deny-warn
