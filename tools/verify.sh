@@ -13,4 +13,5 @@ node tools/compare.mjs
 node tools/test-order.mjs
 node tools/test-batch.mjs
 node tools/test-native.mjs
+node tools/test-models.mjs
 node demo/build.mjs

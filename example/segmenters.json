@@ -1,0 +1,119 @@
+{
+  "models": {
+    "a": "Jieba 0.42.1 (HMM)",
+    "b": "PKUSEG mixed v0.0.16 (spacy-pkuseg 1.0.2)"
+  },
+  "corpus": "UD Chinese GSDSimp r2.19 test",
+  "corpus_sha256": "5af5c5b74afb334f2d4f6e95e32764a22569c809726edaa2be59761616452f0b",
+  "pkuseg_sha256": "c72a6e4646916044246916c6fa69ae6f67cb8a5b06bc9ca615f1322d9d4ae8ad",
+  "jieba_dict_sha256": "7197c3211ddd98962b036cdf40324d1ea2bfaa12bd028e68faa70111a88e12a8",
+  "benchmark": {
+    "sentences": 500,
+    "reference_tokens": 12010,
+    "micro": {
+      "a": {
+        "tp": 9153,
+        "fp": 1751,
+        "fn": 2857,
+        "precision": 0.8394167278063096,
+        "recall": 0.7621149042464613,
+        "f1": 0.7989002356637863
+      },
+      "b": {
+        "tp": 9312,
+        "fp": 1679,
+        "fn": 2698,
+        "precision": 0.8472386498043855,
+        "recall": 0.7753538717735221,
+        "f1": 0.8097039259162645
+      },
+      "delta_f1": 0.010803690252478182
+    },
+    "interval": {
+      "delta": 0.010803690252478182,
+      "low": -5.178164985353284e-06,
+      "high": 0.02116823301312687,
+      "seed": 20261212,
+      "draws": 1000,
+      "samples": 500
+    },
+    "movement": {
+      "improved": 243,
+      "unchanged": 81,
+      "regressed": 176
+    },
+    "gained": 1237,
+    "lost": 1078,
+    "equal_f1_changed_hits": [
+      "test-s5",
+      "test-s31",
+      "test-s49",
+      "test-s69",
+      "test-s76",
+      "test-s102",
+      "test-s103",
+      "test-s110",
+      "test-s112",
+      "test-s114",
+      "test-s142",
+      "test-s148",
+      "test-s149",
+      "test-s157",
+      "test-s164",
+      "test-s182",
+      "test-s214",
+      "test-s215",
+      "test-s219",
+      "test-s296",
+      "test-s299",
+      "test-s321",
+      "test-s347",
+      "test-s465"
+    ],
+    "request_sha256": "9101d5e047018b2c00b9d8429333252ae009fe1dfcbf6ab239b24bf87b1212ee",
+    "oracle_differences": 0
+  },
+  "illustration": {
+    "sentences": 24,
+    "reference_tokens": 189,
+    "micro": {
+      "a": {
+        "tp": 151,
+        "fp": 20,
+        "fn": 38,
+        "precision": 0.8830409356725146,
+        "recall": 0.798941798941799,
+        "f1": 0.8388888888888889
+      },
+      "b": {
+        "tp": 174,
+        "fp": 12,
+        "fn": 15,
+        "precision": 0.9354838709677419,
+        "recall": 0.9206349206349206,
+        "f1": 0.928
+      },
+      "delta_f1": 0.08911111111111114
+    },
+    "interval": {
+      "delta": 0.08911111111111114,
+      "low": 0.019954956045818872,
+      "high": 0.16920242481873293,
+      "seed": 20261212,
+      "draws": 1000,
+      "samples": 24
+    },
+    "movement": {
+      "improved": 9,
+      "unchanged": 13,
+      "regressed": 2
+    },
+    "gained": 28,
+    "lost": 5,
+    "equal_f1_changed_hits": [
+      "C05"
+    ],
+    "request_sha256": "10dceb2a24035b4037870865c2f0f276b86d4937caabe09a80c2ccf93a5108e1",
+    "oracle_differences": 0
+  }
+}

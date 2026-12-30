@@ -1,0 +1,7 @@
+# Optional, used only to regenerate the real-model study on CPython 3.12.
+jieba==0.42.1
+spacy-pkuseg==1.0.2
+numpy==2.2.6
+srsly==2.5.6
+catalogue==2.0.10
+setuptools==75.8.0

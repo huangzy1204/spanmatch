@@ -1,0 +1,3005 @@
+{
+  "mode": "compare",
+  "models": {
+    "a": "Jieba 0.42.1 (HMM)",
+    "b": "PKUSEG mixed v0.0.16 (spacy-pkuseg 1.0.2)"
+  },
+  "bootstrap": true,
+  "threshold_bps": 10000,
+  "samples": [
+    {
+      "id": "C01",
+      "size": 12,
+      "gold": [
+        {
+          "start": 0,
+          "stop": 2,
+          "label": "W"
+        },
+        {
+          "start": 2,
+          "stop": 5,
+          "label": "W"
+        },
+        {
+          "start": 5,
+          "stop": 7,
+          "label": "W"
+        },
+        {
+          "start": 7,
+          "stop": 9,
+          "label": "W"
+        },
+        {
+          "start": 9,
+          "stop": 11,
+          "label": "W"
+        },
+        {
+          "start": 11,
+          "stop": 12,
+          "label": "W"
+        }
+      ],
+      "a": [
+        {
+          "start": 0,
+          "stop": 2,
+          "label": "W"
+        },
+        {
+          "start": 2,
+          "stop": 5,
+          "label": "W"
+        },
+        {
+          "start": 5,
+          "stop": 7,
+          "label": "W"
+        },
+        {
+          "start": 7,
+          "stop": 9,
+          "label": "W"
+        },
+        {
+          "start": 9,
+          "stop": 11,
+          "label": "W"
+        },
+        {
+          "start": 11,
+          "stop": 12,
+          "label": "W"
+        }
+      ],
+      "b": [
+        {
+          "start": 0,
+          "stop": 2,
+          "label": "W"
+        },
+        {
+          "start": 2,
+          "stop": 5,
+          "label": "W"
+        },
+        {
+          "start": 5,
+          "stop": 7,
+          "label": "W"
+        },
+        {
+          "start": 7,
+          "stop": 9,
+          "label": "W"
+        },
+        {
+          "start": 9,
+          "stop": 11,
+          "label": "W"
+        },
+        {
+          "start": 11,
+          "stop": 12,
+          "label": "W"
+        }
+      ],
+      "text": "广州图书馆今天提前闭馆。"
+    },
+    {
+      "id": "C02",
+      "size": 10,
+      "gold": [
+        {
+          "start": 0,
+          "stop": 1,
+          "label": "W"
+        },
+        {
+          "start": 1,
+          "stop": 2,
+          "label": "W"
+        },
+        {
+          "start": 2,
+          "stop": 4,
+          "label": "W"
+        },
+        {
+          "start": 4,
+          "stop": 6,
+          "label": "W"
+        },
+        {
+          "start": 6,
+          "stop": 7,
+          "label": "W"
+        },
+        {
+          "start": 7,
+          "stop": 9,
+          "label": "W"
+        },
+        {
+          "start": 9,
+          "stop": 10,
+          "label": "W"
+        }
+      ],
+      "a": [
+        {
+          "start": 0,
+          "stop": 1,
+          "label": "W"
+        },
+        {
+          "start": 1,
+          "stop": 2,
+          "label": "W"
+        },
+        {
+          "start": 2,
+          "stop": 4,
+          "label": "W"
+        },
+        {
+          "start": 4,
+          "stop": 6,
+          "label": "W"
+        },
+        {
+          "start": 6,
+          "stop": 7,
+          "label": "W"
+        },
+        {
+          "start": 7,
+          "stop": 9,
+          "label": "W"
+        },
+        {
+          "start": 9,
+          "stop": 10,
+          "label": "W"
+        }
+      ],
+      "b": [
+        {
+          "start": 0,
+          "stop": 1,
+          "label": "W"
+        },
+        {
+          "start": 1,
+          "stop": 2,
+          "label": "W"
+        },
+        {
+          "start": 2,
+          "stop": 4,
+          "label": "W"
+        },
+        {
+          "start": 4,
+          "stop": 6,
+          "label": "W"
+        },
+        {
+          "start": 6,
+          "stop": 7,
+          "label": "W"
+        },
+        {
+          "start": 7,
+          "stop": 9,
+          "label": "W"
+        },
+        {
+          "start": 9,
+          "stop": 10,
+          "label": "W"
+        }
+      ],
+      "text": "我在研究生命的起源。"
+    },
+    {
+      "id": "C03",
+      "size": 12,
+      "gold": [
+        {
+          "start": 0,
+          "stop": 3,
+          "label": "W"
+        },
+        {
+          "start": 3,
+          "stop": 4,
+          "label": "W"
+        },
+        {
+          "start": 4,
+          "stop": 7,
+          "label": "W"
+        },
+        {
+          "start": 7,
+          "stop": 9,
+          "label": "W"
+        },
+        {
+          "start": 9,
+          "stop": 11,
+          "label": "W"
+        },
+        {
+          "start": 11,
+          "stop": 12,
+          "label": "W"
+        }
+      ],
+      "a": [
+        {
+          "start": 0,
+          "stop": 3,
+          "label": "W"
+        },
+        {
+          "start": 3,
+          "stop": 4,
+          "label": "W"
+        },
+        {
+          "start": 4,
+          "stop": 7,
+          "label": "W"
+        },
+        {
+          "start": 7,
+          "stop": 9,
+          "label": "W"
+        },
+        {
+          "start": 9,
+          "stop": 11,
+          "label": "W"
+        },
+        {
+          "start": 11,
+          "stop": 12,
+          "label": "W"
+        }
+      ],
+      "b": [
+        {
+          "start": 0,
+          "stop": 3,
+          "label": "W"
+        },
+        {
+          "start": 3,
+          "stop": 4,
+          "label": "W"
+        },
+        {
+          "start": 4,
+          "stop": 7,
+          "label": "W"
+        },
+        {
+          "start": 7,
+          "stop": 9,
+          "label": "W"
+        },
+        {
+          "start": 9,
+          "stop": 11,
+          "label": "W"
+        },
+        {
+          "start": 11,
+          "stop": 12,
+          "label": "W"
+        }
+      ],
+      "text": "研究生在实验室记录数据。"
+    },
+    {
+      "id": "C04",
+      "size": 14,
+      "gold": [
+        {
+          "start": 0,
+          "stop": 2,
+          "label": "W"
+        },
+        {
+          "start": 2,
+          "stop": 4,
+          "label": "W"
+        },
+        {
+          "start": 4,
+          "stop": 6,
+          "label": "W"
+        },
+        {
+          "start": 6,
+          "stop": 7,
+          "label": "W"
+        },
+        {
+          "start": 7,
+          "stop": 9,
+          "label": "W"
+        },
+        {
+          "start": 9,
+          "stop": 11,
+          "label": "W"
+        },
+        {
+          "start": 11,
+          "stop": 13,
+          "label": "W"
+        },
+        {
+          "start": 13,
+          "stop": 14,
+          "label": "W"
+        }
+      ],
+      "a": [
+        {
+          "start": 0,
+          "stop": 3,
+          "label": "W"
+        },
+        {
+          "start": 3,
+          "stop": 4,
+          "label": "W"
+        },
+        {
+          "start": 4,
+          "stop": 6,
+          "label": "W"
+        },
+        {
+          "start": 6,
+          "stop": 7,
+          "label": "W"
+        },
+        {
+          "start": 7,
+          "stop": 9,
+          "label": "W"
+        },
+        {
+          "start": 9,
+          "stop": 11,
+          "label": "W"
+        },
+        {
+          "start": 11,
+          "stop": 13,
+          "label": "W"
+        },
+        {
+          "start": 13,
+          "stop": 14,
+          "label": "W"
+        }
+      ],
+      "b": [
+        {
+          "start": 0,
+          "stop": 2,
+          "label": "W"
+        },
+        {
+          "start": 2,
+          "stop": 4,
+          "label": "W"
+        },
+        {
+          "start": 4,
+          "stop": 6,
+          "label": "W"
+        },
+        {
+          "start": 6,
+          "stop": 7,
+          "label": "W"
+        },
+        {
+          "start": 7,
+          "stop": 9,
+          "label": "W"
+        },
+        {
+          "start": 9,
+          "stop": 11,
+          "label": "W"
+        },
+        {
+          "start": 11,
+          "stop": 13,
+          "label": "W"
+        },
+        {
+          "start": 13,
+          "stop": 14,
+          "label": "W"
+        }
+      ],
+      "text": "南京市长明天到车站迎接代表。"
+    },
+    {
+      "id": "C05",
+      "size": 13,
+      "gold": [
+        {
+          "start": 0,
+          "stop": 1,
+          "label": "W"
+        },
+        {
+          "start": 1,
+          "stop": 2,
+          "label": "W"
+        },
+        {
+          "start": 2,
+          "stop": 3,
+          "label": "W"
+        },
+        {
+          "start": 3,
+          "stop": 4,
+          "label": "W"
+        },
+        {
+          "start": 4,
+          "stop": 5,
+          "label": "W"
+        },
+        {
+          "start": 5,
+          "stop": 7,
+          "label": "W"
+        },
+        {
+          "start": 7,
+          "stop": 9,
+          "label": "W"
+        },
+        {
+          "start": 9,
+          "stop": 10,
+          "label": "W"
+        },
+        {
+          "start": 10,
+          "stop": 12,
+          "label": "W"
+        },
+        {
+          "start": 12,
+          "stop": 13,
+          "label": "W"
+        }
+      ],
+      "a": [
+        {
+          "start": 0,
+          "stop": 1,
+          "label": "W"
+        },
+        {
+          "start": 1,
+          "stop": 2,
+          "label": "W"
+        },
+        {
+          "start": 2,
+          "stop": 3,
+          "label": "W"
+        },
+        {
+          "start": 3,
+          "stop": 4,
+          "label": "W"
+        },
+        {
+          "start": 4,
+          "stop": 5,
+          "label": "W"
+        },
+        {
+          "start": 5,
+          "stop": 9,
+          "label": "W"
+        },
+        {
+          "start": 9,
+          "stop": 10,
+          "label": "W"
+        },
+        {
+          "start": 10,
+          "stop": 12,
+          "label": "W"
+        },
+        {
+          "start": 12,
+          "stop": 13,
+          "label": "W"
+        }
+      ],
+      "b": [
+        {
+          "start": 0,
+          "stop": 1,
+          "label": "W"
+        },
+        {
+          "start": 1,
+          "stop": 2,
+          "label": "W"
+        },
+        {
+          "start": 2,
+          "stop": 3,
+          "label": "W"
+        },
+        {
+          "start": 3,
+          "stop": 4,
+          "label": "W"
+        },
+        {
+          "start": 4,
+          "stop": 5,
+          "label": "W"
+        },
+        {
+          "start": 5,
+          "stop": 7,
+          "label": "W"
+        },
+        {
+          "start": 7,
+          "stop": 9,
+          "label": "W"
+        },
+        {
+          "start": 9,
+          "stop": 12,
+          "label": "W"
+        },
+        {
+          "start": 12,
+          "stop": 13,
+          "label": "W"
+        }
+      ],
+      "text": "请把车停在长江大桥南入口。"
+    },
+    {
+      "id": "C06",
+      "size": 12,
+      "gold": [
+        {
+          "start": 0,
+          "stop": 1,
+          "label": "W"
+        },
+        {
+          "start": 1,
+          "stop": 2,
+          "label": "W"
+        },
+        {
+          "start": 2,
+          "stop": 3,
+          "label": "W"
+        },
+        {
+          "start": 3,
+          "stop": 5,
+          "label": "W"
+        },
+        {
+          "start": 5,
+          "stop": 7,
+          "label": "W"
+        },
+        {
+          "start": 7,
+          "stop": 9,
+          "label": "W"
+        },
+        {
+          "start": 9,
+          "stop": 11,
+          "label": "W"
+        },
+        {
+          "start": 11,
+          "stop": 12,
+          "label": "W"
+        }
+      ],
+      "a": [
+        {
+          "start": 0,
+          "stop": 1,
+          "label": "W"
+        },
+        {
+          "start": 1,
+          "stop": 2,
+          "label": "W"
+        },
+        {
+          "start": 2,
+          "stop": 3,
+          "label": "W"
+        },
+        {
+          "start": 3,
+          "stop": 5,
+          "label": "W"
+        },
+        {
+          "start": 5,
+          "stop": 7,
+          "label": "W"
+        },
+        {
+          "start": 7,
+          "stop": 9,
+          "label": "W"
+        },
+        {
+          "start": 9,
+          "stop": 11,
+          "label": "W"
+        },
+        {
+          "start": 11,
+          "stop": 12,
+          "label": "W"
+        }
+      ],
+      "b": [
+        {
+          "start": 0,
+          "stop": 1,
+          "label": "W"
+        },
+        {
+          "start": 1,
+          "stop": 2,
+          "label": "W"
+        },
+        {
+          "start": 2,
+          "stop": 3,
+          "label": "W"
+        },
+        {
+          "start": 3,
+          "stop": 5,
+          "label": "W"
+        },
+        {
+          "start": 5,
+          "stop": 7,
+          "label": "W"
+        },
+        {
+          "start": 7,
+          "stop": 9,
+          "label": "W"
+        },
+        {
+          "start": 9,
+          "stop": 11,
+          "label": "W"
+        },
+        {
+          "start": 11,
+          "stop": 12,
+          "label": "W"
+        }
+      ],
+      "text": "他将于周三下午抵达汕头。"
+    },
+    {
+      "id": "C07",
+      "size": 14,
+      "gold": [
+        {
+          "start": 0,
+          "stop": 2,
+          "label": "W"
+        },
+        {
+          "start": 2,
+          "stop": 4,
+          "label": "W"
+        },
+        {
+          "start": 4,
+          "stop": 5,
+          "label": "W"
+        },
+        {
+          "start": 5,
+          "stop": 7,
+          "label": "W"
+        },
+        {
+          "start": 7,
+          "stop": 9,
+          "label": "W"
+        },
+        {
+          "start": 9,
+          "stop": 11,
+          "label": "W"
+        },
+        {
+          "start": 11,
+          "stop": 13,
+          "label": "W"
+        },
+        {
+          "start": 13,
+          "stop": 14,
+          "label": "W"
+        }
+      ],
+      "a": [
+        {
+          "start": 0,
+          "stop": 2,
+          "label": "W"
+        },
+        {
+          "start": 2,
+          "stop": 4,
+          "label": "W"
+        },
+        {
+          "start": 4,
+          "stop": 5,
+          "label": "W"
+        },
+        {
+          "start": 5,
+          "stop": 7,
+          "label": "W"
+        },
+        {
+          "start": 7,
+          "stop": 9,
+          "label": "W"
+        },
+        {
+          "start": 9,
+          "stop": 11,
+          "label": "W"
+        },
+        {
+          "start": 11,
+          "stop": 13,
+          "label": "W"
+        },
+        {
+          "start": 13,
+          "stop": 14,
+          "label": "W"
+        }
+      ],
+      "b": [
+        {
+          "start": 0,
+          "stop": 2,
+          "label": "W"
+        },
+        {
+          "start": 2,
+          "stop": 3,
+          "label": "W"
+        },
+        {
+          "start": 3,
+          "stop": 4,
+          "label": "W"
+        },
+        {
+          "start": 4,
+          "stop": 5,
+          "label": "W"
+        },
+        {
+          "start": 5,
+          "stop": 7,
+          "label": "W"
+        },
+        {
+          "start": 7,
+          "stop": 9,
+          "label": "W"
+        },
+        {
+          "start": 9,
+          "stop": 11,
+          "label": "W"
+        },
+        {
+          "start": 11,
+          "stop": 13,
+          "label": "W"
+        },
+        {
+          "start": 13,
+          "stop": 14,
+          "label": "W"
+        }
+      ],
+      "text": "台风过后，码头恢复客运服务。"
+    },
+    {
+      "id": "C08",
+      "size": 11,
+      "gold": [
+        {
+          "start": 0,
+          "stop": 1,
+          "label": "W"
+        },
+        {
+          "start": 1,
+          "stop": 2,
+          "label": "W"
+        },
+        {
+          "start": 2,
+          "stop": 3,
+          "label": "W"
+        },
+        {
+          "start": 3,
+          "stop": 4,
+          "label": "W"
+        },
+        {
+          "start": 4,
+          "stop": 6,
+          "label": "W"
+        },
+        {
+          "start": 6,
+          "stop": 7,
+          "label": "W"
+        },
+        {
+          "start": 7,
+          "stop": 8,
+          "label": "W"
+        },
+        {
+          "start": 8,
+          "stop": 9,
+          "label": "W"
+        },
+        {
+          "start": 9,
+          "stop": 10,
+          "label": "W"
+        },
+        {
+          "start": 10,
+          "stop": 11,
+          "label": "W"
+        }
+      ],
+      "a": [
+        {
+          "start": 0,
+          "stop": 2,
+          "label": "W"
+        },
+        {
+          "start": 2,
+          "stop": 3,
+          "label": "W"
+        },
+        {
+          "start": 3,
+          "stop": 4,
+          "label": "W"
+        },
+        {
+          "start": 4,
+          "stop": 7,
+          "label": "W"
+        },
+        {
+          "start": 7,
+          "stop": 9,
+          "label": "W"
+        },
+        {
+          "start": 9,
+          "stop": 10,
+          "label": "W"
+        },
+        {
+          "start": 10,
+          "stop": 11,
+          "label": "W"
+        }
+      ],
+      "b": [
+        {
+          "start": 0,
+          "stop": 1,
+          "label": "W"
+        },
+        {
+          "start": 1,
+          "stop": 2,
+          "label": "W"
+        },
+        {
+          "start": 2,
+          "stop": 3,
+          "label": "W"
+        },
+        {
+          "start": 3,
+          "stop": 4,
+          "label": "W"
+        },
+        {
+          "start": 4,
+          "stop": 7,
+          "label": "W"
+        },
+        {
+          "start": 7,
+          "stop": 8,
+          "label": "W"
+        },
+        {
+          "start": 8,
+          "stop": 9,
+          "label": "W"
+        },
+        {
+          "start": 9,
+          "stop": 10,
+          "label": "W"
+        },
+        {
+          "start": 10,
+          "stop": 11,
+          "label": "W"
+        }
+      ],
+      "text": "这家店的花生油卖完了。"
+    },
+    {
+      "id": "C09",
+      "size": 10,
+      "gold": [
+        {
+          "start": 0,
+          "stop": 2,
+          "label": "W"
+        },
+        {
+          "start": 2,
+          "stop": 3,
+          "label": "W"
+        },
+        {
+          "start": 3,
+          "stop": 4,
+          "label": "W"
+        },
+        {
+          "start": 4,
+          "stop": 5,
+          "label": "W"
+        },
+        {
+          "start": 5,
+          "stop": 7,
+          "label": "W"
+        },
+        {
+          "start": 7,
+          "stop": 8,
+          "label": "W"
+        },
+        {
+          "start": 8,
+          "stop": 9,
+          "label": "W"
+        },
+        {
+          "start": 9,
+          "stop": 10,
+          "label": "W"
+        }
+      ],
+      "a": [
+        {
+          "start": 0,
+          "stop": 3,
+          "label": "W"
+        },
+        {
+          "start": 3,
+          "stop": 5,
+          "label": "W"
+        },
+        {
+          "start": 5,
+          "stop": 7,
+          "label": "W"
+        },
+        {
+          "start": 7,
+          "stop": 9,
+          "label": "W"
+        },
+        {
+          "start": 9,
+          "stop": 10,
+          "label": "W"
+        }
+      ],
+      "b": [
+        {
+          "start": 0,
+          "stop": 2,
+          "label": "W"
+        },
+        {
+          "start": 2,
+          "stop": 3,
+          "label": "W"
+        },
+        {
+          "start": 3,
+          "stop": 4,
+          "label": "W"
+        },
+        {
+          "start": 4,
+          "stop": 5,
+          "label": "W"
+        },
+        {
+          "start": 5,
+          "stop": 7,
+          "label": "W"
+        },
+        {
+          "start": 7,
+          "stop": 8,
+          "label": "W"
+        },
+        {
+          "start": 8,
+          "stop": 9,
+          "label": "W"
+        },
+        {
+          "start": 9,
+          "stop": 10,
+          "label": "W"
+        }
+      ],
+      "text": "学生会不会按时还书？"
+    },
+    {
+      "id": "C10",
+      "size": 12,
+      "gold": [
+        {
+          "start": 0,
+          "stop": 3,
+          "label": "W"
+        },
+        {
+          "start": 3,
+          "stop": 5,
+          "label": "W"
+        },
+        {
+          "start": 5,
+          "stop": 7,
+          "label": "W"
+        },
+        {
+          "start": 7,
+          "stop": 9,
+          "label": "W"
+        },
+        {
+          "start": 9,
+          "stop": 11,
+          "label": "W"
+        },
+        {
+          "start": 11,
+          "stop": 12,
+          "label": "W"
+        }
+      ],
+      "a": [
+        {
+          "start": 0,
+          "stop": 3,
+          "label": "W"
+        },
+        {
+          "start": 3,
+          "stop": 5,
+          "label": "W"
+        },
+        {
+          "start": 5,
+          "stop": 7,
+          "label": "W"
+        },
+        {
+          "start": 7,
+          "stop": 11,
+          "label": "W"
+        },
+        {
+          "start": 11,
+          "stop": 12,
+          "label": "W"
+        }
+      ],
+      "b": [
+        {
+          "start": 0,
+          "stop": 2,
+          "label": "W"
+        },
+        {
+          "start": 2,
+          "stop": 3,
+          "label": "W"
+        },
+        {
+          "start": 3,
+          "stop": 5,
+          "label": "W"
+        },
+        {
+          "start": 5,
+          "stop": 7,
+          "label": "W"
+        },
+        {
+          "start": 7,
+          "stop": 9,
+          "label": "W"
+        },
+        {
+          "start": 9,
+          "stop": 11,
+          "label": "W"
+        },
+        {
+          "start": 11,
+          "stop": 12,
+          "label": "W"
+        }
+      ],
+      "text": "学生会今天举行换届选举。"
+    },
+    {
+      "id": "C11",
+      "size": 12,
+      "gold": [
+        {
+          "start": 0,
+          "stop": 2,
+          "label": "W"
+        },
+        {
+          "start": 2,
+          "stop": 3,
+          "label": "W"
+        },
+        {
+          "start": 3,
+          "stop": 4,
+          "label": "W"
+        },
+        {
+          "start": 4,
+          "stop": 5,
+          "label": "W"
+        },
+        {
+          "start": 5,
+          "stop": 7,
+          "label": "W"
+        },
+        {
+          "start": 7,
+          "stop": 8,
+          "label": "W"
+        },
+        {
+          "start": 8,
+          "stop": 9,
+          "label": "W"
+        },
+        {
+          "start": 9,
+          "stop": 11,
+          "label": "W"
+        },
+        {
+          "start": 11,
+          "stop": 12,
+          "label": "W"
+        }
+      ],
+      "a": [
+        {
+          "start": 0,
+          "stop": 2,
+          "label": "W"
+        },
+        {
+          "start": 2,
+          "stop": 3,
+          "label": "W"
+        },
+        {
+          "start": 3,
+          "stop": 4,
+          "label": "W"
+        },
+        {
+          "start": 4,
+          "stop": 5,
+          "label": "W"
+        },
+        {
+          "start": 5,
+          "stop": 7,
+          "label": "W"
+        },
+        {
+          "start": 7,
+          "stop": 9,
+          "label": "W"
+        },
+        {
+          "start": 9,
+          "stop": 11,
+          "label": "W"
+        },
+        {
+          "start": 11,
+          "stop": 12,
+          "label": "W"
+        }
+      ],
+      "b": [
+        {
+          "start": 0,
+          "stop": 2,
+          "label": "W"
+        },
+        {
+          "start": 2,
+          "stop": 3,
+          "label": "W"
+        },
+        {
+          "start": 3,
+          "stop": 4,
+          "label": "W"
+        },
+        {
+          "start": 4,
+          "stop": 5,
+          "label": "W"
+        },
+        {
+          "start": 5,
+          "stop": 7,
+          "label": "W"
+        },
+        {
+          "start": 7,
+          "stop": 9,
+          "label": "W"
+        },
+        {
+          "start": 9,
+          "stop": 11,
+          "label": "W"
+        },
+        {
+          "start": 11,
+          "stop": 12,
+          "label": "W"
+        }
+      ],
+      "text": "妈妈叫我把行李放到门口。"
+    },
+    {
+      "id": "C12",
+      "size": 13,
+      "gold": [
+        {
+          "start": 0,
+          "stop": 2,
+          "label": "W"
+        },
+        {
+          "start": 2,
+          "stop": 4,
+          "label": "W"
+        },
+        {
+          "start": 4,
+          "stop": 5,
+          "label": "W"
+        },
+        {
+          "start": 5,
+          "stop": 7,
+          "label": "W"
+        },
+        {
+          "start": 7,
+          "stop": 9,
+          "label": "W"
+        },
+        {
+          "start": 9,
+          "stop": 12,
+          "label": "W"
+        },
+        {
+          "start": 12,
+          "stop": 13,
+          "label": "W"
+        }
+      ],
+      "a": [
+        {
+          "start": 0,
+          "stop": 2,
+          "label": "W"
+        },
+        {
+          "start": 2,
+          "stop": 4,
+          "label": "W"
+        },
+        {
+          "start": 4,
+          "stop": 5,
+          "label": "W"
+        },
+        {
+          "start": 5,
+          "stop": 7,
+          "label": "W"
+        },
+        {
+          "start": 7,
+          "stop": 9,
+          "label": "W"
+        },
+        {
+          "start": 9,
+          "stop": 12,
+          "label": "W"
+        },
+        {
+          "start": 12,
+          "stop": 13,
+          "label": "W"
+        }
+      ],
+      "b": [
+        {
+          "start": 0,
+          "stop": 2,
+          "label": "W"
+        },
+        {
+          "start": 2,
+          "stop": 4,
+          "label": "W"
+        },
+        {
+          "start": 4,
+          "stop": 5,
+          "label": "W"
+        },
+        {
+          "start": 5,
+          "stop": 7,
+          "label": "W"
+        },
+        {
+          "start": 7,
+          "stop": 9,
+          "label": "W"
+        },
+        {
+          "start": 9,
+          "stop": 10,
+          "label": "W"
+        },
+        {
+          "start": 10,
+          "stop": 12,
+          "label": "W"
+        },
+        {
+          "start": 12,
+          "stop": 13,
+          "label": "W"
+        }
+      ],
+      "text": "市民可以在网上办理借书证。"
+    },
+    {
+      "id": "C13",
+      "size": 12,
+      "gold": [
+        {
+          "start": 0,
+          "stop": 3,
+          "label": "W"
+        },
+        {
+          "start": 3,
+          "stop": 5,
+          "label": "W"
+        },
+        {
+          "start": 5,
+          "stop": 6,
+          "label": "W"
+        },
+        {
+          "start": 6,
+          "stop": 7,
+          "label": "W"
+        },
+        {
+          "start": 7,
+          "stop": 9,
+          "label": "W"
+        },
+        {
+          "start": 9,
+          "stop": 11,
+          "label": "W"
+        },
+        {
+          "start": 11,
+          "stop": 12,
+          "label": "W"
+        }
+      ],
+      "a": [
+        {
+          "start": 0,
+          "stop": 3,
+          "label": "W"
+        },
+        {
+          "start": 3,
+          "stop": 5,
+          "label": "W"
+        },
+        {
+          "start": 5,
+          "stop": 7,
+          "label": "W"
+        },
+        {
+          "start": 7,
+          "stop": 9,
+          "label": "W"
+        },
+        {
+          "start": 9,
+          "stop": 11,
+          "label": "W"
+        },
+        {
+          "start": 11,
+          "stop": 12,
+          "label": "W"
+        }
+      ],
+      "b": [
+        {
+          "start": 0,
+          "stop": 3,
+          "label": "W"
+        },
+        {
+          "start": 3,
+          "stop": 5,
+          "label": "W"
+        },
+        {
+          "start": 5,
+          "stop": 7,
+          "label": "W"
+        },
+        {
+          "start": 7,
+          "stop": 9,
+          "label": "W"
+        },
+        {
+          "start": 9,
+          "stop": 11,
+          "label": "W"
+        },
+        {
+          "start": 11,
+          "stop": 12,
+          "label": "W"
+        }
+      ],
+      "text": "星期五早上九点开始检票。"
+    },
+    {
+      "id": "C14",
+      "size": 13,
+      "gold": [
+        {
+          "start": 0,
+          "stop": 2,
+          "label": "W"
+        },
+        {
+          "start": 2,
+          "stop": 4,
+          "label": "W"
+        },
+        {
+          "start": 4,
+          "stop": 6,
+          "label": "W"
+        },
+        {
+          "start": 6,
+          "stop": 8,
+          "label": "W"
+        },
+        {
+          "start": 8,
+          "stop": 10,
+          "label": "W"
+        },
+        {
+          "start": 10,
+          "stop": 12,
+          "label": "W"
+        },
+        {
+          "start": 12,
+          "stop": 13,
+          "label": "W"
+        }
+      ],
+      "a": [
+        {
+          "start": 0,
+          "stop": 2,
+          "label": "W"
+        },
+        {
+          "start": 2,
+          "stop": 4,
+          "label": "W"
+        },
+        {
+          "start": 4,
+          "stop": 6,
+          "label": "W"
+        },
+        {
+          "start": 6,
+          "stop": 8,
+          "label": "W"
+        },
+        {
+          "start": 8,
+          "stop": 10,
+          "label": "W"
+        },
+        {
+          "start": 10,
+          "stop": 12,
+          "label": "W"
+        },
+        {
+          "start": 12,
+          "stop": 13,
+          "label": "W"
+        }
+      ],
+      "b": [
+        {
+          "start": 0,
+          "stop": 2,
+          "label": "W"
+        },
+        {
+          "start": 2,
+          "stop": 4,
+          "label": "W"
+        },
+        {
+          "start": 4,
+          "stop": 6,
+          "label": "W"
+        },
+        {
+          "start": 6,
+          "stop": 8,
+          "label": "W"
+        },
+        {
+          "start": 8,
+          "stop": 10,
+          "label": "W"
+        },
+        {
+          "start": 10,
+          "stop": 12,
+          "label": "W"
+        },
+        {
+          "start": 12,
+          "stop": 13,
+          "label": "W"
+        }
+      ],
+      "text": "机器学习模型需要标注数据。"
+    },
+    {
+      "id": "C15",
+      "size": 14,
+      "gold": [
+        {
+          "start": 0,
+          "stop": 3,
+          "label": "W"
+        },
+        {
+          "start": 3,
+          "stop": 5,
+          "label": "W"
+        },
+        {
+          "start": 5,
+          "stop": 7,
+          "label": "W"
+        },
+        {
+          "start": 7,
+          "stop": 9,
+          "label": "W"
+        },
+        {
+          "start": 9,
+          "stop": 11,
+          "label": "W"
+        },
+        {
+          "start": 11,
+          "stop": 13,
+          "label": "W"
+        },
+        {
+          "start": 13,
+          "stop": 14,
+          "label": "W"
+        }
+      ],
+      "a": [
+        {
+          "start": 0,
+          "stop": 3,
+          "label": "W"
+        },
+        {
+          "start": 3,
+          "stop": 5,
+          "label": "W"
+        },
+        {
+          "start": 5,
+          "stop": 7,
+          "label": "W"
+        },
+        {
+          "start": 7,
+          "stop": 9,
+          "label": "W"
+        },
+        {
+          "start": 9,
+          "stop": 11,
+          "label": "W"
+        },
+        {
+          "start": 11,
+          "stop": 13,
+          "label": "W"
+        },
+        {
+          "start": 13,
+          "stop": 14,
+          "label": "W"
+        }
+      ],
+      "b": [
+        {
+          "start": 0,
+          "stop": 3,
+          "label": "W"
+        },
+        {
+          "start": 3,
+          "stop": 5,
+          "label": "W"
+        },
+        {
+          "start": 5,
+          "stop": 7,
+          "label": "W"
+        },
+        {
+          "start": 7,
+          "stop": 9,
+          "label": "W"
+        },
+        {
+          "start": 9,
+          "stop": 11,
+          "label": "W"
+        },
+        {
+          "start": 11,
+          "stop": 13,
+          "label": "W"
+        },
+        {
+          "start": 13,
+          "stop": 14,
+          "label": "W"
+        }
+      ],
+      "text": "志愿者帮助老人查找换乘路线。"
+    },
+    {
+      "id": "C16",
+      "size": 10,
+      "gold": [
+        {
+          "start": 0,
+          "stop": 1,
+          "label": "W"
+        },
+        {
+          "start": 1,
+          "stop": 2,
+          "label": "W"
+        },
+        {
+          "start": 2,
+          "stop": 3,
+          "label": "W"
+        },
+        {
+          "start": 3,
+          "stop": 5,
+          "label": "W"
+        },
+        {
+          "start": 5,
+          "stop": 6,
+          "label": "W"
+        },
+        {
+          "start": 6,
+          "stop": 7,
+          "label": "W"
+        },
+        {
+          "start": 7,
+          "stop": 9,
+          "label": "W"
+        },
+        {
+          "start": 9,
+          "stop": 10,
+          "label": "W"
+        }
+      ],
+      "a": [
+        {
+          "start": 0,
+          "stop": 2,
+          "label": "W"
+        },
+        {
+          "start": 2,
+          "stop": 3,
+          "label": "W"
+        },
+        {
+          "start": 3,
+          "stop": 5,
+          "label": "W"
+        },
+        {
+          "start": 5,
+          "stop": 6,
+          "label": "W"
+        },
+        {
+          "start": 6,
+          "stop": 7,
+          "label": "W"
+        },
+        {
+          "start": 7,
+          "stop": 9,
+          "label": "W"
+        },
+        {
+          "start": 9,
+          "stop": 10,
+          "label": "W"
+        }
+      ],
+      "b": [
+        {
+          "start": 0,
+          "stop": 1,
+          "label": "W"
+        },
+        {
+          "start": 1,
+          "stop": 2,
+          "label": "W"
+        },
+        {
+          "start": 2,
+          "stop": 3,
+          "label": "W"
+        },
+        {
+          "start": 3,
+          "stop": 5,
+          "label": "W"
+        },
+        {
+          "start": 5,
+          "stop": 6,
+          "label": "W"
+        },
+        {
+          "start": 6,
+          "stop": 7,
+          "label": "W"
+        },
+        {
+          "start": 7,
+          "stop": 9,
+          "label": "W"
+        },
+        {
+          "start": 9,
+          "stop": 10,
+          "label": "W"
+        }
+      ],
+      "text": "这场雨一直下到天亮。"
+    },
+    {
+      "id": "C17",
+      "size": 13,
+      "gold": [
+        {
+          "start": 0,
+          "stop": 1,
+          "label": "W"
+        },
+        {
+          "start": 1,
+          "stop": 2,
+          "label": "W"
+        },
+        {
+          "start": 2,
+          "stop": 3,
+          "label": "W"
+        },
+        {
+          "start": 3,
+          "stop": 6,
+          "label": "W"
+        },
+        {
+          "start": 6,
+          "stop": 7,
+          "label": "W"
+        },
+        {
+          "start": 7,
+          "stop": 8,
+          "label": "W"
+        },
+        {
+          "start": 8,
+          "stop": 9,
+          "label": "W"
+        },
+        {
+          "start": 9,
+          "stop": 11,
+          "label": "W"
+        },
+        {
+          "start": 11,
+          "stop": 12,
+          "label": "W"
+        },
+        {
+          "start": 12,
+          "stop": 13,
+          "label": "W"
+        }
+      ],
+      "a": [
+        {
+          "start": 0,
+          "stop": 1,
+          "label": "W"
+        },
+        {
+          "start": 1,
+          "stop": 2,
+          "label": "W"
+        },
+        {
+          "start": 2,
+          "stop": 3,
+          "label": "W"
+        },
+        {
+          "start": 3,
+          "stop": 6,
+          "label": "W"
+        },
+        {
+          "start": 6,
+          "stop": 7,
+          "label": "W"
+        },
+        {
+          "start": 7,
+          "stop": 9,
+          "label": "W"
+        },
+        {
+          "start": 9,
+          "stop": 11,
+          "label": "W"
+        },
+        {
+          "start": 11,
+          "stop": 12,
+          "label": "W"
+        },
+        {
+          "start": 12,
+          "stop": 13,
+          "label": "W"
+        }
+      ],
+      "b": [
+        {
+          "start": 0,
+          "stop": 1,
+          "label": "W"
+        },
+        {
+          "start": 1,
+          "stop": 2,
+          "label": "W"
+        },
+        {
+          "start": 2,
+          "stop": 3,
+          "label": "W"
+        },
+        {
+          "start": 3,
+          "stop": 6,
+          "label": "W"
+        },
+        {
+          "start": 6,
+          "stop": 7,
+          "label": "W"
+        },
+        {
+          "start": 7,
+          "stop": 8,
+          "label": "W"
+        },
+        {
+          "start": 8,
+          "stop": 9,
+          "label": "W"
+        },
+        {
+          "start": 9,
+          "stop": 11,
+          "label": "W"
+        },
+        {
+          "start": 11,
+          "stop": 12,
+          "label": "W"
+        },
+        {
+          "start": 12,
+          "stop": 13,
+          "label": "W"
+        }
+      ],
+      "text": "她住在老城区的一栋骑楼里。"
+    },
+    {
+      "id": "C18",
+      "size": 15,
+      "gold": [
+        {
+          "start": 0,
+          "stop": 2,
+          "label": "W"
+        },
+        {
+          "start": 2,
+          "stop": 3,
+          "label": "W"
+        },
+        {
+          "start": 3,
+          "stop": 5,
+          "label": "W"
+        },
+        {
+          "start": 5,
+          "stop": 7,
+          "label": "W"
+        },
+        {
+          "start": 7,
+          "stop": 8,
+          "label": "W"
+        },
+        {
+          "start": 8,
+          "stop": 10,
+          "label": "W"
+        },
+        {
+          "start": 10,
+          "stop": 12,
+          "label": "W"
+        },
+        {
+          "start": 12,
+          "stop": 14,
+          "label": "W"
+        },
+        {
+          "start": 14,
+          "stop": 15,
+          "label": "W"
+        }
+      ],
+      "a": [
+        {
+          "start": 0,
+          "stop": 2,
+          "label": "W"
+        },
+        {
+          "start": 2,
+          "stop": 3,
+          "label": "W"
+        },
+        {
+          "start": 3,
+          "stop": 5,
+          "label": "W"
+        },
+        {
+          "start": 5,
+          "stop": 7,
+          "label": "W"
+        },
+        {
+          "start": 7,
+          "stop": 8,
+          "label": "W"
+        },
+        {
+          "start": 8,
+          "stop": 10,
+          "label": "W"
+        },
+        {
+          "start": 10,
+          "stop": 14,
+          "label": "W"
+        },
+        {
+          "start": 14,
+          "stop": 15,
+          "label": "W"
+        }
+      ],
+      "b": [
+        {
+          "start": 0,
+          "stop": 2,
+          "label": "W"
+        },
+        {
+          "start": 2,
+          "stop": 3,
+          "label": "W"
+        },
+        {
+          "start": 3,
+          "stop": 5,
+          "label": "W"
+        },
+        {
+          "start": 5,
+          "stop": 7,
+          "label": "W"
+        },
+        {
+          "start": 7,
+          "stop": 8,
+          "label": "W"
+        },
+        {
+          "start": 8,
+          "stop": 10,
+          "label": "W"
+        },
+        {
+          "start": 10,
+          "stop": 14,
+          "label": "W"
+        },
+        {
+          "start": 14,
+          "stop": 15,
+          "label": "W"
+        }
+      ],
+      "text": "附近的小学今天起暂停对外开放。"
+    },
+    {
+      "id": "C19",
+      "size": 13,
+      "gold": [
+        {
+          "start": 0,
+          "stop": 2,
+          "label": "W"
+        },
+        {
+          "start": 2,
+          "stop": 4,
+          "label": "W"
+        },
+        {
+          "start": 4,
+          "stop": 5,
+          "label": "W"
+        },
+        {
+          "start": 5,
+          "stop": 7,
+          "label": "W"
+        },
+        {
+          "start": 7,
+          "stop": 8,
+          "label": "W"
+        },
+        {
+          "start": 8,
+          "stop": 10,
+          "label": "W"
+        },
+        {
+          "start": 10,
+          "stop": 12,
+          "label": "W"
+        },
+        {
+          "start": 12,
+          "stop": 13,
+          "label": "W"
+        }
+      ],
+      "a": [
+        {
+          "start": 0,
+          "stop": 4,
+          "label": "W"
+        },
+        {
+          "start": 4,
+          "stop": 5,
+          "label": "W"
+        },
+        {
+          "start": 5,
+          "stop": 7,
+          "label": "W"
+        },
+        {
+          "start": 7,
+          "stop": 8,
+          "label": "W"
+        },
+        {
+          "start": 8,
+          "stop": 10,
+          "label": "W"
+        },
+        {
+          "start": 10,
+          "stop": 12,
+          "label": "W"
+        },
+        {
+          "start": 12,
+          "stop": 13,
+          "label": "W"
+        }
+      ],
+      "b": [
+        {
+          "start": 0,
+          "stop": 2,
+          "label": "W"
+        },
+        {
+          "start": 2,
+          "stop": 4,
+          "label": "W"
+        },
+        {
+          "start": 4,
+          "stop": 5,
+          "label": "W"
+        },
+        {
+          "start": 5,
+          "stop": 7,
+          "label": "W"
+        },
+        {
+          "start": 7,
+          "stop": 8,
+          "label": "W"
+        },
+        {
+          "start": 8,
+          "stop": 10,
+          "label": "W"
+        },
+        {
+          "start": 10,
+          "stop": 12,
+          "label": "W"
+        },
+        {
+          "start": 12,
+          "stop": 13,
+          "label": "W"
+        }
+      ],
+      "text": "公共汽车在进站前突然减速。"
+    },
+    {
+      "id": "C20",
+      "size": 13,
+      "gold": [
+        {
+          "start": 0,
+          "stop": 2,
+          "label": "W"
+        },
+        {
+          "start": 2,
+          "stop": 3,
+          "label": "W"
+        },
+        {
+          "start": 3,
+          "stop": 4,
+          "label": "W"
+        },
+        {
+          "start": 4,
+          "stop": 6,
+          "label": "W"
+        },
+        {
+          "start": 6,
+          "stop": 8,
+          "label": "W"
+        },
+        {
+          "start": 8,
+          "stop": 10,
+          "label": "W"
+        },
+        {
+          "start": 10,
+          "stop": 12,
+          "label": "W"
+        },
+        {
+          "start": 12,
+          "stop": 13,
+          "label": "W"
+        }
+      ],
+      "a": [
+        {
+          "start": 0,
+          "stop": 2,
+          "label": "W"
+        },
+        {
+          "start": 2,
+          "stop": 3,
+          "label": "W"
+        },
+        {
+          "start": 3,
+          "stop": 4,
+          "label": "W"
+        },
+        {
+          "start": 4,
+          "stop": 6,
+          "label": "W"
+        },
+        {
+          "start": 6,
+          "stop": 8,
+          "label": "W"
+        },
+        {
+          "start": 8,
+          "stop": 10,
+          "label": "W"
+        },
+        {
+          "start": 10,
+          "stop": 12,
+          "label": "W"
+        },
+        {
+          "start": 12,
+          "stop": 13,
+          "label": "W"
+        }
+      ],
+      "b": [
+        {
+          "start": 0,
+          "stop": 2,
+          "label": "W"
+        },
+        {
+          "start": 2,
+          "stop": 3,
+          "label": "W"
+        },
+        {
+          "start": 3,
+          "stop": 4,
+          "label": "W"
+        },
+        {
+          "start": 4,
+          "stop": 6,
+          "label": "W"
+        },
+        {
+          "start": 6,
+          "stop": 8,
+          "label": "W"
+        },
+        {
+          "start": 8,
+          "stop": 10,
+          "label": "W"
+        },
+        {
+          "start": 10,
+          "stop": 12,
+          "label": "W"
+        },
+        {
+          "start": 12,
+          "stop": 13,
+          "label": "W"
+        }
+      ],
+      "text": "沙滩上的游客陆续返回酒店。"
+    },
+    {
+      "id": "C21",
+      "size": 11,
+      "gold": [
+        {
+          "start": 0,
+          "stop": 2,
+          "label": "W"
+        },
+        {
+          "start": 2,
+          "stop": 3,
+          "label": "W"
+        },
+        {
+          "start": 3,
+          "stop": 5,
+          "label": "W"
+        },
+        {
+          "start": 5,
+          "stop": 6,
+          "label": "W"
+        },
+        {
+          "start": 6,
+          "stop": 8,
+          "label": "W"
+        },
+        {
+          "start": 8,
+          "stop": 10,
+          "label": "W"
+        },
+        {
+          "start": 10,
+          "stop": 11,
+          "label": "W"
+        }
+      ],
+      "a": [
+        {
+          "start": 0,
+          "stop": 2,
+          "label": "W"
+        },
+        {
+          "start": 2,
+          "stop": 3,
+          "label": "W"
+        },
+        {
+          "start": 3,
+          "stop": 5,
+          "label": "W"
+        },
+        {
+          "start": 5,
+          "stop": 6,
+          "label": "W"
+        },
+        {
+          "start": 6,
+          "stop": 8,
+          "label": "W"
+        },
+        {
+          "start": 8,
+          "stop": 10,
+          "label": "W"
+        },
+        {
+          "start": 10,
+          "stop": 11,
+          "label": "W"
+        }
+      ],
+      "b": [
+        {
+          "start": 0,
+          "stop": 2,
+          "label": "W"
+        },
+        {
+          "start": 2,
+          "stop": 3,
+          "label": "W"
+        },
+        {
+          "start": 3,
+          "stop": 5,
+          "label": "W"
+        },
+        {
+          "start": 5,
+          "stop": 6,
+          "label": "W"
+        },
+        {
+          "start": 6,
+          "stop": 8,
+          "label": "W"
+        },
+        {
+          "start": 8,
+          "stop": 10,
+          "label": "W"
+        },
+        {
+          "start": 10,
+          "stop": 11,
+          "label": "W"
+        }
+      ],
+      "text": "小林请同学来家里吃饭。"
+    },
+    {
+      "id": "C22",
+      "size": 13,
+      "gold": [
+        {
+          "start": 0,
+          "stop": 1,
+          "label": "W"
+        },
+        {
+          "start": 1,
+          "stop": 3,
+          "label": "W"
+        },
+        {
+          "start": 3,
+          "stop": 4,
+          "label": "W"
+        },
+        {
+          "start": 4,
+          "stop": 6,
+          "label": "W"
+        },
+        {
+          "start": 6,
+          "stop": 8,
+          "label": "W"
+        },
+        {
+          "start": 8,
+          "stop": 10,
+          "label": "W"
+        },
+        {
+          "start": 10,
+          "stop": 11,
+          "label": "W"
+        },
+        {
+          "start": 11,
+          "stop": 12,
+          "label": "W"
+        },
+        {
+          "start": 12,
+          "stop": 13,
+          "label": "W"
+        }
+      ],
+      "a": [
+        {
+          "start": 0,
+          "stop": 1,
+          "label": "W"
+        },
+        {
+          "start": 1,
+          "stop": 3,
+          "label": "W"
+        },
+        {
+          "start": 3,
+          "stop": 4,
+          "label": "W"
+        },
+        {
+          "start": 4,
+          "stop": 6,
+          "label": "W"
+        },
+        {
+          "start": 6,
+          "stop": 8,
+          "label": "W"
+        },
+        {
+          "start": 8,
+          "stop": 10,
+          "label": "W"
+        },
+        {
+          "start": 10,
+          "stop": 12,
+          "label": "W"
+        },
+        {
+          "start": 12,
+          "stop": 13,
+          "label": "W"
+        }
+      ],
+      "b": [
+        {
+          "start": 0,
+          "stop": 1,
+          "label": "W"
+        },
+        {
+          "start": 1,
+          "stop": 3,
+          "label": "W"
+        },
+        {
+          "start": 3,
+          "stop": 4,
+          "label": "W"
+        },
+        {
+          "start": 4,
+          "stop": 6,
+          "label": "W"
+        },
+        {
+          "start": 6,
+          "stop": 8,
+          "label": "W"
+        },
+        {
+          "start": 8,
+          "stop": 10,
+          "label": "W"
+        },
+        {
+          "start": 10,
+          "stop": 11,
+          "label": "W"
+        },
+        {
+          "start": 11,
+          "stop": 12,
+          "label": "W"
+        },
+        {
+          "start": 12,
+          "stop": 13,
+          "label": "W"
+        }
+      ],
+      "text": "新增加的航班每天往返两次。"
+    },
+    {
+      "id": "C23",
+      "size": 12,
+      "gold": [
+        {
+          "start": 0,
+          "stop": 3,
+          "label": "W"
+        },
+        {
+          "start": 3,
+          "stop": 5,
+          "label": "W"
+        },
+        {
+          "start": 5,
+          "stop": 6,
+          "label": "W"
+        },
+        {
+          "start": 6,
+          "stop": 7,
+          "label": "W"
+        },
+        {
+          "start": 7,
+          "stop": 8,
+          "label": "W"
+        },
+        {
+          "start": 8,
+          "stop": 9,
+          "label": "W"
+        },
+        {
+          "start": 9,
+          "stop": 11,
+          "label": "W"
+        },
+        {
+          "start": 11,
+          "stop": 12,
+          "label": "W"
+        }
+      ],
+      "a": [
+        {
+          "start": 0,
+          "stop": 3,
+          "label": "W"
+        },
+        {
+          "start": 3,
+          "stop": 5,
+          "label": "W"
+        },
+        {
+          "start": 5,
+          "stop": 6,
+          "label": "W"
+        },
+        {
+          "start": 6,
+          "stop": 8,
+          "label": "W"
+        },
+        {
+          "start": 8,
+          "stop": 11,
+          "label": "W"
+        },
+        {
+          "start": 11,
+          "stop": 12,
+          "label": "W"
+        }
+      ],
+      "b": [
+        {
+          "start": 0,
+          "stop": 3,
+          "label": "W"
+        },
+        {
+          "start": 3,
+          "stop": 5,
+          "label": "W"
+        },
+        {
+          "start": 5,
+          "stop": 6,
+          "label": "W"
+        },
+        {
+          "start": 6,
+          "stop": 7,
+          "label": "W"
+        },
+        {
+          "start": 7,
+          "stop": 8,
+          "label": "W"
+        },
+        {
+          "start": 8,
+          "stop": 9,
+          "label": "W"
+        },
+        {
+          "start": 9,
+          "stop": 11,
+          "label": "W"
+        },
+        {
+          "start": 11,
+          "stop": 12,
+          "label": "W"
+        }
+      ],
+      "text": "图书馆旁边有一家旧书店。"
+    },
+    {
+      "id": "C24",
+      "size": 10,
+      "gold": [
+        {
+          "start": 0,
+          "stop": 1,
+          "label": "W"
+        },
+        {
+          "start": 1,
+          "stop": 2,
+          "label": "W"
+        },
+        {
+          "start": 2,
+          "stop": 3,
+          "label": "W"
+        },
+        {
+          "start": 3,
+          "stop": 4,
+          "label": "W"
+        },
+        {
+          "start": 4,
+          "stop": 6,
+          "label": "W"
+        },
+        {
+          "start": 6,
+          "stop": 7,
+          "label": "W"
+        },
+        {
+          "start": 7,
+          "stop": 9,
+          "label": "W"
+        },
+        {
+          "start": 9,
+          "stop": 10,
+          "label": "W"
+        }
+      ],
+      "a": [
+        {
+          "start": 0,
+          "stop": 1,
+          "label": "W"
+        },
+        {
+          "start": 1,
+          "stop": 3,
+          "label": "W"
+        },
+        {
+          "start": 3,
+          "stop": 4,
+          "label": "W"
+        },
+        {
+          "start": 4,
+          "stop": 6,
+          "label": "W"
+        },
+        {
+          "start": 6,
+          "stop": 7,
+          "label": "W"
+        },
+        {
+          "start": 7,
+          "stop": 9,
+          "label": "W"
+        },
+        {
+          "start": 9,
+          "stop": 10,
+          "label": "W"
+        }
+      ],
+      "b": [
+        {
+          "start": 0,
+          "stop": 1,
+          "label": "W"
+        },
+        {
+          "start": 1,
+          "stop": 3,
+          "label": "W"
+        },
+        {
+          "start": 3,
+          "stop": 4,
+          "label": "W"
+        },
+        {
+          "start": 4,
+          "stop": 6,
+          "label": "W"
+        },
+        {
+          "start": 6,
+          "stop": 7,
+          "label": "W"
+        },
+        {
+          "start": 7,
+          "stop": 9,
+          "label": "W"
+        },
+        {
+          "start": 9,
+          "stop": 10,
+          "label": "W"
+        }
+      ],
+      "text": "我从小就喜欢听潮剧。"
+    }
+  ]
+}
