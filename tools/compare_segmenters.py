@@ -154,8 +154,18 @@ def evaluate(rows, predict, include_text=False):
         assert counts(report["micro"][name]) == (c["tp"], c["fp"], c["fn"])
     for key in ("improved", "regressed", "unchanged"):
         assert report[key] == movement[key]
+    sensitivity = subprocess.run(
+        [str(NATIVE)],
+        input=encode(dict(mode="comparison_curve", samples=samples)),
+        stdout=subprocess.PIPE,
+        timeout=180,
+        check=True,
+    )
+    points = json.loads(sensitivity.stdout)["report"]
+    assert points[0]["threshold_bps"] == 0 and points[-1]["change"] == report["micro"]
     summary = dict(
         sentences=len(samples),
+        curve=points,
         reference_tokens=sum(len(s["gold"]) for s in samples),
         micro=report["micro"],
         interval=response["interval"],

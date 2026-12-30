@@ -79,3 +79,46 @@ pub fn threshold_curve(
   }
   result
 }
+
+///|
+/// The first threshold where either side's micro counts change.
+#derive(Eq, Debug, ToJson)
+pub(all) struct ComparisonPoint {
+  threshold_bps : Int32
+  change : Change
+}
+
+///|
+/// Compare two systems at every score breakpoint. The sign of B minus A can
+/// change even though each system's F1 is individually non-increasing.
+/// Merge the sorted thresholds in linear time, advancing both on a tie.
+pub fn comparison_curve(
+  samples : Array[PairInput],
+) -> Array[ComparisonPoint] raise SpanError {
+  let (left, right) = paired_documents(samples)
+  let a = threshold_curve(left)
+  let b = threshold_curve(right)
+  let mut i = 0
+  let mut j = 0
+  let points : Array[ComparisonPoint] = []
+  while true {
+    let x = a[i]
+    let y = b[j]
+    points.push({
+      threshold_bps: x.threshold_bps.max(y.threshold_bps),
+      change: change_of(x.counts, y.counts),
+    })
+    let next_a = if i + 1 < a.length() { a[i + 1].threshold_bps } else { 10001 }
+    let next_b = if j + 1 < b.length() { b[j + 1].threshold_bps } else { 10001 }
+    if next_a == 10001 && next_b == 10001 {
+      break
+    }
+    if next_a <= next_b {
+      i += 1
+    }
+    if next_b <= next_a {
+      j += 1
+    }
+  }
+  points
+}

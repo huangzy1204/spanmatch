@@ -407,10 +407,9 @@
 .diffRow {
   display: grid;
   align-items: center;
-  grid-template-columns: minmax(102px, 1.6fr) minmax(70px, 1fr) minmax(70px, 1fr) minmax(
-      80px,
-      1fr
-    ) repeat(3, minmax(52px, 0.75fr)) minmax(80px, 1fr);
+  grid-template-columns:
+    minmax(102px, 1.6fr) minmax(70px, 1fr) minmax(70px, 1fr) minmax(80px, 1fr)
+    repeat(3, minmax(52px, 0.75fr)) minmax(80px, 1fr);
   gap: 10px;
   padding: 14px 12px;
   border-top: 1px solid var(--line);
@@ -566,5 +565,97 @@ summary.diffRow:hover {
   }
   .pairfilter select:first-child {
     flex: 1;
+  }
+}
+.sensitivity {
+  border-block: 1px solid var(--line);
+  margin: 6px 0 12px;
+}
+.sensitivity summary {
+  font-size: 14px;
+  cursor: pointer;
+  font-weight: 500;
+  padding: 11px 0;
+  color: #244d87;
+}
+.sensitivity summary small {
+  float: right;
+  font-weight: 400;
+}
+.pairCurve {
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(235px, 1fr);
+  gap: 24px;
+  align-items: start;
+  padding: 5px 0 16px;
+}
+.pairLegend {
+  display: flex;
+  gap: 15px;
+  flex-wrap: wrap;
+  align-items: center;
+  color: var(--mut);
+  font-size: 12px;
+}
+.pairLegend span:first-child:before,
+.pairLegend span:nth-child(2):before {
+  content: '';
+  display: inline-block;
+  margin-right: 5px;
+  width: 19px;
+  vertical-align: middle;
+  border-bottom: 2px solid var(--blue);
+}
+.pairLegend span:nth-child(2):before {
+  border-bottom: 2px dashed var(--pred);
+}
+.pairLegend span:last-child {
+  margin-left: auto;
+  font-variant-numeric: tabular-nums;
+}
+.pairPlot svg {
+  cursor: crosshair;
+  display: block;
+  width: 100%;
+}
+.thresholdOptions {
+  overflow: auto;
+  max-height: 196px;
+}
+.thresholdOptions small {
+  display: block;
+  margin-bottom: 6px;
+}
+.thresholdOptions button {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  justify-items: end;
+  width: 100%;
+  border: 0;
+  border-radius: 0;
+  border-top: 1px solid var(--line);
+  padding: 9px 5px;
+  font: 13px var(--mono);
+}
+.thresholdOptions button span:first-child {
+  color: var(--blue);
+  justify-self: start;
+}
+@media (max-width: 735px) {
+  .pairCurve {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+  }
+  .pairLegend {
+    gap: 6px;
+  }
+  .pairLegend span:last-child {
+    width: 100%;
+  }
+  .thresholdOptions {
+    max-height: 160px;
+  }
+  .sensitivity summary small {
+    font-size: 11px;
   }
 }

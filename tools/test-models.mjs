@@ -99,3 +99,21 @@ assert.deepEqual(
   population.equal_f1_changed_hits
 );
 console.log('Validated all 500 sentence summaries and changed hits.');
+
+const pairCurve = JSON.parse(
+  scoreSpans(JSON.stringify({ mode: 'comparison_curve', samples: request.samples }))
+);
+assert.deepEqual(pairCurve.report, summary.illustration.curve);
+assert.equal(population.curve.length, 21);
+assert.deepEqual(population.curve.at(-1).change, population.micro);
+for (const [i, p] of pairCurve.report.entries()) {
+  const from = p.threshold_bps,
+    to = (pairCurve.report[i + 1]?.threshold_bps ?? 10001) - 1;
+  for (const t of [from, to]) {
+    const r = JSON.parse(
+      scoreSpans(JSON.stringify({ ...request, threshold_bps: t, bootstrap: false }))
+    );
+    assert.deepEqual(r.report.micro, p.change);
+  }
+}
+console.log('Cross-checked real comparison curves at both ends of every example interval.');

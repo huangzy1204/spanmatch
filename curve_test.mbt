@@ -89,3 +89,62 @@ test "curve wire response contains counts without any document identifiers" {
   )
   assert_false(result.stringify().contains("private"))
 }
+
+///|
+test "pairwise F1 ranking can reverse on the next basis point" {
+  let x = span(0, 4)
+  let samples = [pair_doc("flip", [x], [x, span(5, 6)], [span(0, 2)])]
+  let result = @spanmatch.comparison_curve(samples)
+  assert_eq(result.map(p => p.threshold_bps), [0, 5001])
+  assert_true(result[0].change.delta_f1 > 0.0)
+  assert_true(result[1].change.delta_f1 < 0.0)
+  assert_true(
+    result[0].change ==
+    @spanmatch.compare_models(samples, threshold_bps=5000).micro,
+  )
+  assert_true(result[1].change == @spanmatch.compare_models(samples).micro)
+}
+
+///|
+test "merged curve keeps disjoint changes and coalesces simultaneous losses" {
+  let refs = [span(0, 4), span(6, 10)]
+  let a = [span(0, 1), span(6, 8)]
+  let b = [span(0, 3), span(6, 8)]
+  let samples = [pair_doc("mixed", refs, a, b)]
+  let points = @spanmatch.comparison_curve(samples)
+  assert_eq(points.map(p => p.threshold_bps), [0, 2501, 5001, 7501])
+  for p in points {
+    assert_true(
+      p.change ==
+      @spanmatch.compare_models(samples, threshold_bps=p.threshold_bps).micro,
+    )
+  }
+  let swapped = @spanmatch.comparison_curve([pair_doc("mixed", refs, b, a)])
+  for i, p in points {
+    assert_eq(p.change.delta_f1, -swapped[i].change.delta_f1)
+  }
+  assert_eq(@spanmatch.comparison_curve([]).length(), 1)
+  let bad = pair_doc("bad", refs, a, [span(0, 31)])
+  assert_true(
+    (Ok(@spanmatch.comparison_curve([bad])) catch { e => Err(e) })
+    is Err(BadRange("bad", "b", _, _, _)),
+  )
+}
+
+///|
+test "paired curve wire format contains counts only" {
+  let result = @spanmatch.review_json(
+    (
+      #|{"mode":"comparison_curve","samples":[{"id":"not-shared","size":2,"gold":[{"start":0,"stop":2,"label":"L"}],"a":[],"b":[{"start":0,"stop":1,"label":"L"}]}]}
+    ),
+  )
+  assert_true(
+    result
+    is {
+      "ok": true,
+      "report": [{ "threshold_bps": 0, .. }, { "threshold_bps": 5001, .. }],
+      ..
+    },
+  )
+  assert_false(result.stringify().contains("not-shared"))
+}

@@ -204,6 +204,21 @@ function renderReport(id, data) {
     case 'compare': {
       if (data.swapped) note('本次报告已互换 A 与 B。输入文件的 b 列为当前 A，a 列为当前 B。');
       comparison(r, data.interval, data.names || ['原模型', '对照模型']);
+      if (data.curve) {
+        title('不同阈值下的 F1');
+        const fig = el('figure', main);
+        fig.innerHTML = pairShape(data.curve, r.threshold_bps);
+        el('figcaption', fig, '横轴为交并比阈值。蓝色实线是 A，橙色虚线是 B。');
+        table(
+          ['起始阈值', 'A · F1', 'B · F1', '变化（百分点）'],
+          data.curve.map((p) => [
+            bps(p.threshold_bps),
+            pct(p.change.a.f1),
+            pct(p.change.b.f1),
+            (p.change.delta_f1 * 100).toFixed(4),
+          ])
+        );
+      }
       title('逐文档变化');
       note('新增和丢失使用该文档内的参考序号，从 1 开始。');
       table(
@@ -235,6 +250,14 @@ function renderReport(id, data) {
       comparison({ ...b.movement, micro: b.micro }, b.interval, [data.models.a, data.models.b]);
       note('其中 ' + b.equal_f1_changed_hits.length + ' 句得分持平但命中项有变化。');
       if (data.sentences) {
+        title('阈值对比');
+        const sensitivity = el('figure', main);
+        sensitivity.innerHTML = pairShape(b.curve, 10000);
+        el(
+          'figcaption',
+          sensitivity,
+          '横轴为阈值，纵轴为 F1。蓝色实线是 Jieba，橙色虚线是 PKUSEG。下表仍使用严格匹配。'
+        );
         title('公开测试集逐句分数');
         const fig = el('figure', main);
         fig.append(doc.importNode(scatterPlot(data.sentences), true));

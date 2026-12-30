@@ -68,12 +68,11 @@ fn trend(d : Change) -> Int32 {
 }
 
 ///|
-/// Positive deltas mean B scored better. Indices of gained and lost items
-/// refer to the shared gold array. Each extra list indexes its own prediction.
-pub fn compare_models(
+/// Label validation errors with the originating system before projecting both
+/// arrays onto a single shared reference, for point scores and curves alike.
+fn paired_documents(
   samples : Array[PairInput],
-  threshold_bps~ : Int32 = 10000,
-) -> Comparison raise SpanError {
+) -> (Array[Document], Array[Document]) raise SpanError {
   fn side(t : PairInput, predicted : Array[Span]) -> Document {
     { id: t.id, size: t.size, gold: t.gold, predicted, }
   }
@@ -83,8 +82,19 @@ pub fn compare_models(
       validate_spans(s.id, "b", s.size, s.b)
     }
   }
-  let a = evaluate(samples.map(s => side(s, s.a)), threshold_bps~)
-  let b = evaluate(samples.map(s => side(s, s.b)), threshold_bps~)
+  (samples.map(s => side(s, s.a)), samples.map(s => side(s, s.b)))
+}
+
+///|
+/// Positive deltas mean B scored better. Indices of gained and lost items
+/// refer to the shared gold array. Each extra list indexes its own prediction.
+pub fn compare_models(
+  samples : Array[PairInput],
+  threshold_bps~ : Int32 = 10000,
+) -> Comparison raise SpanError {
+  let (left_docs, right_docs) = paired_documents(samples)
+  let a = evaluate(left_docs, threshold_bps~)
+  let b = evaluate(right_docs, threshold_bps~)
   let mut improved = 0
   let mut regressed = 0
   let documents = []

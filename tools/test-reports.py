@@ -65,6 +65,11 @@ def run(browser, width, folder):
     el("studyFilter").select_option("hidden")
     assert el("sampleIndex").input_value() == "4" and el("nextExample").is_disabled()
     report("study", ["500 句", "PKUSEG", "C05", "南入口"], [])
+    p.locator("#benchmark .sensitivity summary").click()
+    assert p.locator("#benchmark .thresholdOptions button").count() == 21
+    p.locator("#benchmark .thresholdOptions button").first.click()
+    assert "阈值 0%" in p.locator("#benchmark .pairLegend").inner_text()
+    p.locator("#benchmark .sensitivity summary").click()
     el("showTied").click()
     assert len(download()["sentences"]) == 500 and el("sampleIndex").is_hidden()
     assert "test-s5" in el("popDetail").inner_text()
@@ -86,12 +91,19 @@ def run(browser, width, folder):
     el("reviewReal").click()
     assert el("compare").is_visible() and len(download()["report"]["documents"]) == 24
     assert download()["names"] == ["Jieba", "PKUSEG"]
+    assert [v["threshold_bps"] for v in download()["curve"]] == [0, 5001, 6667]
+    p.locator("#compare .sensitivity summary").click()
+    p.locator("#compare .thresholdOptions button").nth(1).click()
+    assert el("cut").input_value() == "50.01" and download()["report"]["threshold_bps"] == 5001
+    assert p.locator("#compare .pairPlot svg").is_visible()
+    el("cut").fill("100")
+    el("compareRun").click()
     el("reverse").click()
     assert download()["names"] == ["PKUSEG", "Jieba"]
     el("reverse").click()
     p.get_by_label("筛选对比结果").select_option("4")
     assert "C05" in p.locator(".pairsection").inner_text()
-    report("compare", ["C05", "C24", "PKUSEG"], ["南入口"])
+    report("compare", ["C05", "C24", "PKUSEG", "不同阈值"], ["南入口"])
     el("useCustom").click()
     el("pairs").fill(json.dumps(dict(id="<img src=x>", gold=[], a=[], b=[], size=3)))
     el("compareRun").click()

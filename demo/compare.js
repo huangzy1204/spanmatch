@@ -73,6 +73,30 @@
     const mag = Math.abs(value * 100);
     return (value < 0 ? '−' : '+') + (mag < 0.01 ? mag.toExponential(1) : Number(mag.toFixed(2)));
   }
+  let curveKey = null,
+    cachedCurve = null,
+    keepExpanded = false;
+  function curveFor(samples) {
+    // The curve does not depend on the chosen threshold or bootstrap setting.
+    const key = (reversed ? 'b' : 'a') + field.value;
+    if (curveKey === key) return cachedCurve;
+    curveKey = null;
+    cachedCurve = null;
+    const size = samples.reduce((n, d) => n + d.gold.length * (d.a.length + d.b.length), 0);
+    if (size > 2000000 || samples.some((d) => Math.max(d.gold.length, d.a.length, d.b.length) > 220))
+      return null;
+    // Avoid running many dense augmentations on the browser's main thread.
+    if (
+      size > 120000 &&
+      !samples.every((d) =>
+        [d.gold, d.a, d.b].every((xs) => xs.every((s, i) => !i || xs[i - 1].stop <= s.start))
+      )
+    )
+      return null;
+    cachedCurve = runReview({ mode: 'comparison_curve', samples }).report;
+    curveKey = key;
+    return cachedCurve;
+  }
   function render(out) {
     if (!cut.value || !cut.validity.valid) throw Error('请输入 0 到 100 之间的阈值。');
     const rows = read();
@@ -107,6 +131,14 @@
         'p'
       );
     } else if (interval.checked) add(out, 'sampling', '只有一个样本，已跳过重采样。', 'p');
+    const series = curveFor(samples);
+    const expanded = keepExpanded;
+    keepExpanded = false;
+    drawComparison(out, series, r.threshold_bps, expanded, (t) => {
+      cut.value = t / 100;
+      keepExpanded = true;
+      state.update();
+    });
     const tools = add(out, 'row pairfilter', '', 'div');
     const opts = [
       '全部 ' + r.documents.length,
@@ -237,7 +269,13 @@
       '展开一行查看原始下标。pp 表示百分点。导出包含全部记录，不受当前筛选影响。',
       'p'
     );
-    return { mode: 'compare', swapped: reversed, ...answer, ...(names ? { names: [...names] } : {}) };
+    return {
+      mode: 'compare',
+      swapped: reversed,
+      ...answer,
+      ...(series ? { curve: series } : {}),
+      ...(names ? { names: [...names] } : {}),
+    };
   }
   const state = lab('compare', reset, render);
   field.addEventListener('input', () => {

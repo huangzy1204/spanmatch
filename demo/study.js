@@ -69,6 +69,8 @@
       'p'
     );
     note.title = summary.models.a + ' / ' + summary.models.b;
+    const curves = add(out, 'studyCurve', '', 'div');
+    drawComparison(curves, bench.curve, 10000, false, null);
   }
   function details() {
     const sample = real.samples[selection],
@@ -150,6 +152,8 @@
     selection = 4;
     buildList();
     population.close();
+    const sensitivity = $('benchmark').querySelector('.sensitivity');
+    if (sensitivity) sensitivity.open = false;
   }
   filter.onchange = buildList;
   selector.onchange = () => {

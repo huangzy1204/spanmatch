@@ -13,6 +13,8 @@ pub fn check_evidence(String, Array[Span], Array[Citation], threshold_bps? : Int
 
 pub fn compare_models(Array[PairInput], threshold_bps? : Int32) -> Comparison raise SpanError
 
+pub fn comparison_curve(Array[PairInput]) -> Array[ComparisonPoint] raise SpanError
+
 pub fn decode_tags(Array[String], scheme? : TagScheme, id? : String, side? : String) -> Array[Span] raise TagError
 
 pub fn encode_tags(Int32, Array[Span], scheme? : TagScheme) -> Array[String] raise TagError
@@ -128,6 +130,12 @@ pub(all) struct Comparison {
   regressed : Int32
   documents : Array[PairedDocument]
   labels : Array[LabelChange]
+}
+
+#derive(Eq, @debug.Debug, @json.ToJson)
+pub(all) struct ComparisonPoint {
+  threshold_bps : Int32
+  change : Change
 }
 
 #derive(Eq, @debug.Debug)
