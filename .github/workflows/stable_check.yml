@@ -31,4 +31,7 @@ jobs:
       - run: node tools/test-batch.mjs
       - run: node tools/test-native.mjs
       - run: node demo/build.mjs
+      - name: Run README examples from the packaged module
+        if: runner.os == 'Linux'
+        run: python3 tools/test_package.py
       - run: moon info && moon fmt && git diff --exit-code

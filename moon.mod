@@ -10,6 +10,6 @@ keywords = [ "nlp", "evaluation", "spans", "matching", "unicode" ]
 
 preferred_target = "wasm-gc"
 
-description = "Exact and overlap scoring for labelled spans, with Unicode offsets and one-to-one assignment."
+description = "Evaluate Unicode spans, citations, redaction coverage and BIO entities. Compare two models with one-to-one matching and paired bootstrap intervals."
 
 repository = "https://github.com/huangzy1204/spanmatch"

@@ -4,7 +4,7 @@
 
 Spanmatch 是用 MoonBit 编写的区间标注评测库。它把每个预测最多配给一条参考标注，列出命中、漏报和多报的具体位置。可以用它核对长文引文、检查脱敏覆盖、比较两版模型，也可以直接评测实体识别的 BIO、BIOES 和 BILOU 标签。
 
-[在线试用](https://huangzy1204.github.io/spanmatch/) · [接口清单](https://github.com/huangzy1204/spanmatch/blob/main/pkg.generated.mbti) · [持续集成](https://github.com/huangzy1204/spanmatch/actions/workflows/stable_check.yml) · [中文树库验证](https://github.com/huangzy1204/spanmatch/blob/main/docs/corpus.md)
+[在线试用](https://huangzy1204.github.io/spanmatch/) · [Mooncakes](https://mooncakes.io/docs/huangzy1204/spanmatch) · [接口清单](https://github.com/huangzy1204/spanmatch/blob/main/pkg.generated.mbti) · [持续集成](https://github.com/huangzy1204/spanmatch/actions/workflows/stable_check.yml) · [中文树库验证](https://github.com/huangzy1204/spanmatch/blob/main/docs/corpus.md)
 
 ## 一分钟跑通
 
@@ -25,11 +25,47 @@ moon run examples/quickstart
 
 [示例代码](examples/quickstart/main.mbt)用“小林去广州”演示最后两行。模型 A 找到“小林”，只标出“广州”的第一个字。模型 B 恰好相反。严格匹配时两者的 F1 都是 0.5，逐项对照能看到地点标对了、人名却漏了。
 
+## 在自己的 MoonBit 项目里安装
+
+现有项目只需在模块根目录运行最后一行。要从空目录开始，可以完整执行下面三行。
+
+```sh
+moon new --user example --name review review
+cd review
+moon add huangzy1204/spanmatch@0.1.0
+```
+
+把示例项目的 `cmd/main/moon.pkg` 替换为以下内容。已有项目可以只合并 import 中的依赖项。
+
+```moonbit
+import {
+  "huangzy1204/spanmatch",
+}
+
+pkgtype(kind: "executable")
+```
+
+在 `cmd/main/main.mbt` 中调用库函数。下面的例子给第二个“可以”加上前文限定。
+
+```moonbit
+///|
+fn main {
+  let found = @spanmatch.locate("甲说可以。乙说可以。", "可以", prefix="乙说")
+  for r in found.ranges {
+    println("[\{r.start}, \{r.stop})")
+  }
+}
+```
+
+运行 `moon run cmd/main`，应只输出 `[7, 9)`。计数从 0 开始，范围不包括终点。通过 [Mooncakes](https://mooncakes.io/docs/huangzy1204/spanmatch) 查看完整的库文档。
+
+以下涉及 `tools/`、`demo/`、`example/` 的命令均在 Spanmatch 源码仓库根目录执行。
+
 ## 离线试用
 
 本地构建后打开 `demo/index.html`。也可打开[在线演示](https://huangzy1204.github.io/spanmatch/)，在页脚下载单文件离线版。页面已嵌入本项目编译的MoonBit评分函数，打开后在本机计算。选择「错位配对」，把门槛从40%改为41%，命中数会从2变为1。点击明细行可高亮对应区间。「编辑样例」可以输入自己的文字和区间。「导出报告」会把输入文字和结果保存在本机JSON文件中，请妥善保管。「区间配对」页每侧至多40条，最多80个Unicode码点。库本身不设置这个演示上限。
 
-克隆源码后，若缺少生成的演示页，执行下方的构建命令。示例界面和独立测试程序使用JavaScript，评分代码仅依赖MoonBit标准库。
+克隆源码后，若缺少生成的演示页，执行下方的构建命令。示例界面使用JavaScript，独立验证工具使用JavaScript和Python，评分代码仅依赖MoonBit标准库。
 
 ## 本地构建与测试
 
@@ -46,7 +82,7 @@ node tools/compare.mjs
 node tools/bench.mjs
 ```
 
-macOS或Linux可运行 `bash tools/verify.sh` 一次检查四种后端、运行调试与发布测试、示例与差分测试，并重建演示页。图形页面无需网络或服务器。
+macOS或Linux可运行 `bash tools/verify.sh` 一次检查四种后端、运行调试与发布测试、示例与差分测试，并重建演示页。图形页面无需网络或服务器。另用 `python3 tools/test_package.py` 检查发布包，脚本在临时工作区内用独立模块运行这里的安装示例。加上 `--registry` 则从公共注册表下载，额外核对 `moonx` 输出。使用Python 3.9或以上版本。
 
 ## 原生命令行
 
@@ -74,9 +110,9 @@ CoNLL行以空格或制表符分列，**最后两列**依次为参考和预测�
 
 全局选择G1与P2、G2与P1能命中两处。门槛升至41%后，2/5不再达标。这组输入和预期结果见 `example/input.json` 与 `example/report.json`。
 
-## 接入
+## 混合坐标和计分规则
 
-在同一模块的另一个包里引入 `"huangzy1204/spanmatch"`。此处使用本仓库的模块名，当前可从源码本地构建。`pkg.generated.mbti` 是工具链导出的完整接口。
+使用 `text_document` 可让标注端和预测端保留不同的下标单位。下面是一个可放入调用方包中的函数。
 
 ```moonbit
 fn example() -> Double raise @spanmatch.SpanError {
@@ -106,9 +142,25 @@ UTF-8中的字节范围[3,7)和浏览器UTF-16范围[1,3)都指向同一个表�
 
 设 n 为两侧区间总数，u 为两侧各自去重后的组数之和，k 为同标签相交的异侧组对数。分组与生成候选的期望开销为 O(n + u log u + k)，另需邻接表排序、增广和结果排序。所有区间各不相同且彼此相交时，候选图仍可能达到平方规模。大批相互独立的文档应分开传入。[性能测量和复现](docs/performance.md)列出了重复区间、稠密区间和长文引文的对照实验。
 
+## 源码导航
+
+| 目标 | 入口 |
+|---|---|
+| 了解数据类型和分数 | [spanmatch.mbt](spanmatch.mbt)、[evaluate.mbt](evaluate.mbt)、[生成的接口](pkg.generated.mbti) |
+| 跟踪候选、配对与重复预测 | [candidate.mbt](candidate.mbt)、[assignment.mbt](assignment.mbt)、[unit_paths.mbt](unit_paths.mbt) |
+| 核对引文和偏移 | [offsets.mbt](offsets.mbt)、[anchors.mbt](anchors.mbt)、[quote_set.mbt](quote_set.mbt)、[evidence.mbt](evidence.mbt) |
+| 复核脱敏和模型差异 | [coverage.mbt](coverage.mbt)、[paired.mbt](paired.mbt)、[resample.mbt](resample.mbt) |
+| 处理实体标注与外部输入 | [tags.mbt](tags.mbt)、[conll.mbt](conll.mbt)、[wire.mbt](wire.mbt)、[命令行](cmd/spanmatch/main.mbt) |
+
 ## 验证和来源
 
-`tools/compare.mjs` 使用独立的枚举程序逐一试配小规模样本，只复用JSON接口。同时验证最优命中数、权重总和、单边唯一性、漏报和多报集合。`tools/bench.mjs` 提供稀疏、重复和稠密三个合成输入。测试结果不代表真实语料上模型的精度。
+`tools/compare.mjs` 使用独立的枚举程序逐一试配小规模样本，只复用JSON接口。同时验证最优命中数、权重总和、单边唯一性、漏报和多报集合。`tools/bench.mjs` 提供稀疏、重复和稠密三个合成输入。测试结果不代表真实语料上模型的精度。可用以下命令单独查看根包的测试覆盖情况。
+
+```sh
+moon coverage clean
+moon test --enable-coverage
+moon coverage report -f full_summary -p huangzy1204/spanmatch
+```
 
 评分算法、合成示例、测试与页面为本项目编写，开发过程中使用了OpenAI Codex生成和迭代代码。工程由 `moon new` 初始化，CI基于其默认模板调整。MoonBit标准库来自 [moonbitlang/core](https://github.com/moonbitlang/core)，采用Apache-2.0。开源许可和上游声明见 `LICENSE`、`NOTICE`。演示页生成时一并嵌入。
 

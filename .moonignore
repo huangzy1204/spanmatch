@@ -1,0 +1,9 @@
+.github/
+.githooks/
+AGENTS.md
+demo/index.html
+bisect.coverage
+__pycache__/
+*.pyc
+*.log
+.DS_Store
