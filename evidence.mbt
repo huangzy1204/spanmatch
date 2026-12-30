@@ -108,18 +108,23 @@ pub fn check_evidence(
   }
   let size = text.char_length()
   validate_spans("text", "gold", size, gold)
-  let cache : Map[(String, String, String), Occurrences] = Map([])
-  let matches = []
-  let linked : Array[Int32] = []
-  let resolved : Array[Span] = []
   for k, c in claims {
     guard c.label.trim().length() > 0 else {
       raise EmptyLabel("text", "claim", k)
     }
-    let o = cache.get_or_init((c.prefix, c.quote, c.suffix), () => {
-      locate(text, c.quote, prefix=c.prefix, suffix=c.suffix, limit=8)
-    })
-    matches.push(o)
+  }
+  // KMP avoids building a trie for a single query. For a batch we scan the
+  // source once and share failure links even if contexts or labels differ.
+  let matches = if claims.length() == 1 {
+    let c = claims[0]
+    [locate(text, c.quote, prefix=c.prefix, suffix=c.suffix, limit=8)]
+  } else {
+    QuoteSet::new(claims).find(text, limit=8)
+  }
+  let linked : Array[Int32] = []
+  let resolved : Array[Span] = []
+  for k, c in claims {
+    let o = matches[k]
     if o.count == 1 {
       let r = o.ranges[0]
       linked.push(resolved.length())

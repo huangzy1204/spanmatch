@@ -202,6 +202,10 @@ pub(all) struct PairedInterval {
   samples : Int32
 }
 
+type QuoteSet
+pub fn QuoteSet::find(Self, String, limit? : Int32) -> Array[Occurrences]
+pub fn QuoteSet::new(Array[Citation]) -> Self
+
 #derive(Eq, @debug.Debug, @json.ToJson)
 pub(all) struct Report {
   threshold_bps : Int32
