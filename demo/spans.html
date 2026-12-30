@@ -108,10 +108,14 @@
         原文
         <input id="source" required autocomplete="off" />
       </label>
-      <p id="len"></p>
-      <p>
-        每行填写起点、终点和标签，空格分隔。“0 2 地点”表示开头两个字。两侧可以留空，分别最多 40 行。
-      </p>
+      <div class="row editHint"><span id="len"></span><span id="selectedRange" aria-live="polite"></span></div>
+      <div class="pickActions">
+        <label>标签<input id="spanLabel" value="地点" autocomplete="off" /></label>
+        <button type="button" id="addReference">加入参考</button>
+        <button type="button" id="addPrediction">加入预测</button>
+        <button type="button" id="clearBoth" class="link">清空两栏</button>
+      </div>
+      <p>在上方原文中选中文字后添加，或按“0 2 地点”逐行填写。每栏最多 40 条。</p>
       <div class="twocol">
         <label>
           参考标注

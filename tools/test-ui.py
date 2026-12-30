@@ -64,6 +64,18 @@ with sync_playwright() as pw:
         by_id("gold").fill("1 2 图形")
         p.locator("#form button[type=submit]").click()
         assert export()["report"]["micro"]["f1"] == 1
+        by_id("edit").click()
+        by_id("clearBoth").click()
+        by_id("spanLabel").fill("词")
+        by_id("source").evaluate("el=>{el.focus();el.setSelectionRange(2,3)}")
+        by_id("addReference").click()
+        assert by_id("gold").input_value() == "" and "完整" in by_id("err").inner_text()
+        by_id("source").evaluate("el=>{el.focus();el.setSelectionRange(1,4)}")
+        by_id("addReference").click()
+        by_id("addPrediction").click()
+        assert by_id("gold").input_value() == by_id("pred").input_value() == "1 3 词"
+        p.locator("#form button[type=submit]").click()
+        assert export()["report"]["micro"]["tp"] == 1
         by_id("reset").click()
         mode("evidence")
         check("evi")

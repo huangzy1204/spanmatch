@@ -228,10 +228,61 @@
   $('pct').onkeydown = (e) => {
     if (e.key === 'Enter') $('pct').blur();
   };
-  $('source').oninput = () => {
-    $('len').textContent = Array.from($('source').value).length + ' / 80 个码点，首字从 0 开始。';
+  const original = $('source');
+  function selection() {
+    const { value, selectionStart: a, selectionEnd: b } = original;
+    if (a === b) return null;
+    // Browser selections count UTF-16 units. Reject a boundary through
+    // the middle of a surrogate pair before converting the two offsets.
+    for (const at of [a, b]) {
+      const unit = value.charCodeAt(at);
+      if (unit >= 0xdc00 && unit <= 0xdfff) return null;
+    }
+    return { start: Array.from(value.slice(0, a)).length, stop: Array.from(value.slice(0, b)).length };
+  }
+  function updateSelection() {
+    const range = selection();
+    $('selectedRange').textContent = range ? '选中 ' + bandText(range) : '';
+  }
+  for (const evt of ['select', 'keyup', 'pointerup', 'blur'])
+    original.addEventListener(evt, updateSelection);
+  original.oninput = () => {
+    $('len').textContent = Array.from(original.value).length + ' / 80 个码点，首字从 0 开始。';
+    $('selectedRange').textContent = '';
+    $('err').textContent = '';
+  };
+  function append(id) {
+    const range = selection(),
+      label = $('spanLabel').value.trim();
+    if (!range) {
+      $('err').textContent = '请先在原文中选中完整的字或词。';
+      return;
+    }
+    if (!label || Array.from(label).length > 24) {
+      $('err').textContent = '标签应为 1 至 24 个字。';
+      return;
+    }
+    const rows = $(id)
+      .value.split('\n')
+      .filter((row) => row.trim());
+    if (rows.length >= 40) {
+      $('err').textContent = '此栏最多可填写 40 条标注。';
+      return;
+    }
+    rows.push(range.start + ' ' + range.stop + ' ' + label);
+    $(id).value = rows.join('\n');
+    $('err').textContent = '';
+    $('selectedRange').textContent = bandText(range) + ' 已加入' + (id === 'gold' ? '参考' : '预测');
+  }
+  $('addReference').onclick = () => append('gold');
+  $('addPrediction').onclick = () => append('pred');
+  $('clearBoth').onclick = () => {
+    $('gold').value = '';
+    $('pred').value = '';
+    $('err').textContent = '';
   };
   $('edit').onclick = () => {
+    $('spanLabel').value = '地点';
     $('source').value = sample.text;
     $('source').oninput();
     const lines = (a) => a.map((s) => [s.start, s.stop, s.label].join(' ')).join('\n');
