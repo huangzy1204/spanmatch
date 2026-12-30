@@ -1,6 +1,29 @@
 # Spanmatch
 
-在文本抽取、证据定位和时间段检测中，预测结果可能重复、跨过两段参考答案，或只多出几个字。Spanmatch把这些情况还原为同一文档、同一标签下的一对一区间配对，给出逐对证据、漏报和多报清单、整体和分标签指标。
+一段回答引了两次相同的原文，能算两次命中吗？模型升级后 F1 没变，原本能找到的人名还在吗？
+
+Spanmatch 是用 MoonBit 编写的区间标注评测库。它把每个预测最多配给一条参考标注，列出命中、漏报和多报的具体位置。可以用它核对长文引文、检查脱敏覆盖、比较两版模型，也可以直接评测实体识别的 BIO、BIOES 和 BILOU 标签。
+
+[在线试用](https://huangzy1204.github.io/spanmatch/) · [接口清单](https://github.com/huangzy1204/spanmatch/blob/main/pkg.generated.mbti) · [持续集成](https://github.com/huangzy1204/spanmatch/actions/workflows/stable_check.yml) · [中文树库验证](https://github.com/huangzy1204/spanmatch/blob/main/docs/corpus.md)
+
+## 一分钟跑通
+
+安装 [MoonBit 工具链](https://www.moonbitlang.com/download/)，要求 `moonc` 1.0.0-rc3 或更高。下面的示例只使用标准库，直接运行即可。
+
+```sh
+git clone https://github.com/huangzy1204/spanmatch.git
+cd spanmatch
+moon run examples/quickstart
+```
+
+```text
+引文核对 · 命中 1，原文未找到 1
+脱敏检查 · 漏遮 1 个位置，误遮 1 个位置
+实体配对 · 严格命中 1，50% 门槛命中 2
+模型对比 · F1 持平，新命中 1，丢失 1
+```
+
+[示例代码](examples/quickstart/main.mbt)用“小林去广州”演示最后两行。模型 A 找到“小林”，只标出“广州”的第一个字。模型 B 恰好相反。严格匹配时两者的 F1 都是 0.5，逐项对照能看到地点标对了、人名却漏了。
 
 ## 离线试用
 

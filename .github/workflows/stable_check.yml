@@ -23,6 +23,7 @@ jobs:
       - run: moon build --target all --release --deny-warn
       - run: moon test --target all --deny-warn
       - run: moon test --target all --release --deny-warn
+      - run: moon run examples/quickstart
       - run: moon run cmd/main
       - run: node tools/compare.mjs
       - run: node tools/test-batch.mjs

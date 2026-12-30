@@ -7,6 +7,7 @@ moon check --target all --deny-warn
 moon build --target all --release --deny-warn
 moon test --target all --deny-warn
 moon test --target all --release --deny-warn
+moon run examples/quickstart
 moon run cmd/main
 node tools/compare.mjs
 node tools/test-batch.mjs
