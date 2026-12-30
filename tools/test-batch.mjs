@@ -32,4 +32,15 @@ assert.equal(lines(long)[0].report.counts.tp,1);
 const many=call((valid[1]+'\n').repeat(2000));
 assert.equal(many.status,0);
 assert.equal(lines(many).at(-1).line,2000);
-console.log('Batch CLI passed: file/stdin, first-error exit, redaction, evidence, bootstrap, BOM/CRLF, 100k Unicode row, 2000-line pipe.');
+const broken=Buffer.concat([Buffer.from('{"mode":"evidence","text":"secret'),Buffer.from([0xc0,0x81]),
+  Buffer.from('","threshold_bps":0,"claims":[],"gold":[]}\n')]);
+for(const bytes of [broken,Buffer.from([0xe8,0xbf])]) {
+  const r=call(bytes);
+  assert.equal(r.status,2);
+  assert.equal(r.stdout,'');
+  assert.ok(r.stderr.includes('UTF-8')&&!r.stderr.includes('secret'));
+}
+const stop=call(Buffer.concat([Buffer.from('invalid\n'),broken]),['--fail-fast']);
+assert.equal(stop.status,1);
+assert.deepEqual(lines(stop).map(r=>r.line),[1]);
+console.log('Batch CLI passed: strict UTF-8, file/stdin, first-error exit, redaction, evidence, bootstrap, BOM/CRLF, 100k Unicode row, 2000-line pipe.');

@@ -37,4 +37,6 @@ assert.ok(!bad.includes('代号'));
 for(const args of [['--conll','bad'],['--jsonl','--pretty'],['--bad'],['missing-example.json']])call(args,'',2);
 for(const args of [[],['--jsonl']]) call(args,'  \r\n',2);
 assert.match(call([],'{',1),/"ok":false/);
-console.log('Native CLI passed: help, examples, malformed input, exit status, file and stdin, JSONL, CoNLL, JS parity.');
+const invalidUTF8=Buffer.concat([Buffer.from('{"text":"'),Buffer.from([0xc0,0x81]),Buffer.from('"}\n')]);
+for(const args of [[],['--jsonl']])assert.equal(call(args,invalidUTF8,2),'');
+console.log('Native CLI passed: strict UTF-8, help, examples, malformed input, exit status, file and stdin, JSONL, CoNLL, JS parity.');

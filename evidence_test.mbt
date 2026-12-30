@@ -63,3 +63,26 @@ test "repeated anchors are capped without leaking the original evidence" {
   assert_eq(r.rows[0].source.ranges.length(), 8)
   assert_eq(r.counts.fp, 1L)
 }
+
+///|
+test "claims need labels and a valid threshold even without any references" {
+  assert_true(
+    (Ok(
+      @spanmatch.check_evidence("甲", [], [quote("甲")], threshold_bps=10001),
+    ) catch {
+      e => Err(e)
+    })
+    is Err(BadThreshold(10001)),
+  )
+  assert_true(
+    (Ok(
+      @spanmatch.check_evidence("甲", [], [
+        quote("甲"),
+        quote("乙", label="  "),
+      ]),
+    ) catch {
+      e => Err(e)
+    })
+    is Err(EmptyLabel("text", "claim", 1)),
+  )
+}

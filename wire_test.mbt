@@ -60,3 +60,25 @@ test "explicit spans mode is backwards compatible" {
     @spanmatch.evaluate_json("{\"documents\":[],\"threshold_bps\":0}"),
   )
 }
+
+///|
+test "bootstrap switch only changes the optional interval" {
+  let input =
+    #|{"mode":"compare","threshold_bps":10000,
+    #|"samples":[{"id":"a","size":1,"gold":[{"label":"e","start":0,"stop":1}],"a":[],"b":[{"label":"e","start":0,"stop":1}]},
+    #|{"id":"b","size":1,"gold":[{"label":"e","start":0,"stop":1}],"a":[],"b":[{"label":"e","start":0,"stop":1}]}]
+  let plain = @spanmatch.review_json(input + "}")
+  let off = @spanmatch.review_json(input + ",\"bootstrap\":false}")
+  let on = @spanmatch.review_json(input + ",\"bootstrap\":true}")
+  assert_true(plain == off)
+  guard on
+    is {
+      "ok": true,
+      "interval": { "samples": 2, "delta": 1, "low": 1, "high": 1, .. },
+      "report": report,
+      ..
+    } else {
+    fail("expected an interval for two uniformly improved documents")
+  }
+  assert_true(plain == { "ok": true, "report": report })
+}
