@@ -11,6 +11,8 @@ permissions:
 
 jobs:
   browser:
+    outputs:
+      checksum: ${{ steps.page.outputs.checksum }}
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
@@ -25,6 +27,7 @@ jobs:
         with:
           python-version: '3.12'
       - name: Build a self-contained page
+        id: page
         run: |
           node tools/check-toolchain.mjs
           moon build --target js --release --deny-warn
@@ -32,6 +35,7 @@ jobs:
           node demo/build.mjs
           mkdir site
           cp demo/index.html site/index.html
+          echo "checksum=$(sha256sum site/index.html | cut -d ' ' -f 1)" >> "$GITHUB_OUTPUT"
       - name: Check the page without a network connection
         run: |
           python -m pip install playwright==1.60.0
@@ -58,3 +62,19 @@ jobs:
     steps:
       - id: publish
         uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
+
+      - name: Verify the public page matches the tested file
+        env:
+          URL: ${{ steps.publish.outputs.page_url }}
+          EXPECTED: ${{ needs.browser.outputs.checksum }}
+        run: |
+          for attempt in {1..12}; do
+            if curl --fail --location --silent --show-error --max-time 20 \
+              "${URL%/}/?revision=${GITHUB_SHA}&attempt=${attempt}" -o live.html &&
+              echo "${EXPECTED}  live.html" | sha256sum --check; then
+              echo "Verified ${URL} at ${GITHUB_SHA}"
+              exit 0
+            fi
+            sleep 5
+          done
+          exit 1
