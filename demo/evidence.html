@@ -1,15 +1,37 @@
 <section id="evidence" class="lab" hidden aria-label="引文核对">
-<div class="editorSheet">
-<div class="row"><h2><label for="article">原文</label></h2>
-<div class="formrow"><small id="articleLen"></small><button class="microbutton" id="loadArticle">@@upload 打开 TXT</button><input type="file" id="articleFile" accept=".txt,text/plain" hidden><button id="makeGold">将选中文字加入参考</button></div></div>
-<textarea id="article" rows="4" maxlength="650000" spellcheck="false"></textarea>
-<div class="twocol">
-<label>参考区间 <small>起点　终点　标签（可省略）</small><textarea id="targets" rows="5" spellcheck="false"></textarea></label>
-<label>待核对引文 <small>每行一条，重复时补充上下文</small><textarea id="quotes" rows="5" spellcheck="false"></textarea></label>
-</div>
-<small>引文可写作“原句|前文|后文|标签”。前文和后文只用于定位，未能定位的引文计入多报。</small>
-<div class="controls"><label>最低交并比 <input type="number" id="ePercent" min="0" max="100" step="0.01"> %</label><button class="solid" id="evidenceRun">@@search 核对引文</button></div>
-<div class="notice" id="evidenceError" role="alert"></div>
-</div>
-<div id="evidenceOutput" aria-live="polite"></div>
+  <div class="editorSheet">
+    <div class="row">
+      <h2><label for="article">原文</label></h2>
+      <div class="formrow">
+        <small id="articleLen"></small>
+        <button class="microbutton" id="loadArticle">@@upload 打开 TXT</button>
+        <input type="file" id="articleFile" accept=".txt,text/plain" hidden />
+        <button id="makeGold">将选中文字加入参考</button>
+      </div>
+    </div>
+    <textarea id="article" rows="4" maxlength="650000" spellcheck="false"></textarea>
+    <div class="twocol">
+      <label>
+        参考区间
+        <small>起点　终点　标签（可省略）</small>
+        <textarea id="targets" rows="5" spellcheck="false"></textarea>
+      </label>
+      <label>
+        待核对引文
+        <small>每行一条，重复时补充上下文</small>
+        <textarea id="quotes" rows="5" spellcheck="false"></textarea>
+      </label>
+    </div>
+    <small>引文可写作“原句|前文|后文|标签”。前文和后文只用于定位，未能定位的引文计入多报。</small>
+    <div class="controls">
+      <label>
+        最低交并比
+        <input type="number" id="ePercent" min="0" max="100" step="0.01" />
+        %
+      </label>
+      <button class="solid" id="evidenceRun">@@search 核对引文</button>
+    </div>
+    <div class="notice" id="evidenceError" role="alert"></div>
+  </div>
+  <div id="evidenceOutput" aria-live="polite"></div>
 </section>

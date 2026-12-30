@@ -1,5 +1,14 @@
 <section id="study" hidden aria-label="分词实测">
-  <div class="row studyTitle"><h2>公开测试集</h2><a href="https://github.com/huangzy1204/spanmatch/blob/main/docs/segmenters.md" target="_blank" rel="noopener noreferrer">查看复现方法 ↗</a></div>
+  <div class="row studyTitle">
+    <h2>公开测试集</h2>
+    <a
+      href="https://github.com/huangzy1204/spanmatch/blob/main/docs/segmenters.md"
+      target="_blank"
+      rel="noopener noreferrer"
+    >
+      查看复现方法 ↗
+    </a>
+  </div>
   <p class="caption">UD Chinese GSDSimp r2.19　·　500 句　·　12,010 个参考词元　·　完整边界匹配</p>
   <div id="benchmark"></div>
   <div class="row studyTabs">
@@ -13,12 +22,20 @@
     <div class="row popTools">
       <div class="formrow">
         <select id="popFilter" aria-label="筛选公开测试集">
-          <option value="all">全部句子</option><option value="loss">B 退步</option><option value="gain">B 进步</option>
-          <option value="tied">总分持平</option><option value="changed">同分但命中项变化</option>
+          <option value="all">全部句子</option>
+          <option value="loss">B 退步</option>
+          <option value="gain">B 进步</option>
+          <option value="tied">总分持平</option>
+          <option value="changed">同分但命中项变化</option>
         </select>
-        <select id="popOrder" aria-label="测试集排序"><option value="input">原始顺序</option><option value="loss">退步最多</option><option value="gain">进步最多</option><option value="lost">丢失最多</option></select>
+        <select id="popOrder" aria-label="测试集排序">
+          <option value="input">原始顺序</option>
+          <option value="loss">退步最多</option>
+          <option value="gain">进步最多</option>
+          <option value="lost">丢失最多</option>
+        </select>
       </div>
-      <input type="search" id="popFind" placeholder="搜索句子编号" aria-label="搜索句子编号">
+      <input type="search" id="popFind" placeholder="搜索句子编号" aria-label="搜索句子编号" />
     </div>
     <div class="popGrid">
       <div>
@@ -34,13 +51,31 @@
     <p class="caption">仅列逐句统计，不含语料正文。筛选只改变当前视图，导出保留全部 500 句的统计。</p>
   </section>
   <div class="studyExamples" id="originals">
-
-    <p class="caption">以下 24 句为独立编写的短句，使用同一组模型实际分词，不计入上方的公开测试成绩。</p>
+    <p class="caption">
+      以下 24 句为独立编写的短句，使用同一组模型实际分词，不计入上方的公开测试成绩。
+    </p>
     <div class="row studySelect">
-      <div class="formrow"><label>筛选 <select id="studyFilter"><option value="all">全部样例</option><option value="better">B 进步</option><option value="worse">B 退步</option><option value="hidden">同分但命中项变化</option><option value="tie">全部持平</option></select></label></div>
-      <div class="pickStudy"><button id="prevExample" aria-label="上一个例子">‹</button><select id="sampleIndex" aria-label="选择分词例句"></select><button id="nextExample" aria-label="下一个例子">›</button></div>
+      <div class="formrow">
+        <label>
+          筛选
+          <select id="studyFilter">
+            <option value="all">全部样例</option>
+            <option value="better">B 进步</option>
+            <option value="worse">B 退步</option>
+            <option value="hidden">同分但命中项变化</option>
+            <option value="tie">全部持平</option>
+          </select>
+        </label>
+      </div>
+      <div class="pickStudy">
+        <button id="prevExample" aria-label="上一个例子">‹</button>
+        <select id="sampleIndex" aria-label="选择分词例句"></select>
+        <button id="nextExample" aria-label="下一个例子">›</button>
+      </div>
     </div>
-    <div class="tokenWrap" tabindex="0" aria-label="三行分词结果，长句可横向滚动"><div id="tokens"></div></div>
+    <div class="tokenWrap" tabindex="0" aria-label="三行分词结果，长句可横向滚动">
+      <div id="tokens"></div>
+    </div>
     <div id="wordChanges" aria-live="polite"></div>
   </div>
 </section>

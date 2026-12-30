@@ -1,69 +1,121 @@
 <!doctype html>
 <html lang="zh-CN">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; base-uri 'none'; object-src 'none'; form-action 'none'">
-<link rel="icon" href="data:,">
-<title>Spanmatch · 标注评测</title>
-<style>/* styles */</style>
-</head>
-<body>
-<a class="skip" href="#content">跳至评测内容</a>
-<div class="shell">
-<aside id="sidebar">
-  <div class="brand">
-    <svg width="30" height="30" viewBox="0 0 30 30" fill="none" aria-hidden="true"><path fill="#1655bd" d="M2 3h21v4H6v5h13v4H2z"/><path fill="#1655bd" d="M28 27H7v-4h17v-5H11v-4h17z"/></svg>
-    <span>Spanmatch</span>
-    <button id="menuToggle" aria-expanded="false" aria-controls="modes">@@grid 切换工具</button>
-    <button id="infoMobile" class="bare" aria-label="帮助和下载">@@help</button>
-  </div>
-  <nav id="modes" aria-label="评测工具"><!-- modes --></nav>
-  <div class="sideBottom">
-    <a id="offline" href="./index.html" download="Spanmatch.html" hidden>@@download 下载离线版</a>
-    <a href="https://github.com/huangzy1204/spanmatch" target="_blank" rel="noopener noreferrer">@@code 项目源码 @@external</a>
-    <button id="about">@@book 使用说明</button>
-    <div class="runtime"><span>@@shield 本机计算</span><button id="version" aria-label="版本和开源许可">v@@VERSION</button></div>
-  </div>
-</aside>
-<div class="workspace">
-  <header class="topline">
-    <div class="current"><h1 id="title">区间配对</h1><button id="tips" class="bare" aria-label="当前工具使用说明" title="使用说明">@@help</button></div>
-    <div class="actions">
-      <button class="flat" id="reset" title="恢复当前页示例" aria-label="重置当前页">@@reset<span>重置</span></button>
-      <button id="save" title="导出 JSON 数据">@@json<span>JSON</span></button>
-      <button class="solid" id="saveHtml" title="下载可打印的独立 HTML 报告">@@download<span>导出报告</span></button>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; base-uri 'none'; object-src 'none'; form-action 'none'"
+    />
+    <link rel="icon" href="data:," />
+    <title>Spanmatch · 标注评测</title>
+    <style>
+      /* styles */
+    </style>
+  </head>
+  <body>
+    <a class="skip" href="#content">跳至评测内容</a>
+    <div class="shell">
+      <aside id="sidebar">
+        <div class="brand">
+          <svg width="30" height="30" viewBox="0 0 30 30" fill="none" aria-hidden="true">
+            <path fill="#1655bd" d="M2 3h21v4H6v5h13v4H2z" />
+            <path fill="#1655bd" d="M28 27H7v-4h17v-5H11v-4h17z" />
+          </svg>
+          <span>Spanmatch</span>
+          <button id="menuToggle" aria-expanded="false" aria-controls="modes">@@grid 切换工具</button>
+          <button id="infoMobile" class="bare" aria-label="帮助和下载">@@help</button>
+        </div>
+        <nav id="modes" aria-label="评测工具"><!-- modes --></nav>
+        <div class="sideBottom">
+          <a id="offline" href="./index.html" download="Spanmatch.html" hidden>@@download 下载离线版</a>
+          <a href="https://github.com/huangzy1204/spanmatch" target="_blank" rel="noopener noreferrer">
+            @@code 项目源码 @@external
+          </a>
+          <button id="about">@@book 使用说明</button>
+          <div class="runtime">
+            <span>@@shield 本机计算</span>
+            <button id="version" aria-label="版本和开源许可">v@@VERSION</button>
+          </div>
+        </div>
+      </aside>
+      <div class="workspace">
+        <header class="topline">
+          <div class="current">
+            <h1 id="title">区间配对</h1>
+            <button id="tips" class="bare" aria-label="当前工具使用说明" title="使用说明">
+              @@help
+            </button>
+          </div>
+          <div class="actions">
+            <button class="flat" id="reset" title="恢复当前页示例" aria-label="重置当前页">
+              @@reset
+              <span>重置</span>
+            </button>
+            <button id="save" title="导出 JSON 数据">
+              @@json
+              <span>JSON</span>
+            </button>
+            <button class="solid" id="saveHtml" title="下载可打印的独立 HTML 报告">
+              @@download
+              <span>导出报告</span>
+            </button>
+          </div>
+        </header>
+        <main id="content" tabindex="-1">
+          <!-- workspaces -->
+        </main>
+        <div role="status" id="status"></div>
+      </div>
     </div>
-  </header>
-  <main id="content" tabindex="-1">
-    <!-- workspaces -->
-  </main>
-  <div role="status" id="status"></div>
-</div>
-</div>
-<dialog id="help" aria-labelledby="helpTitle">
-  <div class="row dialogTitle"><h2 id="helpTitle">使用说明</h2><button class="bare" data-close="help" aria-label="关闭">@@close</button></div>
-  <div class="dialogBody">
-    <h3 id="helpTopic"></h3><p id="helpCopy"></p>
-    <h3>计分方式</h3>
-    <p>只匹配同一文档内标签相同且有交集的区间。交并比（IoU）是交集长度除以并集长度。门槛为 0 时仍须有重叠，100% 时两端都要相同。若有多种配法，先保证命中数最大，再比较交并比总和。每条标注只能使用一次。</p>
-    <p>精确率 = 命中 ÷ 预测总数，召回率 = 命中 ÷ 参考总数。F1 = 2 × 命中 ÷（参考总数 + 预测总数）。分母为 0 时记为 0。</p>
-    <h3>保存与隐私</h3>
-    <p>评测在本机完成，刷新后清空。JSON 用于后续分析，图文报告可用浏览器打印成 PDF。区间配对的 JSON 文件含原文，其他报告可能包含文档编号与标签。分享前请自行检查。</p>
-    <div class="links"><a href="https://github.com/huangzy1204/spanmatch" target="_blank" rel="noopener noreferrer">查看文档 ↗</a>
-    <a id="helpDownload" href="./index.html" download="Spanmatch.html" hidden>下载离线版</a><button class="link" id="licenses">开源许可与声明</button></div>
-  </div>
-</dialog>
-<dialog id="license" aria-labelledby="licTitle">
-  <div class="row dialogTitle"><h2 id="licTitle">Spanmatch v@@VERSION</h2><button class="bare" data-close="license" aria-label="关闭">@@close</button></div>
-  <div class="dialogBody"><pre><!-- notices --></pre></div>
-</dialog>
-<script>
-'use strict';
-const scoreSpans=(()=>{ /* compiled module */ })();
-const buildVersion='@@VERSION';
-const samplesData=/* examples */;
-const toolNames=/* names */;
-/* scripts */
-</script>
-</body></html>
+    <dialog id="help" aria-labelledby="helpTitle">
+      <div class="row dialogTitle">
+        <h2 id="helpTitle">使用说明</h2>
+        <button class="bare" data-close="help" aria-label="关闭">@@close</button>
+      </div>
+      <div class="dialogBody">
+        <h3 id="helpTopic"></h3>
+        <p id="helpCopy"></p>
+        <h3>计分方式</h3>
+        <p>
+          只匹配同一文档内标签相同且有交集的区间。交并比（IoU）是交集长度除以并集长度。门槛为 0
+          时仍须有重叠，100%
+          时两端都要相同。若有多种配法，先保证命中数最大，再比较交并比总和。每条标注只能使用一次。
+        </p>
+        <p>
+          精确率 = 命中 ÷ 预测总数，召回率 = 命中 ÷ 参考总数。F1 = 2 × 命中 ÷（参考总数 +
+          预测总数）。分母为 0 时记为 0。
+        </p>
+        <h3>保存与隐私</h3>
+        <p>
+          评测在本机完成，刷新后清空。JSON 用于后续分析，图文报告可用浏览器打印成 PDF。区间配对的 JSON
+          文件含原文，其他报告可能包含文档编号与标签。分享前请自行检查。
+        </p>
+        <div class="links">
+          <a href="https://github.com/huangzy1204/spanmatch" target="_blank" rel="noopener noreferrer">
+            查看文档 ↗
+          </a>
+          <a id="helpDownload" href="./index.html" download="Spanmatch.html" hidden>下载离线版</a>
+          <button class="link" id="licenses">开源许可与声明</button>
+        </div>
+      </div>
+    </dialog>
+    <dialog id="license" aria-labelledby="licTitle">
+      <div class="row dialogTitle">
+        <h2 id="licTitle">Spanmatch v@@VERSION</h2>
+        <button class="bare" data-close="license" aria-label="关闭">@@close</button>
+      </div>
+      <div class="dialogBody">
+        <pre><!-- notices --></pre>
+      </div>
+    </dialog>
+    <script>
+      'use strict';
+      const scoreSpans=(()=>{ /* compiled module */ })();
+      const buildVersion='@@VERSION';
+      const samplesData=/* examples */;
+      const toolNames=/* names */;
+      /* scripts */
+    </script>
+  </body>
+</html>

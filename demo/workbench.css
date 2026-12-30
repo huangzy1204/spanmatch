@@ -1,119 +1,570 @@
-.maskkey{display:flex;flex-wrap:wrap;gap:12px;color:var(--mut);font-size:13px}.maskkey i{display:inline-block;width:13px;height:13px;vertical-align:-2px;border-radius:2px;margin-right:6px}
-.blanket{margin:21px 0 9px}.linebar{display:grid;align-items:center;grid-template-columns:52px minmax(0,1fr);gap:8px;font-size:14px;color:var(--mut);padding:6px 0}
-.rail{height:28px;position:relative;background:#edf0f5;border:1px solid #dce1ea;border-radius:4px;overflow:hidden}
-.rail i{position:absolute;top:0;bottom:0;min-width:1px}
-.good{background:#307b64}.short{background:repeating-linear-gradient(-45deg,#a13f1c 0 4px,#ed8d66 4px 8px)}
-.over{background:repeating-linear-gradient(45deg,#344f96 0 3px,#8ba6da 3px 6px)}.rawrail{background:#7689a2}
-.railscale{display:flex;justify-content:space-between;margin-left:60px;font:12px var(--mono)}
-.gapgroup{max-height:245px;overflow:auto;display:flex;flex-wrap:wrap;gap:8px;padding:6px 2px}
-.gapgroup button{font:13px/1.4 var(--mono);min-height:34px;padding:5px 11px}
-.lab .focusgroup{padding-top:18px}.lab .focusgroup h3{font-size:16px}
-.lab #resample{width:18px;height:18px;margin:1px;accent-color:var(--gold)}.lab #pairs{font-size:13px}
-.lab .ranges{font:13px/1.6 var(--mono);overflow-wrap:anywhere;max-height:140px;overflow-y:auto}
+.maskkey {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  color: var(--mut);
+  font-size: 13px;
+}
+.maskkey i {
+  display: inline-block;
+  width: 13px;
+  height: 13px;
+  vertical-align: -2px;
+  border-radius: 2px;
+  margin-right: 6px;
+}
+.blanket {
+  margin: 21px 0 9px;
+}
+.linebar {
+  display: grid;
+  align-items: center;
+  grid-template-columns: 52px minmax(0, 1fr);
+  gap: 8px;
+  font-size: 14px;
+  color: var(--mut);
+  padding: 6px 0;
+}
+.rail {
+  height: 28px;
+  position: relative;
+  background: #edf0f5;
+  border: 1px solid #dce1ea;
+  border-radius: 4px;
+  overflow: hidden;
+}
+.rail i {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  min-width: 1px;
+}
+.good {
+  background: #307b64;
+}
+.short {
+  background: repeating-linear-gradient(-45deg, #a13f1c 0 4px, #ed8d66 4px 8px);
+}
+.over {
+  background: repeating-linear-gradient(45deg, #344f96 0 3px, #8ba6da 3px 6px);
+}
+.rawrail {
+  background: #7689a2;
+}
+.railscale {
+  display: flex;
+  justify-content: space-between;
+  margin-left: 60px;
+  font: 12px var(--mono);
+}
+.gapgroup {
+  max-height: 245px;
+  overflow: auto;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 6px 2px;
+}
+.gapgroup button {
+  font: 13px/1.4 var(--mono);
+  min-height: 34px;
+  padding: 5px 11px;
+}
+.lab .focusgroup {
+  padding-top: 18px;
+}
+.lab .focusgroup h3 {
+  font-size: 16px;
+}
+.lab #resample {
+  width: 18px;
+  height: 18px;
+  margin: 1px;
+  accent-color: var(--gold);
+}
+.lab #pairs {
+  font-size: 13px;
+}
+.lab .ranges {
+  font: 13px/1.6 var(--mono);
+  overflow-wrap: anywhere;
+  max-height: 140px;
+  overflow-y: auto;
+}
 
-@media(max-width:570px){.lab .pairfilter{gap:7px}}
-.lab #columns{tab-size:6;white-space:pre;overflow:auto}
-.taglist .columnLink{flex:0 0 145px;text-align:center;font-size:13px;color:var(--mut)}
-.taglist .columnLink button{max-width:100%;font:13px/1.4 var(--mono);color:var(--ink)}
-.tagpages{display:flex;align-items:center;justify-content:center;gap:12px;margin-top:10px;font-size:13px}
-@media(max-width:570px){#modes button{font-size:13px}.lab .taglist .item{display:grid;grid-template-columns:40px minmax(0,1fr) minmax(0,1fr)}
-.taglist .itemText{grid-column:2/4}.taglist .columnLink:nth-child(3){grid-column:2}.taglist .columnLink button{padding:5px 7px}}
-@media(max-width:352px){#modes button{font-size:12px}}
-.lab{margin:24px 0}
-.lab label{font-size:14px;font-weight:500}
-.lab h2 label{font-size:16px;font-weight:600}
-.lab label small{font-weight:400;margin-left:5px}
-.editorSheet>.row:first-child{margin-bottom:14px}
-.lab input[type=number]{width:84px;margin:0 3px}
-.lab input[type=checkbox]{width:16px;height:16px;vertical-align:middle}
-.lab #domain{width:142px}
-.lab .solid{min-width:108px}
-.controls{margin:14px 0 0}
-.controls .formrow+.formrow,.controls .formrow label+label{margin-left:12px}
-.lab .measure{border-block:1px solid var(--line);margin:22px 0;padding:14px 2px;display:flex;align-items:center;flex-wrap:wrap;gap:8px 30px}
-.lab .measure span{color:var(--mut);font-size:13px;display:inline-flex;align-items:baseline;gap:9px}
-.lab .measure b{font:500 21px var(--mono);color:#183f84}
-.lab .measure .neg,.lab .neg,.neg{color:var(--red)}.pos,.lab .pos{color:var(--green)}
-.lab .list{border-bottom:1px solid var(--line);display:grid;min-width:0}
-.lab .item{display:flex;gap:14px;align-items:center;flex-wrap:wrap;padding:12px 3px}
-.lab .item+.item{border-top:1px solid var(--line)}
-.lab .item>span{min-width:0;overflow-wrap:anywhere}
-.lab .item .itemText{flex:1 1 135px}
-.lab .item .ord{font:13px var(--mono);color:var(--mut)}
-.lab .item .fine{color:var(--green);font-weight:500}
-.lab .item .warn{color:var(--amber);font-weight:500}
-.lab .item button,.microbutton{min-height:31px;padding:5px 11px;font-size:13px}
-.lab .item .why{font-size:13px;color:var(--mut)}
-.lab .extras{margin-top:12px}.lab .extras button{margin:6px 5px}
-.lab .callout{padding:12px 0;font-size:13px;color:var(--mut)}
-.lab .board{padding:0 0 16px;border-bottom:1px solid var(--line)}
-.lab .pairfilter{padding:4px 0 13px}
-.pairsection small{display:block}
-.lab .settings{margin:13px 0;gap:12px 28px}
-#importFields textarea{font-size:13px}
-#importFields.full{grid-template-columns:minmax(0,1fr)}
-#formatHint{font-size:13px;color:var(--mut)}
-.importList{margin-block:13px}
-.importItem{padding:12px 0;border-bottom:1px solid var(--line)}
-.importItem summary{cursor:pointer;overflow-wrap:anywhere}
-.importItem summary span{margin-left:20px;font:13px var(--mono),var(--text)}
-.importItem .ranges{margin-top:9px}
-@media(max-width:570px){
- .lab{margin-top:16px}
- .lab .item{gap:7px}.lab .item .itemText{flex-basis:85px}.lab .item .why{width:100%;order:5}
- .lab .controls .solid{width:100%;min-height:38px}.lab .controls label{font-size:13px}
- .lab .measure{gap:12px 18px;padding-block:12px;margin:17px 0}
- .lab .measure b{font-size:17px}.lab .measure span{gap:5px}
- .lab .microbutton{padding-inline:8px}.lab .formrow{gap:7px}
- .lab input[type=number]{width:74px}.lab .item .columnLink{flex:1}
- .controls .formrow label+label{margin-left:0}
- .importItem summary span{display:inline-block;margin:3px 7px;font-size:12px}
- .lab .item{font-size:13px}.lab #columns{font-size:14px}
+@media (max-width: 570px) {
+  .lab .pairfilter {
+    gap: 7px;
+  }
 }
-.rawInput{border-block:1px solid var(--line);margin:12px 0 18px;min-width:0}
-.rawInput summary,.categories summary{font-size:13px;color:var(--mut);padding:11px 0;cursor:pointer}
-.rawInput summary span{float:right;color:#536888}
-.rawInput[open]{padding:0 0 12px}
-.rawInput[open] summary{margin:0 0 5px}
-#reverse[aria-pressed=true]{background:var(--blue-bg);color:var(--blue);border-color:#a1bce6}
-.lab .sampling{padding:0 0 14px;margin-top:-6px;font-size:13px;color:var(--mut)}
-.diffRow{display:grid;align-items:center;grid-template-columns:minmax(102px,1.6fr) minmax(70px,1fr) minmax(70px,1fr) minmax(80px,1fr) repeat(3,minmax(52px,.75fr)) minmax(80px,1fr);gap:10px;padding:14px 12px;border-top:1px solid var(--line);line-height:1.5;list-style:none;text-align:right}
-.diffRow.labels{grid-template-columns:minmax(120px,2fr) 1fr 1fr 1fr}
-.diffRow .diffId,.diffHead>span:first-child{text-align:left;min-width:0;overflow-wrap:anywhere;font-weight:500}
-summary.diffRow::-webkit-details-marker{display:none}
-summary.diffRow .diffId:before{content:'›';display:inline-block;margin-right:9px;color:#647995;font-size:18px;line-height:1;transition:transform .12s;vertical-align:-1px}
-.pairsection[open]>summary .diffId:before{transform:rotate(90deg)}
-.pairsection[open]>summary,summary.diffRow:hover{background:#f5f8fd}
-.diffRow>span,.diffRow strong{font:13px var(--mono)}
-.diffRow strong{font-weight:600}
-.diffRow.diffHead{padding-block:10px;background:var(--frost)}
-.diffHead span{font:500 12px var(--text)}
-.diffHead>span{color:var(--mut)}
-.ratioCell .rule{margin-left:auto;width:94%;max-width:83px;height:3px;margin-top:4px}
-.ratioCell .bar-b{background:var(--pred)}
-.lab .pairsection .ranges{padding:10px 24px;background:#f5f8fd}
-.categories{border-block:1px solid var(--line);margin-top:14px}
-.categories summary{font-size:14px;color:var(--blue)}
-.pairfilter input{width:180px}
-@media(max-width:1110px){
- .diffRow{column-gap:6px;grid-template-columns:1.4fr 1fr 1fr 1fr .75fr .75fr .85fr 1fr;padding:12px 7px}
- .diffHead span{font-size:12px}
+.lab #columns {
+  tab-size: 6;
+  white-space: pre;
+  overflow: auto;
 }
-@media(max-width:730px){
- .diffRow{grid-template-columns:minmax(72px,1.3fr) repeat(3,1fr);row-gap:10px;padding-inline:5px}
- .diffRow.labels{grid-template-columns:1.3fr 1fr 1fr 1fr}
- .diffHead span:nth-child(n+5){display:none}
- .pairsection .diffRow span:nth-child(n+5){font-size:13px;text-align:right;align-self:start}
- .pairsection .diffRow span:nth-child(5){text-align:left}
- .pairsection .diffRow span:nth-child(n+5):before{font:11px/1.6 var(--text);display:block;color:var(--mut)}
- .pairsection .diffRow span:nth-child(5):before{content:'新命中'}
- .pairsection .diffRow span:nth-child(6):before{content:'丢失'}
- .pairsection .diffRow span:nth-child(7):before{content:'共同漏报'}
- .pairsection .diffRow span:nth-child(8):before{content:'多报 A / B'}
- .diffRow .diffId{font-size:13px}
- .diffRow>span,.diffRow>strong{font-size:12px;overflow-wrap:anywhere}
- .diffHead span{font:12px/1.4 var(--text)}
- .lab .pairsection .ranges{padding:8px}
- .rawInput summary span{font-size:12px}
+.taglist .columnLink {
+  flex: 0 0 145px;
+  text-align: center;
+  font-size: 13px;
+  color: var(--mut);
 }
-@media(max-width:500px){.pairfilter input,.pairfilter .formrow{width:100%}.pairfilter select{min-width:0;font-size:13px}.pairfilter select:first-child{flex:1}}
+.taglist .columnLink button {
+  max-width: 100%;
+  font: 13px/1.4 var(--mono);
+  color: var(--ink);
+}
+.tagpages {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 10px;
+  font-size: 13px;
+}
+@media (max-width: 570px) {
+  #modes button {
+    font-size: 13px;
+  }
+  .lab .taglist .item {
+    display: grid;
+    grid-template-columns: 40px minmax(0, 1fr) minmax(0, 1fr);
+  }
+  .taglist .itemText {
+    grid-column: 2/4;
+  }
+  .taglist .columnLink:nth-child(3) {
+    grid-column: 2;
+  }
+  .taglist .columnLink button {
+    padding: 5px 7px;
+  }
+}
+@media (max-width: 352px) {
+  #modes button {
+    font-size: 12px;
+  }
+}
+.lab {
+  margin: 24px 0;
+}
+.lab label {
+  font-size: 14px;
+  font-weight: 500;
+}
+.lab h2 label {
+  font-size: 16px;
+  font-weight: 600;
+}
+.lab label small {
+  font-weight: 400;
+  margin-left: 5px;
+}
+.editorSheet > .row:first-child {
+  margin-bottom: 14px;
+}
+.lab input[type='number'] {
+  width: 84px;
+  margin: 0 3px;
+}
+.lab input[type='checkbox'] {
+  width: 16px;
+  height: 16px;
+  vertical-align: middle;
+}
+.lab #domain {
+  width: 142px;
+}
+.lab .solid {
+  min-width: 108px;
+}
+.controls {
+  margin: 14px 0 0;
+}
+.controls .formrow + .formrow,
+.controls .formrow label + label {
+  margin-left: 12px;
+}
+.lab .measure {
+  border-block: 1px solid var(--line);
+  margin: 22px 0;
+  padding: 14px 2px;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 30px;
+}
+.lab .measure span {
+  color: var(--mut);
+  font-size: 13px;
+  display: inline-flex;
+  align-items: baseline;
+  gap: 9px;
+}
+.lab .measure b {
+  font: 500 21px var(--mono);
+  color: #183f84;
+}
+.lab .measure .neg,
+.lab .neg,
+.neg {
+  color: var(--red);
+}
+.pos,
+.lab .pos {
+  color: var(--green);
+}
+.lab .list {
+  border-bottom: 1px solid var(--line);
+  display: grid;
+  min-width: 0;
+}
+.lab .item {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+  flex-wrap: wrap;
+  padding: 12px 3px;
+}
+.lab .item + .item {
+  border-top: 1px solid var(--line);
+}
+.lab .item > span {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.lab .item .itemText {
+  flex: 1 1 135px;
+}
+.lab .item .ord {
+  font: 13px var(--mono);
+  color: var(--mut);
+}
+.lab .item .fine {
+  color: var(--green);
+  font-weight: 500;
+}
+.lab .item .warn {
+  color: var(--amber);
+  font-weight: 500;
+}
+.lab .item button,
+.microbutton {
+  min-height: 31px;
+  padding: 5px 11px;
+  font-size: 13px;
+}
+.lab .item .why {
+  font-size: 13px;
+  color: var(--mut);
+}
+.lab .extras {
+  margin-top: 12px;
+}
+.lab .extras button {
+  margin: 6px 5px;
+}
+.lab .callout {
+  padding: 12px 0;
+  font-size: 13px;
+  color: var(--mut);
+}
+.lab .board {
+  padding: 0 0 16px;
+  border-bottom: 1px solid var(--line);
+}
+.lab .pairfilter {
+  padding: 4px 0 13px;
+}
+.pairsection small {
+  display: block;
+}
+.lab .settings {
+  margin: 13px 0;
+  gap: 12px 28px;
+}
+#importFields textarea {
+  font-size: 13px;
+}
+#importFields.full {
+  grid-template-columns: minmax(0, 1fr);
+}
+#formatHint {
+  font-size: 13px;
+  color: var(--mut);
+}
+.importList {
+  margin-block: 13px;
+}
+.importItem {
+  padding: 12px 0;
+  border-bottom: 1px solid var(--line);
+}
+.importItem summary {
+  cursor: pointer;
+  overflow-wrap: anywhere;
+}
+.importItem summary span {
+  margin-left: 20px;
+  font:
+    13px var(--mono),
+    var(--text);
+}
+.importItem .ranges {
+  margin-top: 9px;
+}
+@media (max-width: 570px) {
+  .lab {
+    margin-top: 16px;
+  }
+  .lab .item {
+    gap: 7px;
+  }
+  .lab .item .itemText {
+    flex-basis: 85px;
+  }
+  .lab .item .why {
+    width: 100%;
+    order: 5;
+  }
+  .lab .controls .solid {
+    width: 100%;
+    min-height: 38px;
+  }
+  .lab .controls label {
+    font-size: 13px;
+  }
+  .lab .measure {
+    gap: 12px 18px;
+    padding-block: 12px;
+    margin: 17px 0;
+  }
+  .lab .measure b {
+    font-size: 17px;
+  }
+  .lab .measure span {
+    gap: 5px;
+  }
+  .lab .microbutton {
+    padding-inline: 8px;
+  }
+  .lab .formrow {
+    gap: 7px;
+  }
+  .lab input[type='number'] {
+    width: 74px;
+  }
+  .lab .item .columnLink {
+    flex: 1;
+  }
+  .controls .formrow label + label {
+    margin-left: 0;
+  }
+  .importItem summary span {
+    display: inline-block;
+    margin: 3px 7px;
+    font-size: 12px;
+  }
+  .lab .item {
+    font-size: 13px;
+  }
+  .lab #columns {
+    font-size: 14px;
+  }
+}
+.rawInput {
+  border-block: 1px solid var(--line);
+  margin: 12px 0 18px;
+  min-width: 0;
+}
+.rawInput summary,
+.categories summary {
+  font-size: 13px;
+  color: var(--mut);
+  padding: 11px 0;
+  cursor: pointer;
+}
+.rawInput summary span {
+  float: right;
+  color: #536888;
+}
+.rawInput[open] {
+  padding: 0 0 12px;
+}
+.rawInput[open] summary {
+  margin: 0 0 5px;
+}
+#reverse[aria-pressed='true'] {
+  background: var(--blue-bg);
+  color: var(--blue);
+  border-color: #a1bce6;
+}
+.lab .sampling {
+  padding: 0 0 14px;
+  margin-top: -6px;
+  font-size: 13px;
+  color: var(--mut);
+}
+.diffRow {
+  display: grid;
+  align-items: center;
+  grid-template-columns: minmax(102px, 1.6fr) minmax(70px, 1fr) minmax(70px, 1fr) minmax(
+      80px,
+      1fr
+    ) repeat(3, minmax(52px, 0.75fr)) minmax(80px, 1fr);
+  gap: 10px;
+  padding: 14px 12px;
+  border-top: 1px solid var(--line);
+  line-height: 1.5;
+  list-style: none;
+  text-align: right;
+}
+.diffRow.labels {
+  grid-template-columns: minmax(120px, 2fr) 1fr 1fr 1fr;
+}
+.diffRow .diffId,
+.diffHead > span:first-child {
+  text-align: left;
+  min-width: 0;
+  overflow-wrap: anywhere;
+  font-weight: 500;
+}
+summary.diffRow::-webkit-details-marker {
+  display: none;
+}
+summary.diffRow .diffId:before {
+  content: '›';
+  display: inline-block;
+  margin-right: 9px;
+  color: #647995;
+  font-size: 18px;
+  line-height: 1;
+  transition: transform 0.12s;
+  vertical-align: -1px;
+}
+.pairsection[open] > summary .diffId:before {
+  transform: rotate(90deg);
+}
+.pairsection[open] > summary,
+summary.diffRow:hover {
+  background: #f5f8fd;
+}
+.diffRow > span,
+.diffRow strong {
+  font: 13px var(--mono);
+}
+.diffRow strong {
+  font-weight: 600;
+}
+.diffRow.diffHead {
+  padding-block: 10px;
+  background: var(--frost);
+}
+.diffHead span {
+  font: 500 12px var(--text);
+}
+.diffHead > span {
+  color: var(--mut);
+}
+.ratioCell .rule {
+  margin-left: auto;
+  width: 94%;
+  max-width: 83px;
+  height: 3px;
+  margin-top: 4px;
+}
+.ratioCell .bar-b {
+  background: var(--pred);
+}
+.lab .pairsection .ranges {
+  padding: 10px 24px;
+  background: #f5f8fd;
+}
+.categories {
+  border-block: 1px solid var(--line);
+  margin-top: 14px;
+}
+.categories summary {
+  font-size: 14px;
+  color: var(--blue);
+}
+.pairfilter input {
+  width: 180px;
+}
+@media (max-width: 1110px) {
+  .diffRow {
+    column-gap: 6px;
+    grid-template-columns: 1.4fr 1fr 1fr 1fr 0.75fr 0.75fr 0.85fr 1fr;
+    padding: 12px 7px;
+  }
+  .diffHead span {
+    font-size: 12px;
+  }
+}
+@media (max-width: 730px) {
+  .diffRow {
+    grid-template-columns: minmax(72px, 1.3fr) repeat(3, 1fr);
+    row-gap: 10px;
+    padding-inline: 5px;
+  }
+  .diffRow.labels {
+    grid-template-columns: 1.3fr 1fr 1fr 1fr;
+  }
+  .diffHead span:nth-child(n + 5) {
+    display: none;
+  }
+  .pairsection .diffRow span:nth-child(n + 5) {
+    font-size: 13px;
+    text-align: right;
+    align-self: start;
+  }
+  .pairsection .diffRow span:nth-child(5) {
+    text-align: left;
+  }
+  .pairsection .diffRow span:nth-child(n + 5):before {
+    font: 11px/1.6 var(--text);
+    display: block;
+    color: var(--mut);
+  }
+  .pairsection .diffRow span:nth-child(5):before {
+    content: '新命中';
+  }
+  .pairsection .diffRow span:nth-child(6):before {
+    content: '丢失';
+  }
+  .pairsection .diffRow span:nth-child(7):before {
+    content: '共同漏报';
+  }
+  .pairsection .diffRow span:nth-child(8):before {
+    content: '多报 A / B';
+  }
+  .diffRow .diffId {
+    font-size: 13px;
+  }
+  .diffRow > span,
+  .diffRow > strong {
+    font-size: 12px;
+    overflow-wrap: anywhere;
+  }
+  .diffHead span {
+    font: 12px/1.4 var(--text);
+  }
+  .lab .pairsection .ranges {
+    padding: 8px;
+  }
+  .rawInput summary span {
+    font-size: 12px;
+  }
+}
+@media (max-width: 500px) {
+  .pairfilter input,
+  .pairfilter .formrow {
+    width: 100%;
+  }
+  .pairfilter select {
+    min-width: 0;
+    font-size: 13px;
+  }
+  .pairfilter select:first-child {
+    flex: 1;
+  }
+}

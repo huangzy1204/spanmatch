@@ -1,24 +1,54 @@
 <section class="lab" id="imports" hidden aria-label="标注导入">
-<div class="editorSheet">
-  <div class="row"><h2>读取标注</h2><button class="microbutton" id="importExample">载入当前格式示例</button></div>
-  <div class="formrow settings">
-    <label>文件格式 <select id="sourceType"><option value="doccano">Doccano</option><option value="label_studio">Label Studio</option></select></label>
-    <label>源坐标 <select id="sourceUnit"><option value="Scalar">Unicode 码点</option><option value="Utf16">UTF-16 单位</option><option value="Utf8">UTF-8 字节</option></select></label>
-  </div>
-  <p id="formatHint"></p>
-  <div class="twocol" id="importFields">
-    <div><div class="row"><label id="leftTitle" for="leftFileText">参考标注</label><button id="loadLeft" class="microbutton">@@upload 选择文件</button></div>
-      <textarea id="leftFileText" spellcheck="false" rows="7" autocomplete="off"></textarea>
-      <input type="file" id="leftFile" hidden accept=".json,.jsonl,.txt,.ndjson">
+  <div class="editorSheet">
+    <div class="row">
+      <h2>读取标注</h2>
+      <button class="microbutton" id="importExample">载入当前格式示例</button>
     </div>
-    <div id="rightField"><div class="row"><label for="rightFileText">模型预测</label><button id="loadRight" class="microbutton">@@upload 选择文件</button></div>
-      <textarea id="rightFileText" spellcheck="false" rows="7" autocomplete="off"></textarea>
-      <input type="file" id="rightFile" hidden accept=".json,.jsonl,.txt,.ndjson">
+    <div class="formrow settings">
+      <label>
+        文件格式
+        <select id="sourceType">
+          <option value="doccano">Doccano</option>
+          <option value="label_studio">Label Studio</option>
+        </select>
+      </label>
+      <label>
+        源坐标
+        <select id="sourceUnit">
+          <option value="Scalar">Unicode 码点</option>
+          <option value="Utf16">UTF-16 单位</option>
+          <option value="Utf8">UTF-8 字节</option>
+        </select>
+      </label>
     </div>
+    <p id="formatHint"></p>
+    <div class="twocol" id="importFields">
+      <div>
+        <div class="row">
+          <label id="leftTitle" for="leftFileText">参考标注</label>
+          <button id="loadLeft" class="microbutton">@@upload 选择文件</button>
+        </div>
+        <textarea id="leftFileText" spellcheck="false" rows="7" autocomplete="off"></textarea>
+        <input type="file" id="leftFile" hidden accept=".json,.jsonl,.txt,.ndjson" />
+      </div>
+      <div id="rightField">
+        <div class="row">
+          <label for="rightFileText">模型预测</label>
+          <button id="loadRight" class="microbutton">@@upload 选择文件</button>
+        </div>
+        <textarea id="rightFileText" spellcheck="false" rows="7" autocomplete="off"></textarea>
+        <input type="file" id="rightFile" hidden accept=".json,.jsonl,.txt,.ndjson" />
+      </div>
+    </div>
+    <div class="controls">
+      <label>
+        最低交并比
+        <input id="importCut" value="100" type="number" min="0" max="100" step="0.01" />
+        %
+      </label>
+      <button id="importsRun" class="solid">导入并评测</button>
+    </div>
+    <div id="importsError" role="alert" class="notice"></div>
   </div>
-  <div class="controls"><label>最低交并比 <input id="importCut" value="100" type="number" min="0" max="100" step="0.01"> %</label>
-  <button id="importsRun" class="solid">导入并评测</button></div>
-  <div id="importsError" role="alert" class="notice"></div>
-</div>
-<div id="importsOutput" aria-live="polite"></div>
+  <div id="importsOutput" aria-live="polite"></div>
 </section>

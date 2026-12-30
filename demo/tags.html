@@ -1,23 +1,43 @@
 <section class="lab" id="tags" hidden>
-<div class="editorSheet">
-  <div class="row">
-    <h2><label for="columns">CoNLL 标注</label></h2>
-    <div class="formrow">
-      <button class="microbutton" id="loadTags">@@upload 打开文件</button>
-      <input type="file" id="tagFile" accept=".conll,.tsv,.txt" hidden>
-      <button class="microbutton" id="tagExample">载入当前格式示例</button>
+  <div class="editorSheet">
+    <div class="row">
+      <h2><label for="columns">CoNLL 标注</label></h2>
+      <div class="formrow">
+        <button class="microbutton" id="loadTags">@@upload 打开文件</button>
+        <input type="file" id="tagFile" accept=".conll,.tsv,.txt" hidden />
+        <button class="microbutton" id="tagExample">载入当前格式示例</button>
+      </div>
     </div>
-  </div>
-  <textarea rows="6" id="columns" spellcheck="false" autocomplete="off" aria-describedby="columnHint"></textarea>
-  <small id="columnHint">每行一个词元，空行分句。用空格或制表符分列，最后两列依次是参考标签、预测标签。词元列可以省略。BIO 要求实体从 B 开始。</small>
-  <div class="controls">
-    <div class="formrow">
-      <label>标签格式 <select id="scheme"><option>BIO</option><option>BIOES</option><option>BILOU</option></select></label>
-      <label>最低交并比 <input type="number" value="100" min="0" max="100" step="0.01" id="tagCut"> %</label>
+    <textarea
+      rows="6"
+      id="columns"
+      spellcheck="false"
+      autocomplete="off"
+      aria-describedby="columnHint"
+    ></textarea>
+    <small id="columnHint">
+      每行一个词元，空行分句。用空格或制表符分列，最后两列依次是参考标签、预测标签。词元列可以省略。BIO
+      要求实体从 B 开始。
+    </small>
+    <div class="controls">
+      <div class="formrow">
+        <label>
+          标签格式
+          <select id="scheme">
+            <option>BIO</option>
+            <option>BIOES</option>
+            <option>BILOU</option>
+          </select>
+        </label>
+        <label>
+          最低交并比
+          <input type="number" value="100" min="0" max="100" step="0.01" id="tagCut" />
+          %
+        </label>
+      </div>
+      <button class="solid" id="tagsRun">评测实体</button>
     </div>
-    <button class="solid" id="tagsRun">评测实体</button>
+    <div role="alert" class="notice" id="tagsError"></div>
   </div>
-  <div role="alert" class="notice" id="tagsError"></div>
-</div>
-<div id="tagsOutput" aria-live="polite"></div>
+  <div id="tagsOutput" aria-live="polite"></div>
 </section>

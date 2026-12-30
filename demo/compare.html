@@ -1,21 +1,50 @@
 <section class="lab" id="compare" hidden aria-label="模型对比">
-<div class="editorSheet">
-  <div class="row">
-    <div class="cases" aria-label="配对样本来源" role="group">
-      <button id="useExamples">示例数据</button><button id="useReal">分词实测</button><button id="useCustom">自定义</button>
+  <div class="editorSheet">
+    <div class="row">
+      <div class="cases" aria-label="配对样本来源" role="group">
+        <button id="useExamples">示例数据</button>
+        <button id="useReal">分词实测</button>
+        <button id="useCustom">自定义</button>
+      </div>
+      <div class="formrow">
+        <button class="microbutton" id="pairUpload">@@upload 打开文件</button>
+        <input type="file" id="pairFile" accept=".json,.jsonl,.txt" hidden />
+        <button class="microbutton" id="reverse">@@swap 互换 A 和 B</button>
+      </div>
     </div>
-    <div class="formrow"><button class="microbutton" id="pairUpload">@@upload 打开文件</button><input type="file" id="pairFile" accept=".json,.jsonl,.txt" hidden>
-      <button class="microbutton" id="reverse">@@swap 互换 A 和 B</button></div>
+    <details class="rawInput" id="pairEditor">
+      <summary>
+        查看或编辑 JSON
+        <span id="pairSource"></span>
+      </summary>
+      <label for="pairs">
+        配对样本
+        <small>每条包含 id、size、gold、a、b</small>
+      </label>
+      <textarea
+        rows="6"
+        id="pairs"
+        placeholder="粘贴一条记录、JSON 数组、包含 samples 的请求或每行一个对象"
+        autocomplete="off"
+        spellcheck="false"
+      ></textarea>
+      <small>以页面的阈值和重采样选项为准。导出仅包含标识符、标签、下标和统计。</small>
+    </details>
+    <div class="controls">
+      <div class="formrow">
+        <label>
+          最低交并比
+          <input id="cut" type="number" min="0" max="100" step="0.01" />
+          %
+        </label>
+        <label class="formrow">
+          <input id="resample" type="checkbox" checked />
+          按文档配对重采样
+        </label>
+      </div>
+      <button class="solid" id="compareRun">比较模型</button>
+    </div>
+    <div role="alert" class="notice" id="compareError"></div>
   </div>
-  <details class="rawInput" id="pairEditor">
-    <summary>查看或编辑 JSON<span id="pairSource"></span></summary>
-    <label for="pairs">配对样本 <small>每条包含 id、size、gold、a、b</small></label>
-    <textarea rows="6" id="pairs" placeholder="粘贴一条记录、JSON 数组、包含 samples 的请求或每行一个对象" autocomplete="off" spellcheck="false"></textarea>
-    <small>以页面的阈值和重采样选项为准。导出仅包含标识符、标签、下标和统计。</small>
-  </details>
-  <div class="controls"><div class="formrow"><label>最低交并比 <input id="cut" type="number" min="0" max="100" step="0.01"> %</label>
-    <label class="formrow"><input id="resample" type="checkbox" checked> 按文档配对重采样</label></div>
-    <button class="solid" id="compareRun">比较模型</button></div><div role="alert" class="notice" id="compareError"></div>
-</div>
-<div id="compareOutput" aria-live="polite"></div>
+  <div id="compareOutput" aria-live="polite"></div>
 </section>
