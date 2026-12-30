@@ -82,5 +82,23 @@ for(let i=0;i<rounds;i++){
   });
   batch(documents,t);
 }
+// Vary the multiplicities on the two sides independently. The oracle
+// enumerates individual indices, never the compressed graph used by the library.
+const groups=64, groupSize=64;
+for(let round=0;round<groups;round++){
+  const t=round%2===0 ? rand(7001) : thresholds[round%thresholds.length];
+  batch(Array.from({length:groupSize},(_,i)=>{
+    function repeated() {
+      const pool=Array.from({length:2+rand(2)},()=>{
+        const start=rand(7);
+        return {start,stop:start+1+rand(10-start),label:rand(6)?'X':'Y'};
+      });
+      const n=4+rand(3);
+      return Array.from({length:n},()=>pool[rand(pool.length)]);
+    }
+    return {id:'copies-'+i,size:10,gold:repeated(),predicted:repeated()};
+  }),t);
+}
+const grid=all.length*thresholds.length, random=rounds*per, repeated=groups*groupSize;
 console.log(JSON.stringify({seed,ordered_pairs:all.length,thresholds:thresholds.length,
-  grid:all.length*thresholds.length,random:rounds*per,total:all.length*thresholds.length+rounds*per,disagreements:0}));
+  grid,random,repeated,total:grid+random+repeated,disagreements:0}));

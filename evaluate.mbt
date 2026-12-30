@@ -60,7 +60,7 @@ pub fn evaluate(
     let hits = if threshold_bps == 10000 {
       exact(d)
     } else {
-      solve(sweep(d, threshold_bps), d.predicted.length())
+      solve(d, threshold_bps)
     }
     let gs = Array::make(d.gold.length(), false)
     let ps = Array::make(d.predicted.length(), false)

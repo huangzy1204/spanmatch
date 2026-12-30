@@ -17,7 +17,7 @@ test "threshold 10000 agrees across hash and sweep on every pair in [0,3]" {
             gold: [a, b],
             predicted: [c, d],
           }
-          assert_true(exact(doc) == solve(sweep(doc, 10000), 2))
+          assert_true(exact(doc) == solve(doc, 10000))
         }
       }
     }
