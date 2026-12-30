@@ -2,7 +2,8 @@
 <html lang="zh-CN">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; base-uri 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<link rel="icon" href="data:,">
 <title>Spanmatch · 区间标注评测</title>
 <style>
 :root{--bg:#f6f5ee;--paper:#fffef9;--fg:#202922;--mut:#59645b;--dim:#71786e;--line:#d9ddd2;--gold:#006b56;--g-bg:#caefde;--pred:#2948a2;--p-bg:#dde7ff;--red:#9e421c;--coral:#e75d3f;--mono:'SFMono-Regular',Consolas,'Liberation Mono',monospace;--serif:'Songti SC','STSong',Georgia,'Noto Serif CJK SC',serif}
@@ -68,6 +69,8 @@ dialog textarea,dialog input{width:100%;border:1px solid #a8ada3;padding:9px 10p
 @media(max-width:570px){.wrap{padding:0 15px 24px}header{height:63px}.brand{font-size:22px;gap:5px}.brand svg{width:28px}.brand small,.rec .coords,.eyebrow{display:none}.actions button{padding:6px 9px;font-size:13px;min-height:35px}h1{margin-top:20px}p{font-size:14px}nav{gap:5px;margin:16px 0 12px}nav button{font-size:13px;padding:5px 9px;min-height:34px}nav button:last-child{margin-left:0}.board{padding:16px 14px}.legend{gap:10px}.scroller{margin:7px -3px;min-height:140px}.letter{height:44px;font-size:23px}.pill{height:24px;min-height:24px;margin:2px;font-size:11px;gap:2px}.pill i{font-size:11px}.tip{margin-top:10px;padding-top:10px;min-height:0;font-size:13px}.summary{padding:15px;gap:3px 8px;grid-template-columns:38% 1fr}.statgrid>div+div{padding-left:8px}.statgrid b{font-size:21px}.big{font-size:32px}.caps span{display:none}.rec{font-size:13px;gap:6px;grid-template-columns:minmax(0,1fr) minmax(0,1fr) 50px 39px}.rec>span{gap:4px;flex-wrap:wrap}.rec>span:nth-child(-n+2){align-content:center;align-items:flex-start;flex-direction:column}.rec .value{font-size:12px}.rec .tag{padding:0 4px}.rec em{display:inline-block}.foot{font-size:11px}.records{margin-top:20px}}
 @media(max-width:375px){nav button{padding:4px 7px}.edgrid{grid-template-columns:1fr}.edgrid textarea{height:85px}.legend{gap:8px}.brand{font-size:19px}}
 @media print{body{background:white}nav,.actions,.jump,input[type=range]{display:none}.grid{grid-template-columns:1fr}.summary{break-inside:avoid}.wrap{padding:0}*{print-color-adjust:exact}}
+.foot{flex-wrap:wrap;gap:8px}.demolinks{display:flex;align-items:center;flex-wrap:wrap;gap:13px}
+.demolinks a{color:var(--gold);text-underline-offset:3px}
 /* workbench styles */
 </style>
 <div class="wrap">
@@ -94,7 +97,7 @@ dialog textarea,dialog input{width:100%;border:1px solid #a8ada3;padding:9px 10p
 </section>
 <!-- workspaces -->
 </main>
-<div class="foot"><span>MoonBit / 本机计算 · 无需联网</span><span id="status" role="status"></span><span>v0.1.0</span></div>
+<div class="foot"><span>MoonBit / 本机计算 · 无需联网</span><span id="status" role="status"></span><span class="demolinks"><a id="offline" href="./index.html" download="Spanmatch.html" hidden>下载离线版</a><a href="https://github.com/huangzy1204/spanmatch" rel="noopener noreferrer" target="_blank">源代码</a> v0.1.0</span></div>
 </div>
 <dialog id="editor" aria-labelledby="edtitle"><form id="form">
 <div class="row"><h2 id="edtitle">试一段自己的文字</h2><button type="button" id="cancel">取消</button></div>
@@ -107,6 +110,7 @@ dialog textarea,dialog input{width:100%;border:1px solid #a8ada3;padding:9px 10p
 'use strict';
 const scoreSpans=(()=>{ /* compiled module */ })();
 const $=id=>document.getElementById(id);
+$('offline').hidden=!['http:','https:'].includes(location.protocol);
 const span=(start,stop,label='地点')=>({start,stop,label});
 const samples=[
   {text:'广州图书馆东门入口',gold:[span(0,5),span(5,9)],predicted:[span(0,9),span(0,2)],t:40},

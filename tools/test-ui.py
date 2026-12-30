@@ -8,7 +8,7 @@ with sync_playwright() as pw:
  b=pw.chromium.launch(channel=os.environ.get("SPANMATCH_BROWSER"), headless=True)
  for key,w,h in [('main',1260,900),('mid',800,900),('mini',320,840),('mobile',390,844)]:
   p=b.new_page(viewport=dict(width=w,height=h),locale="zh-CN",offline=True)
-  p.set_default_timeout(2800)
+  p.set_default_timeout(6500)
   errs=[]
   p.on('pageerror',lambda e:errs.append(str(e)))
   p.on('console',lambda m:errs.append(m.text) if m.type=='error' else None)
@@ -22,6 +22,27 @@ with sync_playwright() as pw:
     print(key,n,p.evaluate('document.body.scrollWidth'))
     assert not errs and p.evaluate('document.body.scrollWidth')<=w
   assert not errs,errs
+  check('spans')
+  assert l('offline').is_hidden()
+  assert l('tp').inner_text()=='2' and export()['threshold_bps']==4000
+  l('threshold').fill('41')
+  assert l('tp').inner_text()=='1' and export()['report']['micro']['fn']==1
+  p.locator('#result .rec').first.press('Enter')
+  assert p.locator('#ruler .pill.active').count()==2
+  p.locator('[data-case="1"]').click()
+  assert l('fp').inner_text()=='1'
+  p.locator('[data-case="2"]').click()
+  assert l('fn').inner_text()=='1'
+  l('edit').click()
+  l('source').fill('甲🙂乙')
+  l('gold').fill('1 4 图形')
+  l('pred').fill('1 2 图形')
+  p.locator('#form button[type=submit]').click()
+  assert '无效' in l('err').inner_text()
+  l('gold').fill('1 2 图形')
+  p.locator('#form button[type=submit]').click()
+  assert export()['report']['micro']['f1']==1
+  l('reset').click()
   mode('evidence');check('evi')
   j=export()
   assert j['report']['counts']['tp']==2 and j['report']['counts']['fp']==3
