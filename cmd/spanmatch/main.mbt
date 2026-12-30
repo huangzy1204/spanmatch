@@ -4,10 +4,15 @@ const USAGE : String =
   #|Spanmatch · evaluate labeled spans locally
   #|Usage: spanmatch [--jsonl [--fail-fast] | --conll BIO|BIOES|BILOU] [FILE|-]
   #|                 [--threshold-bps 0..10000] [--pretty]
+  #|       spanmatch (--doccano GOLD | --label-studio) [--unit scalar|utf8|utf16]
+  #|                 [--threshold-bps 0..10000] [--pretty] [FILE|-]
   #|  Default: one UTF-8 JSON request on stdin or in FILE.
   #|  --jsonl       independent requests; output includes physical line numbers
   #|  --conll       last two columns are reference and prediction; blank lines split sentences
-  #|  --threshold-bps   CoNLL only; 10000 exact (default), 0 any positive overlap
+  #|  --doccano GOLD   reference export in GOLD and predictions in FILE or stdin
+  #|  --label-studio   text tasks with one annotation and prediction per record
+  #|  --unit        input offsets for export files (default: scalar)
+  #|  --threshold-bps   CoNLL or annotation exports; 10000 exact (default), 0 any positive overlap
   #|  --pretty      single JSON and CoNLL only
   #|Exit: 0 success, 1 rejected input, 2 usage, empty stream or I/O error.
   #|Run --example to print a sample JSON request.
@@ -22,6 +27,8 @@ priv enum SourceFormat {
   Single
   Lines
   Columns(@lib.TagScheme)
+  Doccano(String)
+  Studio
 }
 
 ///|
@@ -31,6 +38,7 @@ priv struct Options {
   pretty : Bool
   fail_fast : Bool
   threshold : Int32
+  unit : @lib.UnitOfText
 }
 
 ///|
@@ -40,6 +48,7 @@ fn parse_args(args : Array[String]) -> Options? {
   let mut pretty = false
   let mut fail_fast = false
   let mut threshold = None
+  let mut unit : @lib.UnitOfText? = None
   let mut k = 0
   while k < args.length() {
     let arg = args[k]
@@ -48,6 +57,25 @@ fn parse_args(args : Array[String]) -> Options? {
       "--pretty" if !pretty => pretty = true
       "--fail-fast" if !fail_fast => fail_fast = true
       "--jsonl" if format == Single => format = Lines
+      "--label-studio" if format == Single => format = Studio
+      "--doccano" if format == Single && k < args.length() => {
+        guard !args[k].has_prefix("-") && !args[k].is_empty() else {
+          return None
+        }
+        format = Doccano(args[k])
+        k += 1
+      }
+      "--unit" if unit is None && k < args.length() => {
+        unit = Some(
+          match args[k] {
+            "scalar" => Scalar
+            "utf8" => Utf8
+            "utf16" => Utf16
+            _ => return None
+          },
+        )
+        k += 1
+      }
       "--conll" if format == Single && k < args.length() => {
         format = match args[k] {
           "BIO" => Columns(BIO)
@@ -72,7 +100,8 @@ fn parse_args(args : Array[String]) -> Options? {
   }
   if (pretty && format == Lines) ||
     (fail_fast && format != Lines) ||
-    (threshold is Some(_) && !(format is Columns(_))) {
+    (unit is Some(_) && !(format is Doccano(_) || format is Studio)) ||
+    (threshold is Some(_) && (format == Single || format == Lines)) {
     return None
   }
   Some({
@@ -81,12 +110,36 @@ fn parse_args(args : Array[String]) -> Options? {
     pretty,
     fail_fast,
     threshold: threshold.unwrap_or(10000),
+    unit: unit.unwrap_or(Scalar),
   })
 }
 
 ///|
-fn single_response(input : String, options : Options) -> Json {
+fn single_response(
+  input : String,
+  options : Options,
+  gold~ : String = "",
+) -> Json {
   let text = input.strip_prefix("\u{feff}").unwrap_or(input[:]).to_owned()
+  if options.format is Doccano(_) || options.format is Studio {
+    let request : Json = if options.format is Studio {
+      {
+        "mode": "label_studio",
+        "unit": @json.to_json(options.unit),
+        "input": @json.to_json(text),
+        "threshold_bps": @json.to_json(options.threshold),
+      }
+    } else {
+      {
+        "mode": "doccano",
+        "gold": @json.to_json(gold),
+        "predicted": @json.to_json(text),
+        "unit": @json.to_json(options.unit),
+        "threshold_bps": @json.to_json(options.threshold),
+      }
+    }
+    return @lib.review_json(request.stringify())
+  }
   if options.format is Columns(scheme) {
     let docs = @lib.parse_conll(text, scheme~) catch {
       e =>
@@ -184,7 +237,11 @@ async fn run(args : Array[String]) -> Int32 {
     @stdio.stderr.text.write("No input records.\n")
     return 2
   }
-  let result = single_response(raw, options)
+  let result = if options.format is Doccano(path) {
+    single_response(raw, options, gold=@fs.read_text(path))
+  } else {
+    single_response(raw, options)
+  }
   let response = if options.pretty {
     result.stringify(indent=2)
   } else {

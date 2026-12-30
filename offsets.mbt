@@ -1,6 +1,6 @@
 ///|
 /// Scalar counts are not grapheme counts. No normalization is performed.
-#derive(Eq, ToJson, Debug)
+#derive(Eq, FromJson, ToJson, Debug)
 pub(all) enum UnitOfText {
   Scalar
   Utf8

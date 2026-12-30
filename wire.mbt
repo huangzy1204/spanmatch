@@ -47,8 +47,35 @@ priv struct ColumnRequest {
 }
 
 ///|
+#derive(FromJson)
+priv struct DoccanoRequest {
+  threshold_bps : Int32
+  unit : UnitOfText
+  gold : String
+  predicted : String
+}
+
+///|
+#derive(FromJson)
+priv struct StudioRequest {
+  threshold_bps : Int32
+  unit : UnitOfText
+  input : String
+}
+
+///|
 fn result_of(value : Json) -> Json {
   { "ok": true, "report": value }
+}
+
+///|
+/// Return normalized coordinates, never the source files or text fragments.
+fn annotation_result(
+  docs : Array[Document],
+  threshold : Int32,
+) -> Json raise SpanError {
+  let report = evaluate(docs, threshold_bps=threshold)
+  { "ok": true, "report": @json.to_json(report), "spans": @json.to_json(docs) }
 }
 
 ///|
@@ -56,17 +83,26 @@ fn dispatch(json : Json) -> Json raise {
   match json {
     { "mode": "parse_samples", "input": String(input), .. } =>
       result_of(@json.to_json(parse_samples(input)))
+    { "mode": "doccano", .. } => {
+      let r : DoccanoRequest = @json.from_json(json)
+      let docs = parse_doccano(
+        r.gold,
+        r.predicted,
+        gold_unit=r.unit,
+        predicted_unit=r.unit,
+      )
+      annotation_result(docs, r.threshold_bps)
+    }
+    { "mode": "label_studio", .. } => {
+      let r : StudioRequest = @json.from_json(json)
+      annotation_result(
+        parse_label_studio(r.input, unit=r.unit),
+        r.threshold_bps,
+      )
+    }
     { "mode": "conll", .. } => {
       let r : ColumnRequest = @json.from_json(json)
-      let docs = parse_conll(r.input, scheme=r.scheme)
-      let report = evaluate(docs, threshold_bps=r.threshold_bps)
-      // Keep the token intervals for inspecting individual mistakes. The
-      // source words and any auxiliary columns never enter the response.
-      {
-        "ok": true,
-        "report": @json.to_json(report),
-        "spans": @json.to_json(docs),
-      }
+      annotation_result(parse_conll(r.input, scheme=r.scheme), r.threshold_bps)
     }
     { "mode": "tags", .. } => {
       let r : TagRequest = @json.from_json(json)
@@ -137,6 +173,12 @@ pub fn review_json(input : String) -> Json {
   } catch {
     err => {
       let result : Json = match err {
+        AnnotationError::_ as e =>
+          {
+            "ok": false,
+            "error": "Invalid annotation export",
+            "detail": @json.to_json(e),
+          }
         InputError::_ as e =>
           {
             "ok": false,

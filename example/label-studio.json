@@ -1,0 +1,18 @@
+[
+  {
+    "id": 41,
+    "data": {"text": "小林去广州。"},
+    "annotations": [
+      {"result": [
+        {"from_name":"ner","to_name":"text","type":"labels","value":{"start":0,"end":2,"text":"小林","labels":["PER"]}},
+        {"from_name":"ner","to_name":"text","type":"labels","value":{"start":3,"end":5,"text":"广州","labels":["LOC"]}}
+      ]}
+    ],
+    "predictions": [
+      {"model_version":"example","result":[
+        {"from_name":"ner","to_name":"text","type":"labels","value":{"start":0,"end":2,"text":"小林","labels":["PER"]}},
+        {"from_name":"ner","to_name":"text","type":"labels","value":{"start":3,"end":4,"text":"广","labels":["LOC"]}}
+      ]}
+    ]
+  }
+]

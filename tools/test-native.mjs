@@ -55,3 +55,24 @@ assert.match(call([],'{',1),/"ok":false/);
 const invalidUTF8=Buffer.concat([Buffer.from('{"text":"'),Buffer.from([0xc0,0x81]),Buffer.from('"}\n')]);
 for(const args of [[],['--jsonl']])assert.equal(call(args,invalidUTF8,2),'');
 console.log('Native CLI passed: strict UTF-8, help, examples, malformed input, exit status, file and stdin, JSONL, CoNLL, JS parity.');
+
+// These files intentionally order the same Doccano IDs differently.
+const dc=['--doccano','example/doccano-gold.jsonl'];
+const prediction='example/doccano-predicted.jsonl';
+const adjudicated=JSON.parse(call([...dc,prediction]));
+assert.equal(adjudicated.report.micro.tp,3);
+assert.deepEqual(adjudicated.spans.map(d=>d.id),['note-a','note-b']);
+assert.equal(JSON.parse(call([...dc,'--threshold-bps','5000','-'],fixture('doccano-predicted.jsonl'))).report.micro.tp,4);
+assert.ok(!JSON.stringify(adjudicated).includes('广州'));
+const task=fixture('label-studio.json');
+assert.equal(JSON.parse(call(['--label-studio','--unit','scalar'],task)).report.micro.tp,1);
+assert.equal(JSON.parse(call(['--unit','utf8','--label-studio','--threshold-bps','5000'],
+    '{"id":"x","data":{"text":"粤🙂"},"annotations":[{"result":[{"type":"labels","value":{"start":3,"end":7,"labels":["X"]}}]}],"predictions":[{"result":[]}]}')).spans[0].gold[0].stop,2);
+assert.equal(JSON.parse(call(['--label-studio','--unit','utf16','--threshold-bps','5000','example/label-studio.json'])).report.micro.tp,2);
+assert.equal(JSON.parse(call(['--label-studio'],task.replace('"text":"小林"','"text":"旧文"'),1)).detail[0],'FragmentMismatch');
+assert.match(call(dc,fixture('doccano-predicted.jsonl').replace('汕头','珠海'),1),/TextMismatch/);
+for (const args of [['--unit','utf16'],['--label-studio','--unit','bad'],['--doccano','-'],
+    ['--label-studio','--conll','BIO'],['--jsonl','--label-studio'],['--doccano','missing.jsonl',prediction]])call(args,'',2);
+const duplicate='{"mode":"compare","threshold_bps":10000,"samples":[{"id":"x","size":0,"gold":[],"a":[],"b":[],"b":[]}]}';
+assert.equal(JSON.parse(call([],duplicate,1)).detail[0],'DuplicateField');
+console.log('Annotation exports passed: Doccano, Label Studio, strict duplicates, scalar/UTF-8/UTF-16.');
