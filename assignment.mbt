@@ -9,18 +9,17 @@ priv struct SpanGroups {
 
 ///|
 fn SpanGroups::new(xs : Array[Span]) -> SpanGroups {
-  let ids : Map[(String, Int32, Int32), Int32] = Map([])
-  let reps = []
-  let members : Array[Array[Int32]] = []
+  // Assign vertices by semantic signature, never by first occurrence. Both
+  // solvers visit equal-cost candidates in vertex order. Only copies within
+  // one signature use input order, to restore the caller's original indices.
+  let by_key : Map[(String, Int32, Int32), Array[Int32]] = Map([])
   for i, s in xs {
-    let g = ids.get_or_init((s.label, s.start, s.stop), () => {
-      let k = reps.length()
-      reps.push(s)
-      members.push([])
-      k
-    })
-    members[g].push(i)
+    by_key.get_or_init((s.label, s.start, s.stop), () => []).push(i)
   }
+  let keys = by_key.keys().to_array()
+  keys.sort()
+  let members = keys.map(k => by_key.at(k))
+  let reps = members.map(ids => xs[ids[0]])
   { reps, members, cursor: Array::make(reps.length(), 0), }
 }
 

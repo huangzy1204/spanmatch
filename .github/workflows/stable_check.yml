@@ -33,6 +33,7 @@ jobs:
       - run: moon run examples/quickstart
       - run: moon run cmd/main
       - run: node tools/compare.mjs
+      - run: node tools/test-order.mjs
       - run: node tools/test-batch.mjs
       - run: node tools/test-native.mjs
       - run: node demo/build.mjs

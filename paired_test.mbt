@@ -83,3 +83,58 @@ test "symmetric comparison and partial matching" {
   assert_eq(ab.micro.delta_f1, 1.0)
   assert_eq(ab.micro.delta_f1, -ba.micro.delta_f1)
 }
+
+///|
+test "permuting equal predictions cannot move the credited references" {
+  let x = span(0, 2)
+  let y = span(1, 3)
+  let refs = [span(1, 2), span(0, 1), span(2, 3)]
+  let report = @spanmatch.compare_models(
+    [pair_doc("tie", refs, [x, y], [y, x])],
+    threshold_bps=5000,
+  )
+  let diff = report.documents[0]
+  assert_eq(diff.change.a.f1(), 0.8)
+  assert_eq(diff.change.delta_f1, 0.0)
+  assert_eq(diff.gained, [])
+  assert_eq(diff.lost, [])
+  assert_eq(diff.both_missed.length(), 1)
+}
+
+///|
+test "tied optimum is invariant with ordered references and leftover copies" {
+  let first = span(0, 4)
+  let second = span(1, 5)
+  let refs = [span(0, 1), span(1, 2), span(2, 4)]
+  let unused = span(10, 12)
+  let report = @spanmatch.compare_models(
+    [
+      pair_doc("sorted", refs, [first, second], [second, first]),
+      pair_doc("copies", refs, [unused, first, second, second, second], [
+        second, second, unused, second, first,
+      ]),
+    ],
+    threshold_bps=2500,
+  )
+  for d in report.documents {
+    assert_eq(d.gained, [])
+    assert_eq(d.lost, [])
+    assert_eq(d.change.delta_f1, 0.0)
+  }
+  let copies = report.documents[1]
+  assert_eq(copies.extra_a, [0, 4])
+  assert_eq(copies.extra_b, [2, 3])
+}
+
+///|
+test "a true exchange stays visible when scores are equal in overlap mode" {
+  let a = span(0, 4)
+  let b = span(4, 8)
+  let r = @spanmatch.compare_models(
+    [pair_doc("swap", [a, b], [span(0, 2)], [span(6, 8)])],
+    threshold_bps=5000,
+  )
+  assert_eq(r.unchanged, 1)
+  assert_eq(r.documents[0].gained, [1])
+  assert_eq(r.documents[0].lost, [0])
+}
