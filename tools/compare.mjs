@@ -102,3 +102,35 @@ for(let round=0;round<groups;round++){
 const grid=all.length*thresholds.length, random=rounds*per, repeated=groups*groupSize;
 console.log(JSON.stringify({seed,ordered_pairs:all.length,thresholds:thresholds.length,
   grid,random,repeated,total:grid+random+repeated,disagreements:0}));
+
+// The optimal cardinality can only drop after an actual overlap ratio.
+// Build those breakpoints independently with integers, then brute-force
+// every matching at each possible change for several multi-document batches.
+let curves=0, checks=0;
+for(let batchId=0;batchId<100;batchId++){
+  const cuts=new Set([0,10000]);
+  const docs=Array.from({length:4},(_,i)=>{
+    function make(){
+      const start=rand(10);
+      return {start,stop:start+1+rand(10-start),label:rand(3)?'X':'Y'};
+    }
+    const gold=Array.from({length:1+rand(5)},make);
+    const predicted=Array.from({length:1+rand(5)},make);
+    for(const g of gold)for(const p of predicted){
+      const w=quality(g,p,0);
+      if(w>=0&&w<1000000)cuts.add(1+Math.floor(w/100));
+    }
+    return {id:String(i),size:10,gold,predicted};
+  });
+  const expected=[];
+  for(const t of [...cuts].sort((x,y)=>x-y)){
+    const tp=docs.reduce((n,d)=>n+brute(d,t)[0],0);
+    checks++;
+    if(expected.at(-1)?.[1]!==tp)expected.push([t,tp]);
+  }
+  const curve=JSON.parse(scoreSpans(JSON.stringify({mode:'curve',documents:docs})));
+  assert.ok(curve.ok);
+  assert.deepEqual(curve.report.map(p=>[p.threshold_bps,p.counts.tp]),expected);
+  curves++;
+}
+console.log('Threshold curves cross-checked:',curves,'batches,',checks,'thresholds.');

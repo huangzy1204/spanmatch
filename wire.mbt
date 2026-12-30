@@ -81,6 +81,8 @@ fn annotation_result(
 ///|
 fn dispatch(json : Json) -> Json raise {
   match json {
+    { "mode": "curve", "documents": docs, .. } =>
+      result_of(@json.to_json(threshold_curve(@json.from_json(docs))))
     { "mode": "parse_samples", "input": String(input), .. } =>
       result_of(@json.to_json(parse_samples(input)))
     { "mode": "doccano", .. } => {
