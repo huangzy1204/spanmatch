@@ -102,9 +102,16 @@ fn dispatch(json : Json) -> Json raise {
 /// A single request with explicit success flag. Shape and syntax errors do
 /// not echo user input. Structured range errors may include document IDs.
 pub fn evaluate_json(input : String) -> String {
+  review_json(input).stringify()
+}
+
+///|
+/// Typed JSON response for native programs that need the status or counters.
+/// Handles user-input errors with the same envelope as evaluate_json.
+pub fn review_json(input : String) -> Json {
   try {
     let json = @json.parse(input[:], reject_duplicate_keys=true)
-    dispatch(json).stringify()
+    dispatch(json)
   } catch {
     err => {
       let result : Json = match err {
@@ -128,7 +135,7 @@ pub fn evaluate_json(input : String) -> String {
           }
         _ => { "ok": false, "error": "Invalid JSON or field type" }
       }
-      result.stringify()
+      result
     }
   }
 }

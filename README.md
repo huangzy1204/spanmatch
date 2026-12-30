@@ -25,6 +25,21 @@ node tools/bench.mjs
 
 macOS或Linux可运行 `bash tools/verify.sh` 一次检查四种后端、运行调试与发布测试、示例与差分测试，并重建演示页。图形页面无需网络或服务器。
 
+## 原生命令行
+
+只需要MoonBit和本机C工具链。先执行 `moon run cmd/spanmatch --target native -- --help`。不带路径或路径为 `-` 时从标准输入读取。文件使用UTF-8。
+
+```sh
+moon run cmd/spanmatch --target native -- example/input.json
+moon run cmd/spanmatch --target native -- --conll BIO example/locations.conll
+moon run cmd/spanmatch --target native -- --conll BIO --threshold-bps 5000 example/locations.conll
+moon run cmd/spanmatch --target native -- --jsonl example/checks.jsonl
+```
+
+按上面四条命令依次运行，预计命中2处、1处、2处，最后输出三条带行号的独立结果。用 `--example` 打印示例请求。`--pretty` 用于单个JSON或CoNLL。`--jsonl --fail-fast` 遇到首条错误停止，默认逐行继续。直接运行原生二进制时成功退出码为0、数据错误为1、用法错误、空输入或文件读取失败为2。
+
+CoNLL行以空格或制表符分列，**最后两列**依次为参考和预测标签。空行或 `-DOCSTART-` 分句。示例中“小林”已准确匹配，“广”只覆盖“广州”的一半。只有按50%门槛放宽时，第二个实体也能命中。报告中的文档ID是句首的物理行号，未知标签和未闭合的实体会给出出错侧和行号。该模式在内存中汇总一份多句语料，超大独立请求请选用流式JSONL。
+
 ## 为什么不能先挑最像的一对
 
 原文“广州图书馆东门入口”，四段的标签都是“地点”。若门槛为40%，只按重合度从大到小选择，会先配G1与P1，剩下的G2与P2完全不重叠。

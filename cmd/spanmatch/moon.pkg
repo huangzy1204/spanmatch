@@ -1,0 +1,12 @@
+import {
+  "huangzy1204/spanmatch" @lib,
+  "moonbitlang/core/env",
+  "moonbitlang/core/json",
+  "moonbitlang/core/string",
+  "moonbitlang/core/async/stdio",
+  "moonbitlang/core/async/fs",
+}
+
+supported_targets = "-all+native"
+
+pkgtype(kind: "executable")

@@ -27,11 +27,23 @@ pub fn masked_text(String, Array[Interval]) -> String raise SpanError
 
 pub fn paired_bootstrap(Comparison, draws? : Int32, seed? : Int32) -> PairedInterval raise ResampleError
 
+pub fn parse_conll(String, scheme? : TagScheme) -> Array[Document] raise ColumnError
+
 pub fn project_tokens(Array[Interval], Array[Span]) -> Array[Span] raise TagError
+
+pub fn review_json(String) -> @json.Json
 
 pub fn text_document(String, String, gold~ : Array[Span], predicted~ : Array[Span], gold_unit? : UnitOfText, predicted_unit? : UnitOfText) -> Document raise SpanError
 
 // Errors
+#derive(Eq, @debug.Debug, @json.ToJson)
+pub(all) suberror ColumnError {
+  MissingColumn(Int32)
+  BadGoldTag(Int32)
+  BadPredictedTag(Int32)
+  NoSentences
+}
+
 #derive(Eq, @debug.Debug, @json.ToJson)
 pub(all) suberror ResampleError {
   TooFewDocuments(Int32)

@@ -10,4 +10,5 @@ moon test --target all --release --deny-warn
 moon run cmd/main
 node tools/compare.mjs
 node tools/test-batch.mjs
+node tools/test-native.mjs
 node demo/build.mjs

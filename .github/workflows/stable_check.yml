@@ -26,5 +26,6 @@ jobs:
       - run: moon run cmd/main
       - run: node tools/compare.mjs
       - run: node tools/test-batch.mjs
+      - run: node tools/test-native.mjs
       - run: node demo/build.mjs
       - run: moon info && moon fmt && git diff --exit-code
